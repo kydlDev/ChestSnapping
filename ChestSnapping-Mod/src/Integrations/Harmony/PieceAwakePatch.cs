@@ -1,4 +1,6 @@
 using HarmonyLib;
+using ChestSnapping.Core;
+using KydlCore.Common;
 
 namespace ChestSnapping;
 
@@ -12,6 +14,7 @@ internal static class PieceAwakePatch
 {
     private static void Postfix(Piece __instance)
     {
+        if (RuleLog.IsOn()) ModLog.Every("PieceAwakePatch.Postfix", 2d, $"PieceAwakePatch.Postfix(__instance={__instance})");
         ChestSnapPoints.Apply(__instance);
     }
 }

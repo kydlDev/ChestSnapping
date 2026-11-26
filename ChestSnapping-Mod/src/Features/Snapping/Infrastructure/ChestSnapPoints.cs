@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using KydlCore.Common;
 using UnityEngine;
+using ChestSnapping.Core;
 
 namespace ChestSnapping;
 
@@ -21,7 +22,7 @@ internal static class ChestSnapPoints
     /// </summary>
     internal static void Apply(Piece piece, bool refresh = false)
     {
-        if (piece == null) return;
+        if (piece == null) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Apply:25", 2d, $"ChestSnapPoints.Apply: returns (line 25) - inputs (piece={piece}, refresh={refresh})"); return; }
 
         try
         {
@@ -55,47 +56,54 @@ internal static class ChestSnapPoints
     /// <summary>Re-evaluates every loaded piece (used after config changes).</summary>
     internal static void RefreshAll()
     {
-        foreach (Piece piece in UnityEngine.Object.FindObjectsByType<Piece>(FindObjectsSortMode.None))
+        Piece[] pieces = UnityEngine.Object.FindObjectsByType<Piece>(FindObjectsSortMode.None);
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.RefreshAll", 2d, $"ChestSnapPoints.RefreshAll: {pieces.Length} loaded piece(s) checked");
+        foreach (Piece piece in pieces)
             Apply(piece, true);
     }
 
     /// <summary>Should this object (prefab asset or instance) get snap points under the current config?</summary>
     internal static bool Wants(GameObject go)
     {
-        return Source(go) != null;
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Wants", 2d, $"ChestSnapPoints.Wants(go={go})");
+        { var returnedAt68 = Source(go) != null; if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Wants:68", 2d, $"ChestSnapPoints.Wants: returns {returnedAt68} (line 68)"); return returnedAt68; }
     }
 
     /// <summary>"default", "extra", "auto" or null (= no snap points).</summary>
     internal static string Source(GameObject go)
     {
-        return ModSettings.PrefabsOn ? Kind(go) : null;
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Source", 2d, $"ChestSnapPoints.Source(go={go})");
+        { var returnedAt75 = ModSettings.PrefabsOn ? Kind(go) : null; if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Source:75", 2d, $"ChestSnapPoints.Source: returns {returnedAt75} (line 75)"); return returnedAt75; }
     }
 
     /// <summary>Is this a chest the mod knows (built-in, extra list or auto-detected), whatever the feature switches say? Used by stacking.</summary>
     internal static bool IsChest(GameObject go)
     {
-        return Kind(go) != null;
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.IsChest", 2d, $"ChestSnapPoints.IsChest(go={go})");
+        { var returnedAt82 = Kind(go) != null; if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.IsChest:82", 2d, $"ChestSnapPoints.IsChest: returns {returnedAt82} (line 82)"); return returnedAt82; }
     }
 
     /// <summary>"default", "extra", "api" (registered by another mod), "auto" or null, from the prefab lists only (no feature switch).</summary>
     private static string Kind(GameObject go)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Kind", 2d, $"ChestSnapPoints.Kind(go={go})");
         string name = GetPrefabName(go);
 
-        if (PrefabSets.Excluded.Contains(name)) return null;
+        if (PrefabSets.Excluded.Contains(name)) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Kind:91", 2d, $"ChestSnapPoints.Kind: returns null (line 91) - inputs (go={go})"); return null; }
 
-        if (PrefabSets.ExtraSet.Contains(name)) return "extra";
-        if (PrefabSets.Included.Contains(name)) return "default";
-        if (ChestSnappingApi.Contains(name)) return "api";
+        if (PrefabSets.ExtraSet.Contains(name)) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Kind:93", 2d, $"ChestSnapPoints.Kind: returns \"extra\" (line 93) - inputs (go={go})"); return "extra"; }
+        if (PrefabSets.Included.Contains(name)) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Kind:94", 2d, $"ChestSnapPoints.Kind: returns \"default\" (line 94) - inputs (go={go})"); return "default"; }
+        if (ChestSnappingApi.Contains(name)) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Kind:95", 2d, $"ChestSnapPoints.Kind: returns \"api\" (line 95) - inputs (go={go})"); return "api"; }
 
-        if (ModSettings.AutoDetectContainers.Value && IsPlainContainer(go)) return "auto";
+        if (ModSettings.AutoDetectContainers.Value && IsPlainContainer(go)) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Kind:97", 2d, $"ChestSnapPoints.Kind: returns \"auto\" (line 97) - inputs (go={go})"); return "auto"; }
 
-        return null;
+        { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Kind:99", 2d, $"ChestSnapPoints.Kind: returns null (line 99) - inputs (go={go})"); return null; }
     }
 
     /// <summary>A Container on the root that is not a ship/cart (those have containers too).</summary>
     internal static bool IsPlainContainer(GameObject go)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.IsPlainContainer", 2d, $"ChestSnapPoints.IsPlainContainer(go={go})");
         return go.GetComponent<Container>() != null
                && go.GetComponent<Ship>() == null
                && go.GetComponent<Vagon>() == null;
@@ -103,28 +111,32 @@ internal static class ChestSnapPoints
 
     internal static string GetPrefabName(GameObject go)
     {
-        return PrefabNames.StripClone(go.name);
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.GetPrefabName", 2d, $"ChestSnapPoints.GetPrefabName(go={go})");
+        { var returnedAt114 = PrefabNames.StripClone(go.name); if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.GetPrefabName:114", 2d, $"ChestSnapPoints.GetPrefabName: returns {returnedAt114} (line 114)"); return returnedAt114; }
     }
 
     // ---------------------------------------------------------------- add / move / remove
 
     internal static bool HasPoints(Transform root)
     {
-        return CountPoints(root) > 0;
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.HasPoints", 2d, $"ChestSnapPoints.HasPoints(root={root})");
+        { var returnedAt122 = CountPoints(root) > 0; if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.HasPoints:122", 2d, $"ChestSnapPoints.HasPoints: returns {returnedAt122} (line 122)"); return returnedAt122; }
     }
 
     /// <summary>How many of our snap points hang directly under this root.</summary>
     internal static int CountPoints(Transform root)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.CountPoints", 2d, $"ChestSnapPoints.CountPoints(root={root})");
         int n = 0;
         for (int i = 0; i < root.childCount; i++)
             if (root.GetChild(i).name.StartsWith(NamePrefix, StringComparison.Ordinal)) n++;
-        return n;
+        { var returnedAt132 = n; if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.CountPoints:132", 2d, $"ChestSnapPoints.CountPoints: returns {returnedAt132} (line 132)"); return returnedAt132; }
     }
 
     /// <summary>Index into <see cref="SnapLayout.Points"/> if this transform is one of our snap points, else -1.</summary>
     internal static int PointIndex(Transform t)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.PointIndex", 2d, $"ChestSnapPoints.PointIndex(t={t})");
         return t.name.StartsWith(NamePrefix, StringComparison.Ordinal)
             ? SnapLayout.IndexOfObjectName(t.name)
             : -1;
@@ -132,10 +144,11 @@ internal static class ChestSnapPoints
 
     private static void AddPoints(Transform root, string prefabName)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.AddPoints", 2d, $"ChestSnapPoints.AddPoints(root={root}, prefabName={prefabName})");
         EnsureVisibleBox(root, prefabName);
 
         Vector3[] positions;
-        if (!TryComputePositions(root, prefabName, out positions)) return;
+        if (!TryComputePositions(root, prefabName, out positions)) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.AddPoints:150", 2d, $"ChestSnapPoints.AddPoints: returns (line 150) - inputs (root={root}, prefabName={prefabName})"); return; }
 
         for (int i = 0; i < SnapLayout.Points.Length; i++)
         {
@@ -153,8 +166,9 @@ internal static class ChestSnapPoints
     /// <summary>Moves the existing snap points of a chest to where the current adjustments say they belong.</summary>
     private static void Reposition(Transform root, string prefabName)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Reposition", 2d, $"ChestSnapPoints.Reposition(root={root}, prefabName={prefabName})");
         Vector3[] positions;
-        if (!TryComputePositions(root, prefabName, out positions)) return;
+        if (!TryComputePositions(root, prefabName, out positions)) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Reposition:170", 2d, $"ChestSnapPoints.Reposition: returns (line 170) - inputs (root={root}, prefabName={prefabName})"); return; }
 
         for (int i = 0; i < root.childCount; i++)
         {
@@ -166,6 +180,7 @@ internal static class ChestSnapPoints
 
     private static void RemovePoints(Transform root)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.RemovePoints", 2d, $"ChestSnapPoints.RemovePoints(root={root})");
         for (int i = root.childCount - 1; i >= 0; i--)
         {
             Transform child = root.GetChild(i);
@@ -199,7 +214,7 @@ internal static class ChestSnapPoints
         }
 
         positions = ComputePositions(bounds, SnapAdjustments.Active(prefabName));
-        return true;
+        { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryComputePositions:216", 2d, $"ChestSnapPoints.TryComputePositions: returns true (line 216) - inputs (root={root}, prefabName={prefabName})"); return true; }
     }
 
     /// <summary>
@@ -208,6 +223,7 @@ internal static class ChestSnapPoints
     /// </summary>
     internal static Vector3[] ComputePositions(Bounds bounds, PrefabAdjust adj)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.ComputePositions", 2d, $"ChestSnapPoints.ComputePositions(bounds={bounds}, adj={adj})");
         Vector3 center = bounds.center;
         Vector3 extents = bounds.extents;
 
@@ -228,7 +244,7 @@ internal static class ChestSnapPoints
             result[i] = p;
         }
 
-        return result;
+        { var returnedAt246 = result; if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.ComputePositions:246", 2d, $"ChestSnapPoints.ComputePositions: returns {returnedAt246} (line 246)"); return returnedAt246; }
     }
 
     // ---------------------------------------------------------------- bounds
@@ -240,6 +256,7 @@ internal static class ChestSnapPoints
     /// </summary>
     internal static bool TryGetLocalBounds(Transform root, out Bounds bounds)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetLocalBounds", 2d, $"ChestSnapPoints.TryGetLocalBounds(root={root})");
         bounds = default(Bounds);
         bool found = false;
         Matrix4x4 worldToRoot = root.worldToLocalMatrix;
@@ -257,7 +274,7 @@ internal static class ChestSnapPoints
         if (found)
         {
             if (ModSettings.VisibleBounds != null && ModSettings.VisibleBounds.Value) EncapsulateVisibleMeshes(root, worldToRoot, ref bounds, ref found);
-            return true;
+            { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetLocalBounds:276", 2d, $"ChestSnapPoints.TryGetLocalBounds: returns true (line 276) - inputs (root={root})"); return true; }
         }
 
         foreach (MeshFilter mf in root.GetComponentsInChildren<MeshFilter>(true))
@@ -271,7 +288,7 @@ internal static class ChestSnapPoints
                 mesh.bounds.center, mesh.bounds.size);
         }
 
-        return found;
+        { var returnedAt290 = found; if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetLocalBounds:290", 2d, $"ChestSnapPoints.TryGetLocalBounds: returns {returnedAt290} (line 290)"); return returnedAt290; }
     }
 
     /// <summary>
@@ -280,6 +297,7 @@ internal static class ChestSnapPoints
     /// </summary>
     private static void EncapsulateVisibleMeshes(Transform root, Matrix4x4 worldToRoot, ref Bounds bounds, ref bool found)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.EncapsulateVisibleMeshes", 2d, $"ChestSnapPoints.EncapsulateVisibleMeshes(root={root}, worldToRoot={worldToRoot}, bounds={bounds}, found={found})");
         foreach (MeshRenderer mr in root.GetComponentsInChildren<MeshRenderer>(true))
         {
             if (mr == null || !mr.enabled) continue;
@@ -308,8 +326,8 @@ internal static class ChestSnapPoints
     /// </summary>
     private static void EnsureVisibleBox(Transform root, string prefabName)
     {
-        if (ModSettings.VisibleBounds == null || !ModSettings.VisibleBounds.Value) return;
-        if (root.Find(VisibleBoxName) != null) return;
+        if (ModSettings.VisibleBounds == null || !ModSettings.VisibleBounds.Value) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.EnsureVisibleBox:328", 2d, $"ChestSnapPoints.EnsureVisibleBox: returns (line 328) - inputs (root={root}, prefabName={prefabName})"); return; }
+        if (root.Find(VisibleBoxName) != null) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.EnsureVisibleBox:329", 2d, $"ChestSnapPoints.EnsureVisibleBox: returns (line 329) - inputs (root={root}, prefabName={prefabName})"); return; }
 
         Bounds solid = default(Bounds);
         bool found = false;
@@ -327,7 +345,7 @@ internal static class ChestSnapPoints
             Encapsulate(ref solid, ref found, worldToRoot * col.transform.localToWorldMatrix, center, size);
         }
 
-        if (!found) return;
+        if (!found) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.EnsureVisibleBox:347", 2d, $"ChestSnapPoints.EnsureVisibleBox: returns (line 347) - inputs (root={root}, prefabName={prefabName})"); return; }
 
         Bounds all = solid;
         bool foundAll = true;
@@ -336,7 +354,7 @@ internal static class ChestSnapPoints
         const float tolerance = 0.08f;
         bool sticksOut = all.max.x > solid.max.x + tolerance || all.max.y > solid.max.y + tolerance || all.max.z > solid.max.z + tolerance
             || all.min.x < solid.min.x - tolerance || all.min.y < solid.min.y - tolerance || all.min.z < solid.min.z - tolerance;
-        if (!sticksOut && onSnapLayer) return;
+        if (!sticksOut && onSnapLayer) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.EnsureVisibleBox:356", 2d, $"ChestSnapPoints.EnsureVisibleBox: returns (line 356) - inputs (root={root}, prefabName={prefabName})"); return; }
 
         // The game only finds snap points of pieces whose colliders are on the piece layers (Piece.GetSnapPoints). Pots keep their colliders on the
         // default layer, so their points were never found and the ghost hung 0.2 m in the air; the box carries the piece layer for them.
@@ -355,18 +373,20 @@ internal static class ChestSnapPoints
     /// <summary>WearNTear caches its colliders: make it read them again so the new (or removed) box counts for the support check.</summary>
     private static void ResetSupportColliders(Transform root)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.ResetSupportColliders", 2d, $"ChestSnapPoints.ResetSupportColliders(root={root})");
         WearNTear wear = root.GetComponent<WearNTear>();
         if (wear != null) HarmonyLib.Traverse.Create(wear).Field("m_colliders").SetValue(null);
     }
 
     private static bool TryGetColliderBox(Collider col, out Vector3 center, out Vector3 size)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetColliderBox", 2d, $"ChestSnapPoints.TryGetColliderBox(col={col})");
         var box = col as BoxCollider;
         if (box != null)
         {
             center = box.center;
             size = box.size;
-            return true;
+            { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetColliderBox:388", 2d, $"ChestSnapPoints.TryGetColliderBox: returns true (line 388) - inputs (col={col})"); return true; }
         }
 
         var sphere = col as SphereCollider;
@@ -374,7 +394,7 @@ internal static class ChestSnapPoints
         {
             center = sphere.center;
             size = Vector3.one * (sphere.radius * 2f);
-            return true;
+            { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetColliderBox:396", 2d, $"ChestSnapPoints.TryGetColliderBox: returns true (line 396) - inputs (col={col})"); return true; }
         }
 
         var capsule = col as CapsuleCollider;
@@ -386,7 +406,7 @@ internal static class ChestSnapPoints
             size = capsule.direction == 0 ? new Vector3(h, d, d)
                  : capsule.direction == 1 ? new Vector3(d, h, d)
                  : new Vector3(d, d, h);
-            return true;
+            { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetColliderBox:408", 2d, $"ChestSnapPoints.TryGetColliderBox: returns true (line 408) - inputs (col={col})"); return true; }
         }
 
         var mc = col as MeshCollider;
@@ -394,17 +414,18 @@ internal static class ChestSnapPoints
         {
             center = mc.sharedMesh.bounds.center;
             size = mc.sharedMesh.bounds.size;
-            return true;
+            { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetColliderBox:416", 2d, $"ChestSnapPoints.TryGetColliderBox: returns true (line 416) - inputs (col={col})"); return true; }
         }
 
         center = Vector3.zero;
         size = Vector3.zero;
-        return false;
+        { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetColliderBox:421", 2d, $"ChestSnapPoints.TryGetColliderBox: returns false (line 421) - inputs (col={col})"); return false; }
     }
 
     /// <summary>Transforms the 8 corners of a local-space box by <paramref name="m"/> and grows the bounds.</summary>
     private static void Encapsulate(ref Bounds bounds, ref bool found, Matrix4x4 m, Vector3 center, Vector3 size)
     {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Encapsulate", 2d, $"ChestSnapPoints.Encapsulate(bounds={bounds}, found={found}, m={m}, center={center}, size={size})");
         Vector3 h = size * 0.5f;
 
         for (int i = 0; i < 8; i++)

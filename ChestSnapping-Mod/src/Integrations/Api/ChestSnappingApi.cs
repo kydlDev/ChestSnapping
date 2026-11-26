@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using ChestSnapping.Core;
+using KydlCore.Common;
 
 namespace ChestSnapping;
 
@@ -25,7 +27,7 @@ public static class ChestSnappingApi
     /// <returns>True when the prefab is registered afterwards.</returns>
     public static bool RegisterChest(string prefabName)
     {
-        if (string.IsNullOrWhiteSpace(prefabName)) return false;
+        if (string.IsNullOrWhiteSpace(prefabName)) { if (RuleLog.IsOn()) ModLog.Verbose($"ChestSnappingApi.RegisterChest: returns false (line 30) - inputs (prefabName={prefabName})"); return false; }
 
         string name = prefabName.Trim();
         bool registered;
@@ -44,7 +46,7 @@ public static class ChestSnappingApi
     /// <returns>True when the prefab is no longer registered through the API.</returns>
     public static bool UnregisterChest(string prefabName)
     {
-        if (string.IsNullOrWhiteSpace(prefabName)) return true;
+        if (string.IsNullOrWhiteSpace(prefabName)) { if (RuleLog.IsOn()) ModLog.Verbose($"ChestSnappingApi.UnregisterChest: returns true (line 49) - inputs (prefabName={prefabName})"); return true; }
 
         string name = prefabName.Trim();
         bool gone;
@@ -63,19 +65,21 @@ public static class ChestSnappingApi
     /// <returns>True when it is a known chest.</returns>
     public static bool IsChest(GameObject chest)
     {
-        return chest != null && ChestSnapPoints.IsChest(chest);
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnappingApi.IsChest", 2d, $"ChestSnappingApi.IsChest(chest={chest})");
+        { var returnedAt69 = chest != null && ChestSnapPoints.IsChest(chest); if (RuleLog.IsOn()) ModLog.Every("ChestSnappingApi.IsChest:69", 2d, $"ChestSnappingApi.IsChest: returns {returnedAt69} (line 69)"); return returnedAt69; }
     }
 
     /// <summary>Is stacking chests on chests on right now ([General] Enable Mod and [Stacking] Enable)?</summary>
     /// <returns>True when stacking is active.</returns>
     public static bool IsStackingOn()
     {
-        return ModSettings.StackingOn;
+        { var returnedAt77 = ModSettings.StackingOn; if (RuleLog.IsOn()) ModLog.Verbose($"ChestSnappingApi.IsStackingOn: returns {returnedAt77} (line 77)"); return returnedAt77; }
     }
 
     internal static bool Contains(string prefabName)
     {
-        lock (Gate) { return Registered.Contains(prefabName); }
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnappingApi.Contains", 2d, $"ChestSnappingApi.Contains(prefabName={prefabName})");
+        lock (Gate) { { var returnedAt83 = Registered.Contains(prefabName); if (RuleLog.IsOn()) ModLog.Every("ChestSnappingApi.Contains:83", 2d, $"ChestSnappingApi.Contains: returns {returnedAt83} (line 83)"); return returnedAt83; } }
     }
 
     /// <summary>True once after the registrations changed; the plugin then refreshes the loaded chests on the main thread.</summary>
@@ -83,6 +87,6 @@ public static class ChestSnappingApi
     {
         bool pending = _refreshPending;
         _refreshPending = false;
-        return pending;
+        { var returnedAt92 = pending; if (RuleLog.IsOn()) ModLog.Every("ChestSnappingApi.TakeRefreshRequest:92", 2d, $"ChestSnappingApi.TakeRefreshRequest: returns {returnedAt92} (line 92)"); return returnedAt92; }
     }
 }

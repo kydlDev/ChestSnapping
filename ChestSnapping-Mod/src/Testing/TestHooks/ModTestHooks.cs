@@ -17,7 +17,7 @@ internal static partial class ModTestHooks
         return p;
     }
 
-    /// <summary>Every test starts here (MIGRATION_DECISIONS C26): the player on the open arena spot 70 m from the lab start, facing +z, god mode on.</summary>
+    /// <summary>Every test starts here (MIGRATION_PLAN C26): the player on the open arena spot 70 m from the lab start, facing +z, god mode on.</summary>
     [TestHook("chestsnapping.arena")]
     private static string Arena() { return TestArena.MovePlayer(); }
 

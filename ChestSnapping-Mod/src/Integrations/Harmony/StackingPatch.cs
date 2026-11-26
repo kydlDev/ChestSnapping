@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
+using ChestSnapping.Core;
 
 namespace ChestSnapping;
 
@@ -19,13 +20,13 @@ internal static class StackingPatch
     private static void Prefix(GameObject ___m_placementGhost, int ___m_placeRayMask, int ___m_placeWaterRayMask, out State __state)
     {
         __state = null;
-        if (!ModSettings.StackingOn || ___m_placementGhost == null || GameCamera.instance == null) return;
+        if (!ModSettings.StackingOn || ___m_placementGhost == null || GameCamera.instance == null) { if (RuleLog.IsOn()) ModLog.Every("StackingPatch.Prefix:23", 2d, $"StackingPatch.Prefix: returns (line 23) - inputs (___m_placementGhost={___m_placementGhost}, ___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})"); return; }
 
         // Cheap name test first: the raycast only runs while a chest is in the hand.
-        if (!ChestSnapPoints.IsChest(___m_placementGhost)) return;
+        if (!ChestSnapPoints.IsChest(___m_placementGhost)) { if (RuleLog.IsOn()) ModLog.Every("StackingPatch.Prefix:26", 2d, $"StackingPatch.Prefix: returns (line 26) - inputs (___m_placementGhost={___m_placementGhost}, ___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})"); return; }
 
         Piece ghostPiece = ___m_placementGhost.GetComponent<Piece>();
-        if (ghostPiece == null) return;
+        if (ghostPiece == null) { if (RuleLog.IsOn()) ModLog.Every("StackingPatch.Prefix:29", 2d, $"StackingPatch.Prefix: returns (line 29) - inputs (___m_placementGhost={___m_placementGhost}, ___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})"); return; }
 
         // Same mask choice as Player.UpdatePlacementGhost: a piece that may not be in water uses the water ray mask.
         int mask = (ghostPiece.m_waterPiece || ghostPiece.m_noInWater) ? ___m_placeWaterRayMask : ___m_placeRayMask;
@@ -46,7 +47,7 @@ internal static class StackingPatch
         Piece hitPiece = hit.collider.GetComponentInParent<Piece>();
         ModLog.Verbose("StackingPatch: ray hit " + hit.collider.name + ", piece " + (hitPiece == null ? "none" : hitPiece.name));
         WearNTear wear = Decide(___m_placementGhost, hitPiece);
-        if (wear == null) return;
+        if (wear == null) { if (RuleLog.IsOn()) ModLog.Every("StackingPatch.Prefix:50", 2d, $"StackingPatch.Prefix: returns (line 50) - inputs (___m_placementGhost={___m_placementGhost}, ___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})"); return; }
 
         __state = new State { Wear = wear, Ghost = ghostPiece, GhostNotOnTilting = ghostPiece.m_notOnTiltingSurface };
         wear.m_supports = true;
@@ -59,7 +60,8 @@ internal static class StackingPatch
 
     private static void Finalizer(State __state)
     {
-        if (__state == null) return;
+        if (RuleLog.IsOn()) ModLog.Verbose($"StackingPatch.Finalizer(__state={__state})");
+        if (__state == null) { if (RuleLog.IsOn()) ModLog.Verbose($"StackingPatch.Finalizer: returns (line 64) - inputs (__state={__state})"); return; }
         __state.Wear.m_supports = false;
         if (__state.Ghost != null) __state.Ghost.m_notOnTiltingSurface = __state.GhostNotOnTilting;
     }
@@ -78,12 +80,13 @@ internal static class StackingPatch
     /// <returns>The aimed-at chest's WearNTear, or null when nothing has to change.</returns>
     internal static WearNTear Decide(GameObject ghost, Piece hitPiece)
     {
-        if (!ModSettings.StackingOn || ghost == null || hitPiece == null) return null;
+        if (RuleLog.IsOn()) ModLog.Every("State.Decide", 2d, $"State.Decide(ghost={ghost}, hitPiece={hitPiece})");
+        if (!ModSettings.StackingOn || ghost == null || hitPiece == null) { if (RuleLog.IsOn()) ModLog.Every("State.Decide:84", 2d, $"State.Decide: returns null (line 84) - inputs (ghost={ghost}, hitPiece={hitPiece})"); return null; }
 
         WearNTear wear = hitPiece.GetComponent<WearNTear>();
-        if (wear == null) return null;
+        if (wear == null) { if (RuleLog.IsOn()) ModLog.Every("State.Decide:87", 2d, $"State.Decide: returns null (line 87) - inputs (ghost={ghost}, hitPiece={hitPiece})"); return null; }
 
         bool needed = StackingRules.NeedsSupportOverride(ChestSnapPoints.IsChest(ghost), ChestSnapPoints.IsChest(hitPiece.gameObject), wear.m_supports);
-        return needed ? wear : null;
+        { var returnedAt90 = needed ? wear : null; if (RuleLog.IsOn()) ModLog.Every("State.Decide:90", 2d, $"State.Decide: returns {returnedAt90} (line 90)"); return returnedAt90; }
     }
 }

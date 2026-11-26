@@ -19,6 +19,10 @@
       "args": {
         "prefab": "piece_chest_warderobe"
       }
+    },
+    {
+      "do": "console",
+      "command": "killall"
     }
   ],
   "asserts": [

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.2
+
+- Changed: needs KydlCore 1.1.3 or newer.
+- Changed: much more detailed debug log (`[DebugLog] Enable`): every step says what it did and with which values, every early stop says why, and frequent lines are throttled so the log stays readable.
+- Docs: the README is shorter; snap point order, modded chests, fine-tuning, the mod-maker API and troubleshooting are now in the mod's FAQ (13 questions).
+- Fixed: the README showed `[Stacking] Enable` and left out `Enable Stacking`, `SnapRange`, `AlignRotation` and `VisibleBounds`; the settings table now matches the config file.
+
+### Testing
+- Not tested in game yet (TestLab run pending).
+
 ## 2.1.1
 
 - Changed: needs KydlCore 1.1.1 or newer (the KY hub shows every settings category of the mod as its own tab).

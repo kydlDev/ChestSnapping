@@ -1,3 +1,4 @@
+using ChestSnapping.Core;
 namespace ChestSnapping;
 
 /// <summary>Pure stacking rule (no game types, unit-tested).</summary>
@@ -14,7 +15,8 @@ internal static class StackingRules
     /// <returns>True when the aimed-at chest has to be treated as a support for this placement test.</returns>
     internal static bool NeedsSupportOverride(bool ghostIsChest, bool hitIsChest, bool hitSupports)
     {
+        if (RuleLog.IsOn()) RuleLog.Every("StackingRules.NeedsSupportOverride", 2d, $"StackingRules.NeedsSupportOverride(ghostIsChest={ghostIsChest}, hitIsChest={hitIsChest}, hitSupports={hitSupports})");
         bool result = ghostIsChest && hitIsChest && !hitSupports;
-        return result;
+        { var returnedAt20 = result; if (RuleLog.IsOn()) RuleLog.Every("StackingRules.NeedsSupportOverride:20", 2d, $"StackingRules.NeedsSupportOverride: returns {returnedAt20} (line 20)"); return returnedAt20; }
     }
 }

@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering;
+using ChestSnapping.Core;
+using KydlCore.Common;
 
 namespace ChestSnapping;
 
@@ -26,6 +28,7 @@ internal static class SnapMarkers
     /// <summary>Turns markers on/off for everything currently loaded (new chests follow automatically).</summary>
     internal static void SetEnabled(bool on)
     {
+        if (RuleLog.IsOn()) ModLog.Verbose($"SnapMarkers.SetEnabled(on={on})");
         Enabled = on;
 
         foreach (Piece piece in UnityEngine.Object.FindObjectsByType<Piece>(FindObjectsSortMode.None))
@@ -38,6 +41,7 @@ internal static class SnapMarkers
     /// <summary>Adds or removes the markers on one chest so they match <see cref="Enabled"/>.</summary>
     internal static void Sync(Transform chest)
     {
+        if (RuleLog.IsOn()) ModLog.Every("SnapMarkers.Sync", 2d, $"SnapMarkers.Sync(chest={chest})");
         for (int i = 0; i < chest.childCount; i++)
         {
             Transform point = chest.GetChild(i);
@@ -55,6 +59,7 @@ internal static class SnapMarkers
 
     private static void CreateMarker(Transform point, bool isCorner)
     {
+        if (RuleLog.IsOn()) ModLog.Every("SnapMarkers.CreateMarker", 2d, $"SnapMarkers.CreateMarker(point={point}, isCorner={isCorner})");
         EnsureAssets();
 
         var go = new GameObject(MarkerName);
@@ -74,7 +79,7 @@ internal static class SnapMarkers
 
     private static void EnsureAssets()
     {
-        if (_sphere != null) return;
+        if (_sphere != null) { if (RuleLog.IsOn()) ModLog.Every("SnapMarkers.EnsureAssets:83", 2d, $"SnapMarkers.EnsureAssets: already made (sphere {_sphere.name})"); return; }
 
         // Borrow the built-in sphere mesh from a throw-away primitive.
         GameObject tmp = GameObject.CreatePrimitive(PrimitiveType.Sphere);
@@ -88,6 +93,7 @@ internal static class SnapMarkers
 
     private static Material MakeMaterial(Color color, Material fallback)
     {
+        if (RuleLog.IsOn()) ModLog.Every("SnapMarkers.MakeMaterial", 2d, $"SnapMarkers.MakeMaterial(color={color}, fallback={fallback})");
         // Unlit shaders so the colors are readable in any lighting. Shaders can be stripped from
         // builds, so fall back to the primitive's own material if neither one is available.
         Shader shader = Shader.Find("Sprites/Default");
@@ -95,6 +101,6 @@ internal static class SnapMarkers
 
         Material material = shader != null ? new Material(shader) : new Material(fallback);
         material.color = color;
-        return material;
+        { var returnedAt105 = material; if (RuleLog.IsOn()) ModLog.Every("SnapMarkers.MakeMaterial:105", 2d, $"SnapMarkers.MakeMaterial: returns {returnedAt105} (line 105)"); return returnedAt105; }
     }
 }

@@ -18,14 +18,14 @@ internal sealed class AdjustmentsFeature : IFeature
     public bool Start()
     {
         Running = true;
-        ModLog.Verbose("AdjustmentsFeature: started");
+        ModLog.Verbose("AdjustmentsFeature: started (running " + Running + ", gate " + IsEnabled() + ")");
         return Running;
     }
 
     public bool Stop()
     {
         Running = false;
-        ModLog.Verbose("AdjustmentsFeature: stopped");
+        ModLog.Verbose("AdjustmentsFeature: stopped (running " + Running + ", gate " + IsEnabled() + ")");
         return !Running;
     }
 }

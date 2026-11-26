@@ -1,4 +1,6 @@
 using BepInEx.Configuration;
+using ChestSnapping.Core;
+using KydlCore.Common;
 
 namespace ChestSnapping;
 
@@ -46,6 +48,7 @@ internal static class ModSettings
     /// given (section, key, section, key, ...) pairs that holds a bool; true when there is none.
     private static bool Old(ConfigFile c, params string[] sectionAndKey)
     {
+        if (RuleLog.IsOn()) ModLog.Verbose($"ModSettings.Old(c={c})");
         // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same way)
         System.Reflection.PropertyInfo orphans = typeof(ConfigFile).GetProperty("OrphanedEntries", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
         var dict = orphans != null ? orphans.GetValue(c, null) as System.Collections.IDictionary : null;
@@ -55,17 +58,18 @@ internal static class ModSettings
             bool b;
             if (dict.Contains(def) && bool.TryParse((dict[def] as string ?? "").Trim(), out b))
             {
-                return b;
+                { var returnedAt61 = b; if (RuleLog.IsOn()) ModLog.Verbose($"ModSettings.Old: returns {returnedAt61} (line 61)"); return returnedAt61; }
             }
         }
 
-        return true;
+        { if (RuleLog.IsOn()) ModLog.Verbose($"ModSettings.Old: returns true (line 65) - inputs (c={c})"); return true; }
     }
 
     /// <summary>Binds every entry. Called once, first thing after the log is ready.</summary>
     /// <param name="config">The plugin's config file.</param>
     internal static void Bind(ConfigFile config)
     {
+        if (RuleLog.IsOn()) ModLog.Verbose($"ModSettings.Bind(config={config})");
         EnableMod = config.Bind("General", "Enable Mod", Old(config, "General", "Enable mod", "General", "EnableAll"),
             ConfigOrder.First("Switches the whole mod on or off while playing. Off removes the snap points from every chest."));
 

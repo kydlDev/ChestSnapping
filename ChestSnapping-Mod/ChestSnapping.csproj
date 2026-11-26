@@ -13,7 +13,7 @@
     <PackageId>ChestSnapping</PackageId>
     <!-- AssetBundle built by the Unity project (Valheim > Build AssetBundles); embedded into the DLL when Assets\chestsnapping exists -->
     <BundleName>chestsnapping</BundleName>
-    <!-- spec layout (MIGRATION_DECISIONS A8): the DLL goes to assets\ only, no build\ folder -->
+    <!-- spec layout (MIGRATION_PLAN A8): the DLL goes to assets\ only, no build\ folder -->
     <KydlBuildFolder>false</KydlBuildFolder>
   </PropertyGroup>
 

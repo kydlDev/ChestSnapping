@@ -1,6 +1,7 @@
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
+using ChestSnapping.Core;
 
 namespace ChestSnapping;
 
@@ -15,15 +16,15 @@ internal static class SnapAlignPatch
 {
     private static void Postfix(bool __result, Transform ghost, Transform b)
     {
-        if (!__result || !ModSettings.PrefabsOn || !ModSettings.AlignRotation.Value || ghost == null || b == null) return;
-        if (!ChestSnapPoints.IsChest(ghost.gameObject)) return;
+        if (!__result || !ModSettings.PrefabsOn || !ModSettings.AlignRotation.Value || ghost == null || b == null) { if (RuleLog.IsOn()) ModLog.Every("SnapAlignPatch.Postfix:19", 2d, $"SnapAlignPatch.Postfix: returns (line 19) - inputs (__result={__result}, ghost={ghost}, b={b})"); return; }
+        if (!ChestSnapPoints.IsChest(ghost.gameObject)) { if (RuleLog.IsOn()) ModLog.Every("SnapAlignPatch.Postfix:20", 2d, $"SnapAlignPatch.Postfix: returns (line 20) - inputs (__result={__result}, ghost={ghost}, b={b})"); return; }
 
         Piece target = b.GetComponentInParent<Piece>();
-        if (target == null || !ChestSnapPoints.IsChest(target.gameObject)) return;
+        if (target == null || !ChestSnapPoints.IsChest(target.gameObject)) { if (RuleLog.IsOn()) ModLog.Every("SnapAlignPatch.Postfix:23", 2d, $"SnapAlignPatch.Postfix: returns (line 23) - inputs (__result={__result}, ghost={ghost}, b={b})"); return; }
 
         float before = ghost.eulerAngles.y;
         float yaw = ChestAlignment.AlignedYaw(before, target.transform.eulerAngles.y);
-        if (Mathf.Abs(ChestAlignment.Delta(yaw, before)) < 0.01f) return;
+        if (Mathf.Abs(ChestAlignment.Delta(yaw, before)) < 0.01f) { if (RuleLog.IsOn()) ModLog.Every("SnapAlignPatch.Postfix:27", 2d, $"SnapAlignPatch.Postfix: returns (line 27) - inputs (__result={__result}, ghost={ghost}, b={b})"); return; }
 
         ghost.rotation = Quaternion.Euler(0f, yaw, 0f);
         ModLog.Verbose("SnapAlignPatch: " + ChestSnapPoints.GetPrefabName(ghost.gameObject) + " snapped to " + ChestSnapPoints.GetPrefabName(target.gameObject)

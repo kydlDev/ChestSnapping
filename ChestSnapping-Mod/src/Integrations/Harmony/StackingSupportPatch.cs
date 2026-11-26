@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 using KydlCore.Common;
+using ChestSnapping.Core;
 
 namespace ChestSnapping;
 
@@ -45,9 +46,10 @@ internal static class StackingSupportPatch
     /// <returns>The neighbour's m_supports, or true for a chest under a chest while stacking is on.</returns>
     internal static bool Supports(WearNTear neighbour, WearNTear self)
     {
-        if (neighbour.m_supports) return true;
-        if (!ModSettings.StackingOn || self == null) return false;
+        if (RuleLog.IsOn()) ModLog.Every("StackingSupportPatch.Supports", 2d, $"StackingSupportPatch.Supports(neighbour={neighbour}, self={self})");
+        if (neighbour.m_supports) { if (RuleLog.IsOn()) ModLog.Every("StackingSupportPatch.Supports:50", 2d, $"StackingSupportPatch.Supports: returns true (line 50) - inputs (neighbour={neighbour}, self={self})"); return true; }
+        if (!ModSettings.StackingOn || self == null) { if (RuleLog.IsOn()) ModLog.Every("StackingSupportPatch.Supports:51", 2d, $"StackingSupportPatch.Supports: returns false (line 51) - inputs (neighbour={neighbour}, self={self})"); return false; }
 
-        return ChestSnapPoints.IsChest(self.gameObject) && ChestSnapPoints.IsChest(neighbour.gameObject);
+        { var returnedAt53 = ChestSnapPoints.IsChest(self.gameObject) && ChestSnapPoints.IsChest(neighbour.gameObject); if (RuleLog.IsOn()) ModLog.Every("StackingSupportPatch.Supports:53", 2d, $"StackingSupportPatch.Supports: returns {returnedAt53} (line 53)"); return returnedAt53; }
     }
 }

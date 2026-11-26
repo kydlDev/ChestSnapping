@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Text;
 using KydlCore.Common;
 using UnityEngine;
+using ChestSnapping.Core;
 
 namespace ChestSnapping;
 
@@ -47,14 +48,16 @@ internal static class SnapAdjustments
     /// <summary>The adjustment that is applied to chests: the saved one, or null when [Offsets] Enable (or EnableMod) is off.</summary>
     internal static PrefabAdjust Active(string prefab)
     {
-        return ModSettings.OffsetsOn ? Get(prefab) : null;
+        if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.Active", 2d, $"SnapAdjustments.Active(prefab={prefab})");
+        { var returnedAt52 = ModSettings.OffsetsOn ? Get(prefab) : null; if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.Active:52", 2d, $"SnapAdjustments.Active: returns {returnedAt52} (line 52)"); return returnedAt52; }
     }
 
     /// <summary>The saved adjustment for this prefab, or null if there is none.</summary>
     internal static PrefabAdjust Get(string prefab)
     {
+        if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.Get", 2d, $"SnapAdjustments.Get(prefab={prefab})");
         PrefabAdjust adj;
-        return _map.TryGetValue(prefab, out adj) ? adj : null;
+        { var returnedAt60 = _map.TryGetValue(prefab, out adj) ? adj : null; if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.Get:60", 2d, $"SnapAdjustments.Get: returns {returnedAt60} (line 60)"); return returnedAt60; }
     }
 
     // ---------------------------------------------------------------- editing (console commands)
@@ -62,6 +65,7 @@ internal static class SnapAdjustments
     /// <summary>Applies <paramref name="change"/> to the prefab's adjustment and saves it to the config.</summary>
     internal static void Edit(string prefab, Action<PrefabAdjust> change)
     {
+        if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.Edit(prefab={prefab}, change={change})");
         PrefabAdjust adj = Get(prefab) ?? new PrefabAdjust();
         change(adj);
 
@@ -75,7 +79,9 @@ internal static class SnapAdjustments
     {
         // Setting the value raises SettingChanged, which makes the plugin re-read it and
         // move the snap points of all loaded chests on the next frame.
-        ModSettings.Adjustments.Value = Serialize(_map);
+        string text = Serialize(_map);
+        if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.Save: {_map.Count} prefab adjustment(s) -> '{text}'");
+        ModSettings.Adjustments.Value = text;
     }
 
     // ---------------------------------------------------------------- parsing
@@ -122,7 +128,7 @@ internal static class SnapAdjustments
         {
             ModLog.Warn(
                 "PrefabAdjustments: ignoring '" + token + "' for " + prefab + " (expected key=x,y,z).");
-            return;
+            { if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.ParseToken:130", 2d, $"SnapAdjustments.ParseToken: returns (line 130) - inputs (prefab={prefab}, token={token}, adj={adj})"); return; }
         }
 
         string key = token.Substring(0, eq).Trim().ToLowerInvariant();
@@ -153,30 +159,33 @@ internal static class SnapAdjustments
 
     private static bool TryParseVector(string csv, out Vector3 v)
     {
+        if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.TryParseVector", 2d, $"SnapAdjustments.TryParseVector(csv={csv})");
         v = Vector3.zero;
 
         string[] parts = csv.Split(',');
-        if (parts.Length != 3) return false;
+        if (parts.Length != 3) { if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.TryParseVector:165", 2d, $"SnapAdjustments.TryParseVector: returns false (line 165) - inputs (csv={csv})"); return false; }
 
         float x, y, z;
         if (!TryParseFloat(parts[0], out x) ||
             !TryParseFloat(parts[1], out y) ||
             !TryParseFloat(parts[2], out z))
-            return false;
+            { if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.TryParseVector:171", 2d, $"SnapAdjustments.TryParseVector: returns false (line 171) - inputs (csv={csv})"); return false; }
 
         v = new Vector3(x, y, z);
-        return true;
+        { if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.TryParseVector:174", 2d, $"SnapAdjustments.TryParseVector: returns true (line 174) - inputs (csv={csv})"); return true; }
     }
 
     private static bool TryParseFloat(string s, out float value)
     {
-        return float.TryParse(s.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
+        if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.TryParseFloat", 2d, $"SnapAdjustments.TryParseFloat(s={s})");
+        { var returnedAt180 = float.TryParse(s.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out value); if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.TryParseFloat:180", 2d, $"SnapAdjustments.TryParseFloat: returns {returnedAt180} (line 180)"); return returnedAt180; }
     }
 
     // ---------------------------------------------------------------- serializing
 
     private static string Serialize(Dictionary<string, PrefabAdjust> map)
     {
+        if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.Serialize(map={map})");
         var names = new List<string>(map.Keys);
         names.Sort(StringComparer.OrdinalIgnoreCase);
 
@@ -197,18 +206,22 @@ internal static class SnapAdjustments
             entries.Add(sb.ToString());
         }
 
-        return string.Join("; ", entries.ToArray());
+        string joined = string.Join("; ", entries.ToArray());
+        if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.Serialize: {entries.Count} entr(ies), {joined.Length} chars");
+        return joined;
     }
 
     private static string Csv(Vector3 v)
     {
-        return Num(v.x) + "," + Num(v.y) + "," + Num(v.z);
+        if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.Csv(v={v})");
+        { var returnedAt214 = Num(v.x) + "," + Num(v.y) + "," + Num(v.z); if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.Csv: returns {returnedAt214} (line 214)"); return returnedAt214; }
     }
 
     /// <summary>Invariant-culture number with at most 4 decimals and no "-0".</summary>
     internal static string Num(float f)
     {
+        if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.Num(f={f})");
         if (f == 0f) f = 0f; // turns -0 into +0
-        return f.ToString("0.####", CultureInfo.InvariantCulture);
+        { var returnedAt222 = f.ToString("0.####", CultureInfo.InvariantCulture); if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.Num: returns {returnedAt222} (line 222)"); return returnedAt222; }
     }
 }

@@ -19,6 +19,10 @@
       "args": {
         "prefab": "piece_chest_barrel"
       }
+    },
+    {
+      "do": "console",
+      "command": "killall"
     }
   ],
   "asserts": [

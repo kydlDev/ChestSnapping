@@ -2,10 +2,11 @@ using BepInEx.Configuration;
 using ChestSnapping.Presentation.Hub.Registration;
 using KydlCore.Common;
 using KydlCore.Core;
+using ChestSnapping.Core;
 
 namespace ChestSnapping.Bootstrap;
 
-/// <summary>Composition root: the mod's KY hub page (title + settings tab) and its features in the FeatureRegistry (MIGRATION_DECISIONS A4).</summary>
+/// <summary>Composition root: the mod's KY hub page (title + settings tab) and its features in the FeatureRegistry (MIGRATION_PLAN A4).</summary>
 internal sealed class ModInstaller
 {
     private readonly ConfigFile _config;
@@ -35,7 +36,7 @@ internal sealed class ModInstaller
             }
         }
 
-        return page && added && Refresh();
+        { var returnedAt39 = page && added && Refresh(); if (RuleLog.IsOn()) ModLog.Verbose($"ModInstaller.Install: returns {returnedAt39} (line 39)"); return returnedAt39; }
     }
 
     internal bool Refresh()
@@ -50,7 +51,7 @@ internal sealed class ModInstaller
             ModLog.Verbose("ModInstaller: refresh - " + r);
         }
 
-        return r.IsSuccess;
+        { var returnedAt54 = r.IsSuccess; if (RuleLog.IsOn()) ModLog.Every("ModInstaller.Refresh:54", 2d, $"ModInstaller.Refresh: returns {returnedAt54} (line 54)"); return returnedAt54; }
     }
 
     internal bool Uninstall()
@@ -62,6 +63,6 @@ internal sealed class ModInstaller
             Current = null;
         }
 
-        return r.IsSuccess && gone;
+        { var returnedAt67 = r.IsSuccess && gone; if (RuleLog.IsOn()) ModLog.Verbose($"ModInstaller.Uninstall: returns {returnedAt67} (line 67)"); return returnedAt67; }
     }
 }

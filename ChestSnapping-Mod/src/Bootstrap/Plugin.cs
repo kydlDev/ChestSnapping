@@ -6,6 +6,7 @@ using HarmonyLib;
 using Jotunn.Managers;
 using Jotunn.Utils;
 using KydlCore.Common;
+using ChestSnapping.Core;
 
 namespace ChestSnapping;
 
@@ -17,7 +18,7 @@ namespace ChestSnapping;
 /// </summary>
 [BepInPlugin(ModGuid, ModName, ModVersion)]
 [BepInDependency(Jotunn.Main.ModGuid)]
-[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.1.1")]     // the KY hub (manifest: KydlDev-KydlCore-1.1.1, same version)
+[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.1.3")]     // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
 // Purely client-side: placed pieces are synced by vanilla, snap points are local helpers. A player without the mod can join;
 // when both sides have it the version must match.
 [NetworkCompatibility(CompatibilityLevel.VersionCheckOnly, VersionStrictness.Patch)]
@@ -28,7 +29,7 @@ public class Plugin : BaseUnityPlugin
     public const string ModGuid = "com.kydldev.ChestSnapping";
     public const string ModName = "ChestSnapping";
     private const string KydlToolsGuid = "com.kydldev.KydlTools";
-    public const string ModVersion = "2.1.1";
+    public const string ModVersion = "2.1.2";
 
     private Harmony _harmony;
     private ConfigReloader _cfgWatcher;
@@ -43,6 +44,8 @@ public class Plugin : BaseUnityPlugin
         ModLog.Info(ModName + " " + ModVersion + " loaded (dll built " + File.GetLastWriteTime(Assembly.GetExecutingAssembly().Location).ToString("yyyy-MM-dd HH:mm:ss") + ")");
 
         ModSettings.Bind(Config);
+        ChestSnapping.Core.RuleLog.Sink = ModLog.Verbose;                   // the pure code logs through ModLog (PROJECT_RULES 8, KydlCore D-103)
+        ChestSnapping.Core.RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
         _cfgWatcher = new ConfigReloader(Config);
         PrefabSets.Rebuild();
         SnapLocalization.Register();
@@ -72,11 +75,11 @@ public class Plugin : BaseUnityPlugin
             CommandManager.Instance.AddConsoleCommand(new ResetCommand());
             CommandManager.Instance.AddConsoleCommand(new InfoCommand());
             CommandManager.Instance.AddConsoleCommand(new ShowCommand());
-            ModLog.Verbose("Plugin: KydlTools is loaded - console commands registered");
+            ModLog.Verbose("Plugin: KydlTools (" + KydlToolsGuid + ") is loaded - console commands registered");
         }
         else
         {
-            ModLog.Verbose("Plugin: KydlTools is not loaded - no console commands");
+            ModLog.Verbose("Plugin: KydlTools (" + KydlToolsGuid + ") is not loaded - no console commands (" + BepInEx.Bootstrap.Chainloader.PluginInfos.Count + " plugins loaded)");
         }
     }
 
@@ -84,7 +87,8 @@ public class Plugin : BaseUnityPlugin
     {
         if (_cfgWatcher != null) _cfgWatcher.Tick();
         bool apiChanged = ChestSnappingApi.TakeRefreshRequest();
-        if (!_refreshQueued && !apiChanged) return;
+        if (!_refreshQueued && !apiChanged) { if (RuleLog.IsOn()) ModLog.Every("Plugin.Update:91", 2d, "Plugin.Update: nothing to refresh (queued " + _refreshQueued + ", api changed " + apiChanged + ")"); return; }
+        if (RuleLog.IsOn()) ModLog.Verbose("Plugin.Update: refreshing the loaded chests (queued " + _refreshQueued + ", api changed " + apiChanged + ")");
         _refreshQueued = false;
 
         if (_installer != null) _installer.Refresh();
@@ -97,6 +101,6 @@ public class Plugin : BaseUnityPlugin
         if (_cfgWatcher != null) { _cfgWatcher.Dispose(); _cfgWatcher = null; }
         if (_installer != null) { _installer.Uninstall(); _installer = null; }
         if (_harmony != null) _harmony.UnpatchSelf();
-        ModLog.Verbose("Plugin: destroyed (patches removed)");
+        ModLog.Verbose("Plugin: destroyed (patches removed " + (_harmony != null) + ", installer released " + (_installer == null) + ")");
     }
 }

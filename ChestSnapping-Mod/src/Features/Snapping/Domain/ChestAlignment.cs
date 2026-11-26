@@ -1,4 +1,5 @@
 using System;
+using ChestSnapping.Core;
 
 namespace ChestSnapping;
 
@@ -16,18 +17,20 @@ internal static class ChestAlignment
     /// <returns>The yaw to use, in 0..360.</returns>
     internal static float AlignedYaw(float ghostYaw, float targetYaw)
     {
+        if (RuleLog.IsOn()) RuleLog.Every("ChestAlignment.AlignedYaw", 2d, $"ChestAlignment.AlignedYaw(ghostYaw={ghostYaw}, targetYaw={targetYaw})");
         float turns = (float)Math.Round(Delta(ghostYaw, targetYaw) / Quarter, MidpointRounding.AwayFromZero);
         float yaw = targetYaw + turns * Quarter;
         yaw %= 360f;
-        return yaw < 0f ? yaw + 360f : yaw;
+        { var returnedAt24 = yaw < 0f ? yaw + 360f : yaw; if (RuleLog.IsOn()) RuleLog.Every("ChestAlignment.AlignedYaw:24", 2d, $"ChestAlignment.AlignedYaw: returns {returnedAt24} (line 24)"); return returnedAt24; }
     }
 
     /// <summary>The signed difference a - b in degrees, wrapped to -180..180.</summary>
     internal static float Delta(float a, float b)
     {
+        if (RuleLog.IsOn()) RuleLog.Every("ChestAlignment.Delta", 2d, $"ChestAlignment.Delta(a={a}, b={b})");
         float d = (a - b) % 360f;
         if (d > 180f) d -= 360f;
         if (d < -180f) d += 360f;
-        return d;
+        { var returnedAt34 = d; if (RuleLog.IsOn()) RuleLog.Every("ChestAlignment.Delta:34", 2d, $"ChestAlignment.Delta: returns {returnedAt34} (line 34)"); return returnedAt34; }
     }
 }

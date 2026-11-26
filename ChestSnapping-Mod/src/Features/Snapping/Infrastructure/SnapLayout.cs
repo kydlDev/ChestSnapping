@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
+using ChestSnapping.Core;
+using KydlCore.Common;
 
 namespace ChestSnapping;
 
@@ -57,11 +59,12 @@ internal static class SnapLayout
         list.Add(Make("Left Center", new Vector3(-1, 0, 0)));
         list.Add(Make("Right Center", new Vector3(1, 0, 0)));
 
-        return list.ToArray();
+        { var returnedAt63 = list.ToArray(); if (RuleLog.IsOn()) ModLog.Verbose($"SnapLayout.Build: returns {returnedAt63} (line 63)"); return returnedAt63; }
     }
 
     private static SnapDef Make(string english, Vector3 factor)
     {
+        if (RuleLog.IsOn()) ModLog.Verbose($"SnapLayout.Make(english={english}, factor={factor})");
         return new SnapDef
         {
             EnglishName = english,
@@ -73,10 +76,11 @@ internal static class SnapLayout
     /// <summary>Index into <see cref="Points"/> for a GameObject name like "$chestsnap_top_center", or -1.</summary>
     public static int IndexOfObjectName(string objectName)
     {
+        if (RuleLog.IsOn()) ModLog.Every("SnapLayout.IndexOfObjectName", 2d, $"SnapLayout.IndexOfObjectName(objectName={objectName})");
         for (int i = 0; i < Points.Length; i++)
             if (string.Equals(Points[i].ObjectName, objectName, StringComparison.Ordinal))
-                return i;
-        return -1;
+                { var returnedAt83 = i; if (RuleLog.IsOn()) ModLog.Every("SnapLayout.IndexOfObjectName:83", 2d, $"SnapLayout.IndexOfObjectName: returns {returnedAt83} (line 83)"); return returnedAt83; }
+        { if (RuleLog.IsOn()) ModLog.Every("SnapLayout.IndexOfObjectName:84", 2d, $"SnapLayout.IndexOfObjectName: returns -1 (line 84) - inputs (objectName={objectName})"); return -1; }
     }
 
     /// <summary>
@@ -85,8 +89,9 @@ internal static class SnapLayout
     /// </summary>
     public static bool TryFindPoint(string key, out int index)
     {
+        if (RuleLog.IsOn()) ModLog.Every("SnapLayout.TryFindPoint", 2d, $"SnapLayout.TryFindPoint(key={key})");
         index = -1;
-        if (string.IsNullOrWhiteSpace(key)) return false;
+        if (string.IsNullOrWhiteSpace(key)) { if (RuleLog.IsOn()) ModLog.Every("SnapLayout.TryFindPoint:95", 2d, $"SnapLayout.TryFindPoint: returns false (line 95) - inputs (key={key})"); return false; }
 
         string k = key.Trim();
 
@@ -94,9 +99,9 @@ internal static class SnapLayout
         int number;
         if (int.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out number))
         {
-            if (number < 1 || number > Points.Length) return false;
+            if (number < 1 || number > Points.Length) { if (RuleLog.IsOn()) ModLog.Every("SnapLayout.TryFindPoint:103", 2d, $"SnapLayout.TryFindPoint: returns false (line 103) - inputs (key={key})"); return false; }
             index = number - 1;
-            return true;
+            { if (RuleLog.IsOn()) ModLog.Every("SnapLayout.TryFindPoint:105", 2d, $"SnapLayout.TryFindPoint: returns true (line 105) - inputs (key={key})"); return true; }
         }
 
         string normalized = k.Replace(' ', '_').Replace('-', '_');
@@ -105,10 +110,10 @@ internal static class SnapLayout
             if (string.Equals(Points[i].EnglishName.Replace(' ', '_'), normalized, StringComparison.OrdinalIgnoreCase))
             {
                 index = i;
-                return true;
+                { if (RuleLog.IsOn()) ModLog.Every("SnapLayout.TryFindPoint:114", 2d, $"SnapLayout.TryFindPoint: returns true (line 114) - inputs (key={key})"); return true; }
             }
         }
 
-        return false;
+        { if (RuleLog.IsOn()) ModLog.Every("SnapLayout.TryFindPoint:118", 2d, $"SnapLayout.TryFindPoint: returns false (line 118) - inputs (key={key})"); return false; }
     }
 }

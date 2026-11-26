@@ -20,6 +20,10 @@
         "prefab": "piece_pot2",
         "turn": 0
       }
+    },
+    {
+      "do": "console",
+      "command": "killall"
     }
   ],
   "asserts": [

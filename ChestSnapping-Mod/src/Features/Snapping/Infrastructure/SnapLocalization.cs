@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using Jotunn.Managers;
+using ChestSnapping.Core;
+using KydlCore.Common;
 
 namespace ChestSnapping;
 
@@ -19,5 +21,6 @@ internal static class SnapLocalization
         }
 
         LocalizationManager.Instance.GetLocalization().AddTranslation("English", english);
+        if (RuleLog.IsOn()) ModLog.Verbose($"SnapLocalization.Register: {english.Count} English snap point name(s) added");
     }
 }

@@ -18,14 +18,14 @@ internal sealed class StackingFeature : IFeature
     public bool Start()
     {
         Running = true;
-        ModLog.Verbose("StackingFeature: started");
+        ModLog.Verbose("StackingFeature: started (running " + Running + ", gate " + IsEnabled() + ")");
         return Running;
     }
 
     public bool Stop()
     {
         Running = false;
-        ModLog.Verbose("StackingFeature: stopped");
+        ModLog.Verbose("StackingFeature: stopped (running " + Running + ", gate " + IsEnabled() + ")");
         return !Running;
     }
 }

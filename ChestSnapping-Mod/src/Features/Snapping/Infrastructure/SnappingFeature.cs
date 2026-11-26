@@ -18,14 +18,14 @@ internal sealed class SnappingFeature : IFeature
     public bool Start()
     {
         Running = true;
-        ModLog.Verbose("SnappingFeature: started");
+        ModLog.Verbose("SnappingFeature: started (running " + Running + ", gate " + IsEnabled() + ")");
         return Running;
     }
 
     public bool Stop()
     {
         Running = false;
-        ModLog.Verbose("SnappingFeature: stopped");
+        ModLog.Verbose("SnappingFeature: stopped (running " + Running + ", gate " + IsEnabled() + ")");
         return !Running;
     }
 }
