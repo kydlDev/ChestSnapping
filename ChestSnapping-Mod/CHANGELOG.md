@@ -8,7 +8,8 @@
 - Fixed: the README showed `[Stacking] Enable` and left out `Enable Stacking`, `SnapRange`, `AlignRotation` and `VisibleBounds`; the settings table now matches the config file.
 
 ### Testing
-- Not tested in game yet (TestLab run pending).
+- Unit tests: 40 passed. Integration tests: 49 passed (including the new logging, diagnostics and FAQ rule tests).
+- In game with DrakesTestLab: the full suite of 21 tests on this build, all green (2026-11-26, run t118-csn), with all KydlDev mods loaded; no errors and no warnings from ChestSnapping.
 
 ## 2.1.1
 
