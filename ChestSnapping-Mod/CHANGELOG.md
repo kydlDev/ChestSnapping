@@ -2,14 +2,14 @@
 
 ## 2.1.2
 
-- Changed: needs KydlCore 1.1.3 or newer.
+- Changed: needs KydlCore 1.2.0 or newer; Jotunn is no longer needed (console commands, texts and the network check now come from KydlCore).
 - Changed: much more detailed debug log (`[DebugLog] Enable`): every step says what it did and with which values, every early stop says why, and frequent lines are throttled so the log stays readable.
 - Docs: the README is shorter; snap point order, modded chests, fine-tuning, the mod-maker API and troubleshooting are now in the mod's FAQ (13 questions).
 - Fixed: the README showed `[Stacking] Enable` and left out `Enable Stacking`, `SnapRange`, `AlignRotation` and `VisibleBounds`; the settings table now matches the config file.
 
 ### Testing
-- Unit tests: 40 passed. Integration tests: 49 passed (including the new logging, diagnostics and FAQ rule tests).
-- In game with DrakesTestLab: the full suite of 21 tests on this build, all green (2026-11-26, run t118-csn), with all KydlDev mods loaded; no errors and no warnings from ChestSnapping.
+- Unit tests: 40 passed. Integration tests: 48 passed (including the new logging, diagnostics and FAQ rule tests).
+- In game with DrakesTestLab: the full suite of 21 tests on this build, all green (2026-11-26, run t116-csn), with all KydlDev mods loaded; no errors and no warnings from ChestSnapping.
 
 ## 2.1.1
 

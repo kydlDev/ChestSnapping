@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using Jotunn.Entities;
 using KydlCore.Common;
 using UnityEngine;
 using ChestSnapping.Core;
@@ -103,7 +102,7 @@ internal static class CommandUtil
 }
 
 /// <summary>chestsnap_list [filter] - shows buildable container prefabs and whether they currently get snap points.</summary>
-internal class ListContainersCommand : ConsoleCommand
+internal class ListContainersCommand : KyCommand
 {
     public override string Name { get { return "chestsnap_list"; } }
 
@@ -148,14 +147,14 @@ internal class ListContainersCommand : ConsoleCommand
         CommandUtil.Print("Add one with: chestsnap_add <prefab_name>");
     }
 
-    public override List<string> CommandOptionList()
+    public override List<string> Options()
     {
         { var returnedAt155 = CommandUtil.ContainerPrefabNames(); if (RuleLog.IsOn()) ModLog.Verbose($"ListContainersCommand.CommandOptionList: returns {returnedAt155} (line 155)"); return returnedAt155; }
     }
 }
 
 /// <summary>chestsnap_add &lt;prefab&gt; - appends a prefab to the ExtraPrefabs config entry (saved to the .cfg).</summary>
-internal class AddPrefabCommand : ConsoleCommand
+internal class AddPrefabCommand : KyCommand
 {
     public override string Name { get { return "chestsnap_add"; } }
 
@@ -190,7 +189,7 @@ internal class AddPrefabCommand : ConsoleCommand
         CommandUtil.Print("Tune where the points sit with chestsnap_show on / chestsnap_grow / chestsnap_shift / chestsnap_point.");
     }
 
-    public override List<string> CommandOptionList()
+    public override List<string> Options()
     {
         List<string> options = CommandUtil.ContainerPrefabNames().Where(n => !PrefabSets.Included.Contains(n)).ToList();
         if (RuleLog.IsOn()) ModLog.Verbose($"AddPrefabCommand.CommandOptionList: {options.Count} container prefab(s) not snapped yet");
@@ -199,7 +198,7 @@ internal class AddPrefabCommand : ConsoleCommand
 }
 
 /// <summary>chestsnap_remove &lt;prefab&gt; - takes a prefab back out of the ExtraPrefabs config entry.</summary>
-internal class RemovePrefabCommand : ConsoleCommand
+internal class RemovePrefabCommand : KyCommand
 {
     public override string Name { get { return "chestsnap_remove"; } }
 
@@ -235,7 +234,7 @@ internal class RemovePrefabCommand : ConsoleCommand
             CommandUtil.Print("Its saved adjustments are kept; clear them with: chestsnap_reset " + name);
     }
 
-    public override List<string> CommandOptionList()
+    public override List<string> Options()
     {
         List<string> options = PrefabSets.ExtraSet.OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList();
         if (RuleLog.IsOn()) ModLog.Verbose($"RemovePrefabCommand.CommandOptionList: {options.Count} extra prefab(s)");
@@ -248,7 +247,7 @@ internal class RemovePrefabCommand : ConsoleCommand
 // ------------------------------------------------------------------------------------------
 
 /// <summary>Common code for chestsnap_shift and chestsnap_grow (both take a prefab and three numbers).</summary>
-internal abstract class BoxAdjustCommand : ConsoleCommand
+internal abstract class BoxAdjustCommand : KyCommand
 {
     protected abstract string What { get; }
     protected abstract string Explanation { get; }
@@ -279,7 +278,7 @@ internal abstract class BoxAdjustCommand : ConsoleCommand
         CommandUtil.NoteIfInactive(name);
     }
 
-    public override List<string> CommandOptionList()
+    public override List<string> Options()
     {
         { var returnedAt287 = CommandUtil.ContainerPrefabNames(); if (RuleLog.IsOn()) ModLog.Verbose($"BoxAdjustCommand.CommandOptionList: returns {returnedAt287} (line 287)"); return returnedAt287; }
     }
@@ -310,7 +309,7 @@ internal class GrowCommand : BoxAdjustCommand
 }
 
 /// <summary>chestsnap_point &lt;prefab&gt; &lt;point&gt; x y z - offsets a single snap point.</summary>
-internal class PointCommand : ConsoleCommand
+internal class PointCommand : KyCommand
 {
     public override string Name { get { return "chestsnap_point"; } }
 
@@ -362,14 +361,14 @@ internal class PointCommand : ConsoleCommand
         CommandUtil.NoteIfInactive(name);
     }
 
-    public override List<string> CommandOptionList()
+    public override List<string> Options()
     {
         { var returnedAt371 = CommandUtil.ContainerPrefabNames(); if (RuleLog.IsOn()) ModLog.Verbose($"PointCommand.CommandOptionList: returns {returnedAt371} (line 371)"); return returnedAt371; }
     }
 }
 
 /// <summary>chestsnap_reset &lt;prefab&gt; [point] - clears adjustments again.</summary>
-internal class ResetCommand : ConsoleCommand
+internal class ResetCommand : KyCommand
 {
     public override string Name { get { return "chestsnap_reset"; } }
 
@@ -420,14 +419,14 @@ internal class ResetCommand : ConsoleCommand
         }
     }
 
-    public override List<string> CommandOptionList()
+    public override List<string> Options()
     {
         { var returnedAt430 = CommandUtil.ContainerPrefabNames(); if (RuleLog.IsOn()) ModLog.Verbose($"ResetCommand.CommandOptionList: returns {returnedAt430} (line 430)"); return returnedAt430; }
     }
 }
 
 /// <summary>chestsnap_info &lt;prefab&gt; - prints the measured box, the adjustments and where each point ends up.</summary>
-internal class InfoCommand : ConsoleCommand
+internal class InfoCommand : KyCommand
 {
     public override string Name { get { return "chestsnap_info"; } }
 
@@ -494,14 +493,14 @@ internal class InfoCommand : ConsoleCommand
         { var returnedAt499 = SnapAdjustments.Get(name) ?? new PrefabAdjust(); if (RuleLog.IsOn()) ModLog.Verbose($"InfoCommand.ChestSnapPoints_Adjust: returns {returnedAt499} (line 499)"); return returnedAt499; }
     }
 
-    public override List<string> CommandOptionList()
+    public override List<string> Options()
     {
         { var returnedAt505 = CommandUtil.ContainerPrefabNames(); if (RuleLog.IsOn()) ModLog.Verbose($"InfoCommand.CommandOptionList: returns {returnedAt505} (line 505)"); return returnedAt505; }
     }
 }
 
 /// <summary>chestsnap_show [on|off] - draws a sphere on every snap point so adjustments are visible.</summary>
-internal class ShowCommand : ConsoleCommand
+internal class ShowCommand : KyCommand
 {
     public override string Name { get { return "chestsnap_show"; } }
 
@@ -531,7 +530,7 @@ internal class ShowCommand : ConsoleCommand
         CommandUtil.Print("Snap point markers " + (on ? "on" : "off") + ".");
     }
 
-    public override List<string> CommandOptionList()
+    public override List<string> Options()
     {
         { var returnedAt543 = new List<string> { "on", "off" }; if (RuleLog.IsOn()) ModLog.Verbose($"ShowCommand.CommandOptionList: returns {returnedAt543} (line 543)"); return returnedAt543; }
     }

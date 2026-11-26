@@ -3,9 +3,8 @@ using System.Reflection;
 using BepInEx;
 using ChestSnapping.Bootstrap;
 using HarmonyLib;
-using Jotunn.Managers;
-using Jotunn.Utils;
 using KydlCore.Common;
+using ChestSnapping.Configuration;
 using ChestSnapping.Core;
 
 namespace ChestSnapping;
@@ -17,11 +16,8 @@ namespace ChestSnapping;
 /// Order in Awake matters: log first, then the config, then everything that uses them.
 /// </summary>
 [BepInPlugin(ModGuid, ModName, ModVersion)]
-[BepInDependency(Jotunn.Main.ModGuid)]
-[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.1.3")]     // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
-// Purely client-side: placed pieces are synced by vanilla, snap points are local helpers. A player without the mod can join;
-// when both sides have it the version must match.
-[NetworkCompatibility(CompatibilityLevel.VersionCheckOnly, VersionStrictness.Patch)]
+[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.0")]     // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
+// Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly; no Jotunn - MIGRATION_PLAN part 0).
 public class Plugin : BaseUnityPlugin
 {
     // ModGuid never changes (it is the config file name: BepInEx/config/com.kydldev.ChestSnapping.cfg).
@@ -44,6 +40,8 @@ public class Plugin : BaseUnityPlugin
         ModLog.Info(ModName + " " + ModVersion + " loaded (dll built " + File.GetLastWriteTime(Assembly.GetExecutingAssembly().Location).ToString("yyyy-MM-dd HH:mm:ss") + ")");
 
         ModSettings.Bind(Config);
+
+        int adminShared = ModSync.ShareAdminOnly(Config);     // network check + server-decided settings (KydlCore KyNetwork)
         ChestSnapping.Core.RuleLog.Sink = ModLog.Verbose;                   // the pure code logs through ModLog (PROJECT_RULES 8, KydlCore D-103)
         ChestSnapping.Core.RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
         _cfgWatcher = new ConfigReloader(Config);
@@ -66,15 +64,15 @@ public class Plugin : BaseUnityPlugin
     {
         if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(KydlToolsGuid))
         {
-            CommandManager.Instance.AddConsoleCommand(new ListContainersCommand());
-            CommandManager.Instance.AddConsoleCommand(new AddPrefabCommand());
-            CommandManager.Instance.AddConsoleCommand(new RemovePrefabCommand());
-            CommandManager.Instance.AddConsoleCommand(new ShiftCommand());
-            CommandManager.Instance.AddConsoleCommand(new GrowCommand());
-            CommandManager.Instance.AddConsoleCommand(new PointCommand());
-            CommandManager.Instance.AddConsoleCommand(new ResetCommand());
-            CommandManager.Instance.AddConsoleCommand(new InfoCommand());
-            CommandManager.Instance.AddConsoleCommand(new ShowCommand());
+            KyCommands.Add(new ListContainersCommand());
+            KyCommands.Add(new AddPrefabCommand());
+            KyCommands.Add(new RemovePrefabCommand());
+            KyCommands.Add(new ShiftCommand());
+            KyCommands.Add(new GrowCommand());
+            KyCommands.Add(new PointCommand());
+            KyCommands.Add(new ResetCommand());
+            KyCommands.Add(new InfoCommand());
+            KyCommands.Add(new ShowCommand());
             ModLog.Verbose("Plugin: KydlTools (" + KydlToolsGuid + ") is loaded - console commands registered");
         }
         else
