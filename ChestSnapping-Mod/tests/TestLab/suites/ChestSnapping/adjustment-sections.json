@@ -1,0 +1,186 @@
+{
+  "name": "adjustment-sections",
+  "description": "Adding a prefab (the F6 Adjustments tab's Add button, SnapAdjustments.Add) gives it its own 48-entry config section at once (Shift 3, Grow 3, 14 points x 3); a bad name is refused; a typed shift applies; Remove takes the section away again",
+  "timeout": 60,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "chestsnapping.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustedList",
+      "expect": "",
+      "label": "nothing is adjusted at start"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustEntries",
+      "args": {
+        "prefab": "piece_chest_wood"
+      },
+      "expect": 0,
+      "label": "no section before the prefab is added"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustAdd",
+      "args": {
+        "prefab": "piece_chest_wood"
+      },
+      "expect": true,
+      "label": "add piece_chest_wood"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustedList",
+      "expect": "piece_chest_wood"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustEntries",
+      "args": {
+        "prefab": "piece_chest_wood"
+      },
+      "expect": 48,
+      "label": "its section: Shift 3 + Grow 3 + 14 points x 3"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustAdd",
+      "args": {
+        "prefab": "piece_chest_wood"
+      },
+      "expect": true,
+      "label": "adding it again changes nothing"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustedList",
+      "expect": "piece_chest_wood"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustAdd",
+      "args": {
+        "prefab": "two words"
+      },
+      "expect": false,
+      "label": "a name with a space is refused"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustAdd",
+      "args": {
+        "prefab": "a,b"
+      },
+      "expect": false,
+      "label": "a name with a comma is refused"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustAdd",
+      "args": {
+        "prefab": "MyMod_Crate"
+      },
+      "expect": true,
+      "label": "a second prefab"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustedList",
+      "expect": "piece_chest_wood, MyMod_Crate",
+      "label": "one block each, in the order they were added"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustSetShiftY",
+      "args": {
+        "prefab": "piece_chest_wood",
+        "y": 0.25
+      },
+      "expect": true
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.adjustDeltaY",
+        "args": {
+          "prefab": "piece_chest_wood"
+        },
+        "expect": 0.25
+      },
+      "timeout": 5
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustRemove",
+      "args": {
+        "prefab": "piece_chest_wood"
+      },
+      "expect": true,
+      "label": "remove piece_chest_wood"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustEntries",
+      "args": {
+        "prefab": "piece_chest_wood"
+      },
+      "expect": 0,
+      "label": "its section is gone"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.adjustDeltaY",
+        "args": {
+          "prefab": "piece_chest_wood"
+        },
+        "expect": 0
+      },
+      "timeout": 5
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustedList",
+      "expect": "MyMod_Crate"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustRemove",
+      "args": {
+        "prefab": "MyMod_Crate"
+      },
+      "expect": true
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustedList",
+      "expect": ""
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustRemove",
+      "args": {
+        "prefab": "MyMod_Crate"
+      },
+      "expect": false,
+      "label": "removing a prefab that is not listed does nothing"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "ChestSnapping"
+    }
+  ]
+}

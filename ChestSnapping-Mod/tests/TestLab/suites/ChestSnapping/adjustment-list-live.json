@@ -1,0 +1,103 @@
+{
+  "name": "adjustment-list-live",
+  "description": "A prefab typed into [Offsets] AdjustedPrefabs (the F1 manager, Gale or the cfg file) gets its section live, without restarting the game; clearing the list removes the sections",
+  "timeout": 60,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "chestsnapping.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "Offsets/AdjustedPrefabs": "piece_chest_wood, MyMod_Crate"
+      }
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.adjustEntries",
+        "args": {
+          "prefab": "piece_chest_wood"
+        },
+        "expect": 48
+      },
+      "timeout": 5
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.adjustEntries",
+        "args": {
+          "prefab": "MyMod_Crate"
+        },
+        "expect": 48
+      },
+      "timeout": 5
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustedList",
+      "expect": "piece_chest_wood, MyMod_Crate"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "Offsets/AdjustedPrefabs": "MyMod_Crate"
+      }
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.adjustEntries",
+        "args": {
+          "prefab": "piece_chest_wood"
+        },
+        "expect": 0
+      },
+      "timeout": 5
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustEntries",
+      "args": {
+        "prefab": "MyMod_Crate"
+      },
+      "expect": 48,
+      "label": "the prefab that stays in the list keeps its section"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "Offsets/AdjustedPrefabs": ""
+      }
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.adjustEntries",
+        "args": {
+          "prefab": "MyMod_Crate"
+        },
+        "expect": 0
+      },
+      "timeout": 5
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "ChestSnapping"
+    }
+  ]
+}

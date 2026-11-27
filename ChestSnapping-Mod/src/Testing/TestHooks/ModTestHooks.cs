@@ -67,6 +67,30 @@ internal static partial class ModTestHooks
         return (float)Math.Round(applied[0].y - plain[0].y, 3);
     }
 
+    /// <summary>Adds a prefab to the adjusted list, like the F6 tab's Add button. Expected outcome: true.</summary>
+    [TestHook("chestsnapping.adjustAdd")]
+    private static bool AdjustAdd(string prefab) { return SnapAdjustments.Add(prefab); }
+
+    /// <summary>Removes a prefab from the adjusted list, like the F6 tab's Remove button. Expected outcome: true when it was listed.</summary>
+    [TestHook("chestsnapping.adjustRemove")]
+    private static bool AdjustRemove(string prefab) { return SnapAdjustments.Remove(prefab); }
+
+    /// <summary>The adjusted prefabs, joined with ", " (what the F6 tab shows, one block each).</summary>
+    [TestHook("chestsnapping.adjustedList")]
+    private static string AdjustedList() { return AdjustmentKeys.JoinList(SnapAdjustments.Names()); }
+
+    /// <summary>How many config entries the section "Adjust: prefab" has right now. Expected outcome: 48 for a listed prefab (Shift 3, Grow 3, 14 points x 3), 0 otherwise.</summary>
+    [TestHook("chestsnapping.adjustEntries")]
+    private static int AdjustEntries(string prefab) { return SnapAdjustments.EntryCount(prefab); }
+
+    /// <summary>Sets the shift on Y of a prefab through the same call the console commands use (SnapAdjustments.Edit), which writes the config entries.</summary>
+    [TestHook("chestsnapping.adjustSetShiftY")]
+    private static bool AdjustSetShiftY(string prefab, float y)
+    {
+        SnapAdjustments.Edit(prefab, a => a.Shift = new Vector3(a.Shift.x, y, a.Shift.z));
+        return SnapAdjustments.Get(prefab) != null || y == 0f;
+    }
+
     /// <summary>
     /// "override" when StackingPatch would count the aimed-at piece as a support for a placement test of the ghost piece (chest on chest), else "none".
     /// Uses the real prefabs and the real decision code; nothing is placed.

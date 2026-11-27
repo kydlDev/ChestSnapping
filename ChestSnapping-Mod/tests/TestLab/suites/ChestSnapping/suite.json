@@ -74,6 +74,12 @@
     },
     {
       "guid": "com.kydldev.ChestSnapping",
+      "section": "Offsets",
+      "key": "AdjustedPrefabs",
+      "value": ""
+    },
+    {
+      "guid": "com.kydldev.ChestSnapping",
       "section": "General",
       "key": "Enable Stacking",
       "value": "true"
@@ -93,6 +99,8 @@
     "snap-points",
     "excluded-prefab",
     "adjustment-applies",
+    "adjustment-list-live",
+    "adjustment-sections",
     "stacking",
     "api-register",
     "stack-placement",

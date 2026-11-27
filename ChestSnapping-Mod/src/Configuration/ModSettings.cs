@@ -24,7 +24,8 @@ internal static class ModSettings
 
     // [Offsets]
     public static ConfigEntry<bool> OffsetsEnable;
-    public static ConfigEntry<string> Adjustments;
+    public static ConfigEntry<string> AdjustedPrefabs;
+    public static ConfigEntry<string> Adjustments;   // the one-line text of version 2.1; read once and moved into the per-prefab sections (hidden)
 
     // [Stacking]
     public static ConfigEntry<bool> StackingEnable;
@@ -106,18 +107,20 @@ internal static class ModSettings
             "much smaller than what you see, so chests overlapped. Off: colliders only, like version 1.");
 
         OffsetsEnable = config.Bind("General", "Enable Offsets", Old(config, "Offsets", "Enable"),
-            "Apply the saved per-prefab adjustments (PrefabAdjustments) to where the snap points sit. Off uses the measured chest box as it is.");
+            "Apply the per-prefab adjustments (the Adjust: <prefab> sections) to where the snap points sit. Off uses the measured chest box as it is.");
 
+        AdjustedPrefabs = config.Bind("Offsets", "AdjustedPrefabs", "",
+            "The prefabs whose snap points you adjust, separated by commas (for example: piece_chest_wood, MyMod_Crate). Each prefab in this list gets its own section " +
+            "'Adjust: <prefab>' in this file and its own block in the F6 'Adjustments' tab, with Shift (moves all points together), Grow (makes the snap box bigger or smaller) " +
+            "and one X / Y / Z offset for each of the 14 snap points. All distances are in metres along the chest's own axes (+X right, +Y up, +Z front); " +
+            "'.' is always the decimal separator. Add a prefab in the F6 tab, or type its name here; removing a name removes its section.");
+
+        // read once at start: whatever text is in this entry is moved into the 'Adjust: <prefab>' sections and the entry is emptied; it is not shown in the menus
         Adjustments = config.Bind("Offsets", "PrefabAdjustments", "",
-            "Per-prefab tweaks to where the snap points sit. Usually changed with the console commands " +
-            "chestsnap_shift / chestsnap_grow / chestsnap_point / chestsnap_reset (use chestsnap_show on to see the points), " +
-            "but you can also edit it by hand. " +
-            "Format: entries separated by ';', each 'prefab: shift=x,y,z grow=x,y,z p5=x,y,z'. " +
-            "Distances are in meters along the chest's own axes (+X right, +Y up, +Z front), '.' is always the decimal separator. " +
-            "shift moves all points together. grow is added to the half-size of the snap box per axis " +
-            "(0.05 = 10 cm bigger on that axis, negative = smaller). " +
-            "pN adds an offset to a single point, N = 1-14 in Q/E cycling order. " +
-            "Example: MyMod_Crate: shift=0,0.05,0 grow=-0.02,0,-0.02 p5=0,0.1,0");
+            new ConfigDescription("Single-line adjustments (prefab: shift=x,y,z grow=x,y,z p5=x,y,z; next prefab ...). Moved into the per-prefab sections when the game starts.",
+                null, new ConfigurationManagerAttributes { Browsable = false }));
+
+        SnapAdjustments.Initialize(config);
 
         StackingEnable = config.Bind("General", "Enable Stacking", Old(config, "Stacking", "Enable"),
             "Lets you place a chest on top of (or next to) another chest without a plank or floor in between. " +

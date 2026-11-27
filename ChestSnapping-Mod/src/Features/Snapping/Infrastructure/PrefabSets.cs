@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using ChestSnapping.Core;
 using KydlCore.Common;
@@ -49,6 +49,6 @@ internal static class PrefabSets
         Included = all;
         if (RuleLog.IsOn()) ModLog.Every("PrefabSets.Rebuild", 2d, $"PrefabSets.Rebuild: {Included.Count} included ({ExtraSet.Count} extra), {Excluded.Count} excluded");
 
-        SnapAdjustments.Load(ModSettings.Adjustments.Value);
+        SnapAdjustments.Refresh();
     }
 }

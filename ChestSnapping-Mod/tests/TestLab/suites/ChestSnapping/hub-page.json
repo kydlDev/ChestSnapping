@@ -1,6 +1,6 @@
 {
   "name": "hub-page",
-  "description": "KydlCore acceptance (spec 4): the mod is in the F6 hub with its Settings tab, the hub opens and closes cleanly",
+  "description": "KydlCore acceptance (spec 4): the mod is in the F6 hub with its Settings and Adjustments tabs, the hub opens and closes cleanly",
   "timeout": 60,
   "steps": [
     {
@@ -39,6 +39,15 @@
       },
       "contains": "settings",
       "label": "settings tab"
+    },
+    {
+      "do": "hook",
+      "name": "kc.hubTabs",
+      "args": {
+        "mod": "com.kydldev.ChestSnapping"
+      },
+      "contains": "adjustments",
+      "label": "adjustments tab"
     },
     {
       "do": "hook",
