@@ -1,6 +1,6 @@
 {
   "name": "adjustment-sections",
-  "description": "Adding a prefab (the F6 Adjustments tab's Add button, SnapAdjustments.Add) gives it its own 48-entry config section at once (Shift 3, Grow 3, 14 points x 3); a bad name is refused; a typed shift applies; Remove takes the section away again",
+  "description": "Adding a prefab (the F6 Offsets tab's Add button, SnapAdjustments.Add) gives it its own 49-entry config section at once (Visible Bounds 1, Shift 3, Grow 3, 14 points x 3); a bad name is refused; a typed shift applies; Remove takes the section away again",
   "timeout": 60,
   "steps": [
     {
@@ -44,8 +44,8 @@
       "args": {
         "prefab": "piece_chest_wood"
       },
-      "expect": 48,
-      "label": "its section: Shift 3 + Grow 3 + 14 points x 3"
+      "expect": 49,
+      "label": "its section: Visible Bounds 1 + Shift 3 + Grow 3 + 14 points x 3"
     },
     {
       "do": "hook",

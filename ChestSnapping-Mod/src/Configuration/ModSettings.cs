@@ -21,6 +21,7 @@ internal static class ModSettings
     public static ConfigEntry<float> SnapRange;
     public static ConfigEntry<bool> AlignRotation;
     public static ConfigEntry<bool> VisibleBounds;
+    public static ConfigEntry<bool> GlobalVisibleBounds;
 
     // [Offsets]
     public static ConfigEntry<bool> OffsetsEnable;
@@ -81,8 +82,7 @@ internal static class ModSettings
             "Comma-separated prefab names of additional chests/containers that should get snap points " +
             "(modded chests, or vanilla chests added in a future update). " +
             "Example: piece_chest_custom, MyMod_BigCrate. " +
-            "Run the console command 'chestsnap_list' to see candidate prefab names, " +
-            "or 'chestsnap_add <prefab>' to add one without editing this file.");
+                        "Add a name here, then check the chest snaps in game.");
 
         ExcludedPrefabs = config.Bind("Prefabs", "ExcludedPrefabs", "",
             "Comma-separated prefab names that should NOT get snap points, even if they are in the built-in list " +
@@ -104,18 +104,22 @@ internal static class ModSettings
 
         VisibleBounds = config.Bind("Prefabs", "VisibleBounds", true,
             "Measure the chest box from its colliders AND its closed, visible meshes (not the open lid), because some chests (for example the Grausten chest) have a collider " +
-            "much smaller than what you see, so chests overlapped. Off: colliders only, like version 1.");
+            "much smaller than what you see, so chests overlapped. Off: colliders only, like version 1. Which chests follow this: see Global Visible Bounds.");
+
+        GlobalVisibleBounds = config.Bind("Prefabs", "Global Visible Bounds", true,
+            "On: every chest follows the VisibleBounds setting above. Off: each prefab with an 'Offsets - <prefab>' section uses its own 'Visible Bounds' entry (F6 > Offsets), " +
+            "and every other chest uses VisibleBounds. So with this off and VisibleBounds off, only the prefabs you switched on measure their visible meshes.");
 
         OffsetsEnable = config.Bind("General", "Enable Offsets", Old(config, "Offsets", "Enable"),
-            "Apply the per-prefab adjustments (the Adjust: <prefab> sections) to where the snap points sit. Off uses the measured chest box as it is.");
+            "Apply the per-prefab adjustments (the Offsets - <prefab> sections) to where the snap points sit. Off uses the measured chest box as it is.");
 
         AdjustedPrefabs = config.Bind("Offsets", "AdjustedPrefabs", "",
             "The prefabs whose snap points you adjust, separated by commas (for example: piece_chest_wood, MyMod_Crate). Each prefab in this list gets its own section " +
-            "'Adjust: <prefab>' in this file and its own block in the F6 'Adjustments' tab, with Shift (moves all points together), Grow (makes the snap box bigger or smaller) " +
+            "'Offsets - <prefab>' in this file and its own block in the F6 'Offsets' tab, with Shift (moves all points together), Grow (makes the snap box bigger or smaller) " +
             "and one X / Y / Z offset for each of the 14 snap points. All distances are in metres along the chest's own axes (+X right, +Y up, +Z front); " +
             "'.' is always the decimal separator. Add a prefab in the F6 tab, or type its name here; removing a name removes its section.");
 
-        // read once at start: whatever text is in this entry is moved into the 'Adjust: <prefab>' sections and the entry is emptied; it is not shown in the menus
+        // read once at start: whatever text is in this entry is moved into the 'Offsets - <prefab>' sections and the entry is emptied; it is not shown in the menus
         Adjustments = config.Bind("Offsets", "PrefabAdjustments", "",
             new ConfigDescription("Single-line adjustments (prefab: shift=x,y,z grow=x,y,z p5=x,y,z; next prefab ...). Moved into the per-prefab sections when the game starts.",
                 null, new ConfigurationManagerAttributes { Browsable = false }));

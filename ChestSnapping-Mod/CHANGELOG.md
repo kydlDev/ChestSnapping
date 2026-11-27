@@ -5,15 +5,17 @@
 - Changed: needs KydlCore 1.2.0 or newer; Jotunn is no longer needed (console commands, texts and the network check now come from KydlCore).
 - Changed: much more detailed debug log (`[DebugLog] Enable`): every step says what it did and with which values, every early stop says why, and frequent lines are throttled so the log stays readable.
 - Docs: the README is shorter; snap point order, modded chests, fine-tuning, the mod-maker API and troubleshooting are now in the mod's FAQ (13 questions).
-- New: the F6 hub has an **Adjustments** tab. Add any chest prefab (pick a known one or type a name) and it gets its own block with a number box for everything: Shift X / Y / Z, Grow X / Y / Z and an X / Y / Z offset for each of the 14 snap points. The prefabs are listed one under the other with a line between them, each block opens and closes, and **Remove** takes a prefab away. Changes apply to the chests in the world at once.
-- Changed: the adjustments are now one config section per prefab (`[Adjust: <prefab>]`, 48 numbers) and `[Offsets] AdjustedPrefabs` lists the prefabs, so the F1 manager, Gale and the cfg file show the same numbers. A prefab typed into the list gets its section and its block live, without restarting the game. The single-line `[Offsets] PrefabAdjustments` text is moved into the sections the first time the game starts with this version.
+- New: the F6 hub has an **Offsets** tab. Add any chest prefab (pick a known one or type a name) and it gets its own block with a number box for everything: Shift X / Y / Z, Grow X / Y / Z and an X / Y / Z offset for each of the 14 snap points. The prefabs are listed one under the other with a line between them, each block opens and closes, and **Remove** takes a prefab away. Changes apply to the chests in the world at once.
+- Changed: the adjustments are now one config section per prefab (`[Offsets - <prefab>]`, 48 numbers) and `[Offsets] AdjustedPrefabs` lists the prefabs, so the F1 manager, Gale and the cfg file show the same numbers. A prefab typed into the list gets its section and its block live, without restarting the game. The single-line `[Offsets] PrefabAdjustments` text is moved into the sections the first time the game starts with this version.
 - Docs: the README settings table and the FAQ (fine-tuning, wrong snap points) describe the new tab and sections; `VisibleBounds` is in the README table.
+- New: `[Prefabs] Global Visible Bounds` (on by default): on, every chest follows `VisibleBounds` as before; off, each prefab in the Offsets tab uses its own new **Visible Bounds** checkbox (a prefab without a block uses `VisibleBounds`), so with both off only the prefabs you ticked measure their visible model. Chests that are already placed follow at once.
+- Docs: the README and the FAQ no longer mention console commands (players do not have them).
 - Fixed: the README showed `[Stacking] Enable` and left out `Enable Stacking`, `SnapRange`, `AlignRotation` and `VisibleBounds`; the settings table now matches the config file.
 
 ### Testing
-- Unit tests: 83 passed. Integration tests: 48 passed (including the new logging, diagnostics and FAQ rule tests).
-- In game with DrakesTestLab: the full suite of 23 tests on this build, all green (2026-11-27, run t128-csn-full), with all KydlDev mods loaded; no errors and no warnings from ChestSnapping. The new tests cover the per-prefab sections, adding a prefab live, the numbers applying to the chests, and the Adjustments tab.
-- Not checked by a test: how the Adjustments tab looks (layout, open/close, spacing); that needs an in-game look.
+- Unit tests: 97 passed. Integration tests: 48 passed (including the new logging, diagnostics and FAQ rule tests).
+- In game with DrakesTestLab: the full suite of 26 tests on this build, all green (2026-11-27, run t133-csn-full), with all KydlDev mods loaded; no errors and no warnings from ChestSnapping. The new tests cover the per-prefab sections, adding a prefab live, the numbers applying to the chests, the F6 tab, the Visible Bounds switches (global and per prefab, on the real measured box) and a placed chest following them live.
+- Screenshots of the F6 Offsets tab and the Prefabs tab were taken with GameProbe in the same test run and looked at (layout, order of the entries, add row, checkboxes).
 
 ## 2.1.1
 

@@ -1,0 +1,180 @@
+{
+  "name": "hub-adjustments-look",
+  "description": "Opens the F6 hub on the Offsets tab with two prefabs, opens one block and the Settings tab, and takes GameProbe screenshots (PageUp) of each for a look at the layout (checked by hand in _testruns)",
+  "timeout": 90,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "chestsnapping.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustAdd",
+      "args": {
+        "prefab": "piece_chest_wood"
+      },
+      "expect": true
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustAdd",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": true
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustSetShiftY",
+      "args": {
+        "prefab": "piece_chest_wood",
+        "y": 0.05
+      },
+      "expect": true
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustSetVisible",
+      "args": {
+        "prefab": "piece_chest_grausten",
+        "on": false
+      },
+      "expect": true
+    },
+    {
+      "do": "hook",
+      "name": "kc.hubOpen",
+      "args": {
+        "mod": "com.kydldev.ChestSnapping",
+        "tab": "settings\u001fOffsets"
+      },
+      "expect": true
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "kc.hubIsOpen",
+        "expect": true
+      },
+      "timeout": 5
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "pressKey",
+      "key": "PageUp",
+      "frames": 3
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "log",
+      "message": "GameProbe screenshot taken: Offsets tab, two blocks closed"
+    },
+    {
+      "do": "click",
+      "button": "piece_chest_grausten"
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "check",
+      "check": "screenText",
+      "contains": "Visible Bounds",
+      "label": "the opened block shows its Visible Bounds checkbox"
+    },
+    {
+      "do": "pressKey",
+      "key": "PageUp",
+      "frames": 3
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "log",
+      "message": "GameProbe screenshot taken: Offsets tab, the Grausten block open (Visible Bounds checkbox on top)"
+    },
+    {
+      "do": "hook",
+      "name": "kc.hubOpen",
+      "args": {
+        "mod": "com.kydldev.ChestSnapping",
+        "tab": "settings\u001fPrefabs"
+      },
+      "expect": true
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "check",
+      "check": "screenText",
+      "contains": "Global Visible Bounds",
+      "label": "the Settings tab shows Global Visible Bounds"
+    },
+    {
+      "do": "pressKey",
+      "key": "PageUp",
+      "frames": 3
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "log",
+      "message": "GameProbe screenshot taken: Settings tab with Global Visible Bounds"
+    },
+    {
+      "do": "hook",
+      "name": "kc.hubClose"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "kc.hubIsOpen",
+        "expect": false
+      },
+      "timeout": 5
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustRemove",
+      "args": {
+        "prefab": "piece_chest_wood"
+      },
+      "expect": true
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustRemove",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": true
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "ChestSnapping"
+    }
+  ]
+}

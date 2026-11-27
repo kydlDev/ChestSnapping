@@ -8,21 +8,24 @@ namespace ChestSnapping;
 /// <summary>
 /// Pure naming rules of the per-prefab adjustments: which config section and which entry names hold which value, and how the list of adjusted prefabs
 /// ([Offsets] AdjustedPrefabs) is read and edited. No game types, so the unit tests reach all of it.
-/// Every adjusted prefab has its own section "Adjust: &lt;prefab&gt;" with these entries: Shift X / Y / Z, Grow X / Y / Z and for each snap point
+/// Every adjusted prefab has its own section "Offsets - &lt;prefab&gt;" with these entries: Shift X / Y / Z, Grow X / Y / Z and for each snap point
 /// "Point N &lt;name&gt; X / Y / Z" (N = 1-14, the Q / E cycling order).
 /// </summary>
 internal static class AdjustmentKeys
 {
     /// <summary>The start of every section name that holds the values of one prefab.</summary>
-    internal const string SectionPrefix = "Adjust: ";
+    internal const string SectionPrefix = "Offsets - ";
 
     /// <summary>The longest prefab name that is accepted (a config section name stays readable).</summary>
     internal const int MaxNameLength = 80;
 
+    /// <summary>The entry of a prefab section that switches the visible-mesh box on or off for that prefab.</summary>
+    internal const string VisibleBoundsKey = "Visible Bounds";
+
     private static readonly char[] AxisNames = { 'X', 'Y', 'Z' };
     private static readonly char[] Forbidden = { '[', ']', '=', ',', ';', '\n', '\r', '\t', '\\' };
 
-    /// <summary>The config section of a prefab: "Adjust: piece_chest_wood".</summary>
+    /// <summary>The config section of a prefab: "Offsets - piece_chest_wood".</summary>
     /// <param name="prefab">The prefab name.</param>
     /// <returns>The section name.</returns>
     internal static string SectionOf(string prefab)

@@ -490,7 +490,7 @@ internal class InfoCommand : KyCommand
     private static PrefabAdjust ChestSnapPoints_Adjust(string name)
     {
         if (RuleLog.IsOn()) ModLog.Verbose($"InfoCommand.ChestSnapPoints_Adjust(name={name})");
-        { var returnedAt499 = SnapAdjustments.Get(name) ?? new PrefabAdjust(); if (RuleLog.IsOn()) ModLog.Verbose($"InfoCommand.ChestSnapPoints_Adjust: returns {returnedAt499} (line 499)"); return returnedAt499; }
+        { var returnedAt499 = SnapAdjustments.Get(name) ?? new PrefabAdjust(); if (RuleLog.IsOn()) ModLog.Verbose($"InfoCommand.ChestSnapPoints_Offsets - returns {returnedAt499} (line 499)"); return returnedAt499; }
     }
 
     public override List<string> Options()

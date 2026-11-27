@@ -13,7 +13,7 @@ namespace ChestSnapping.Presentation.Hub.Pages;
 /// <summary>
 /// The F6 "Adjustments" tab (user, 2026-11-27): the prefabs whose snap points are adjusted, one under the other with a line between them. Each prefab is a block
 /// with its name, a short summary, a button that opens / closes its numbers and a Remove button; the numbers are the entries of its config section
-/// "Adjust: &lt;prefab&gt;" drawn by the hub's own settings page (Shift X / Y / Z, Grow X / Y / Z, 14 points with X / Y / Z each), so a change is saved
+/// "Offsets - &lt;prefab&gt;" drawn by the hub's own settings page (Shift X / Y / Z, Grow X / Y / Z, 14 points with X / Y / Z each), so a change is saved
 /// and applied at once. A row at the top adds a prefab (pick a known chest, or type any prefab name). Drawing only: the rules are in AdjustmentKeys, the storage in SnapAdjustments.
 /// </summary>
 internal static class AdjustmentsPage
@@ -53,8 +53,7 @@ internal static class AdjustmentsPage
         if (RuleLog.IsOn()) ModLog.Verbose($"AdjustmentsPage.Fill(open={open.Count} open, typed={typed})");
         root.Clear();
         root.Add(UiControls.Note("Fine-tune where the snap points of a chest sit. Add a prefab, open its block and type the numbers (metres along the chest's own axes: X right, Y up, Z front). " +
-                                 "Shift moves all 14 points together, Grow makes the snap box bigger (+) or smaller (-) on that axis, and each point has its own X / Y / Z offset. " +
-                                 "Turn on the chest preview with the console command chestsnap_show on (KydlTools) to see the points."));
+                                 "Shift moves all 14 points together, Grow makes the snap box bigger (+) or smaller (-) on that axis, and each point has its own X / Y / Z offset. The Visible Bounds checkbox of a prefab counts only while Global Visible Bounds is off (Prefabs tab)."));
         root.Add(AddRow(root, config, open, typed));
 
         List<string> names = SnapAdjustments.Names();
@@ -79,6 +78,7 @@ internal static class AdjustmentsPage
         string text = typed;
         TextField field = UiControls.TextField(text, AdjustmentKeys.MaxNameLength, v => text = v);
         field.style.minWidth = 220;
+        field.style.flexGrow = 1; // the add row fills the width of the window
 
         var known = new List<string>();
         foreach (string p in PrefabSets.Included)
@@ -104,8 +104,11 @@ internal static class AdjustmentsPage
             }
         };
 
+        VisualElement pick = UiControls.Dropdown(known, PickText, n => n == PickText ? PickText : n, chosen => add(chosen));
+        pick.style.minWidth = 300;
+        pick.style.flexGrow = 1;
         { var returnedAt96 = UiControls.Line(
-              UiControls.Dropdown(known, PickText, n => n == PickText ? PickText : n, chosen => add(chosen)),
+              pick,
               field,
               UiControls.Button("Add prefab", () => add(text), true)); if (RuleLog.IsOn()) ModLog.Verbose($"AdjustmentsPage.AddRow: returns the add row ({known.Count} known chest(s) to pick from) (line 96)"); return returnedAt96; }
     }

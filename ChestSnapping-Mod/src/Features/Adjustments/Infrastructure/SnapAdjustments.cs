@@ -34,7 +34,7 @@ internal sealed class PrefabAdjust
 }
 
 /// <summary>
-/// The saved per-prefab adjustments. Storage (2.2): every adjusted prefab has its own config section "Adjust: &lt;prefab&gt;" with a number entry per value
+/// The saved per-prefab adjustments. Storage (2.2): every adjusted prefab has its own config section "Offsets - &lt;prefab&gt;" with a number entry per value
 /// (Shift X / Y / Z, Grow X / Y / Z, Point N ... X / Y / Z), so the F6 hub, the F1 manager, Gale and a text editor all show and change the same numbers.
 /// [Offsets] AdjustedPrefabs lists which prefabs have a section; an entry is bound (and shows up) only for those. The old single-line
 /// [Offsets] PrefabAdjustments text is read once and moved into the sections (ImportLegacy).
@@ -47,6 +47,7 @@ internal static class SnapAdjustments
         public readonly ConfigEntry<float>[] Shift = new ConfigEntry<float>[3];
         public readonly ConfigEntry<float>[] Grow = new ConfigEntry<float>[3];
         public readonly ConfigEntry<float>[] Points = new ConfigEntry<float>[14 * 3];
+        public ConfigEntry<bool> Visible;
     }
 
     private static readonly Dictionary<string, Entries> Bound = new Dictionary<string, Entries>(StringComparer.OrdinalIgnoreCase);
@@ -81,7 +82,7 @@ internal static class SnapAdjustments
         if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.EntryCount(prefab={prefab})");
         Ensure();
         Entries e;
-        int count = prefab != null && Bound.TryGetValue(prefab.Trim(), out e) ? e.Shift.Length + e.Grow.Length + e.Points.Length : 0;
+        int count = prefab != null && Bound.TryGetValue(prefab.Trim(), out e) ? e.Shift.Length + e.Grow.Length + e.Points.Length + 1 : 0;
         { var returnedAt104 = count; if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.EntryCount: returns {returnedAt104} entries for '{prefab}' (line 104)"); return returnedAt104; }
     }
 
@@ -90,6 +91,40 @@ internal static class SnapAdjustments
     {
         if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.Active", 2d, $"SnapAdjustments.Active(prefab={prefab})");
         { var returnedAt96 = ModSettings.OffsetsOn ? Get(prefab) : null; if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.Active:96", 2d, $"SnapAdjustments.Active: returns {returnedAt96} (line 96)"); return returnedAt96; }
+    }
+
+    /// <summary>The prefab's own Visible Bounds entry, or null when the prefab has no adjustment section.</summary>
+    internal static bool? VisibleBoundsOf(string prefab)
+    {
+        if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.VisibleBoundsOf", 2d, $"SnapAdjustments.VisibleBoundsOf(prefab={prefab})");
+        Ensure();
+        Entries e;
+        bool? own = prefab != null && Bound.TryGetValue(prefab.Trim(), out e) ? e.Visible.Value : (bool?)null;
+        { var returnedAt110 = own; if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.VisibleBoundsOf:110", 2d, $"SnapAdjustments.VisibleBoundsOf: returns {returnedAt110} for '{prefab}' (line 110)"); return returnedAt110; }
+    }
+
+    /// <summary>Sets the prefab's own Visible Bounds entry (adding the prefab to the adjusted list when needed).</summary>
+    /// <returns>True when the prefab has the entry afterwards.</returns>
+    internal static bool SetVisibleBounds(string prefab, bool on)
+    {
+        if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.SetVisibleBounds(prefab={prefab}, on={on})");
+        if (!Add(prefab))
+        {
+            { var returnedAt117 = false; if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.SetVisibleBounds: returns {returnedAt117} - '{prefab}' is not a usable prefab name (line 117)"); return returnedAt117; }
+        }
+
+        Bound[prefab.Trim()].Visible.Value = on;
+        _stale = true;
+        { var returnedAt125 = Bound[prefab.Trim()].Visible.Value == on; if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.SetVisibleBounds: returns {returnedAt125} for '{prefab}' set to {on} (line 125)"); return returnedAt125; }
+    }
+
+    /// <summary>Does this prefab's snap box include its visible meshes (Global Visible Bounds, VisibleBounds and the prefab's own entry)?</summary>
+    internal static bool VisibleBoundsOn(string prefab)
+    {
+        if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.VisibleBoundsOn", 2d, $"SnapAdjustments.VisibleBoundsOn(prefab={prefab})");
+        bool global = ModSettings.GlobalVisibleBounds == null || ModSettings.GlobalVisibleBounds.Value;
+        bool globalValue = ModSettings.VisibleBounds != null && ModSettings.VisibleBounds.Value;
+        { var returnedAt124 = VisibleBoundsRules.Effective(global, globalValue, VisibleBoundsOf(prefab)); if (RuleLog.IsOn()) ModLog.Every("SnapAdjustments.VisibleBoundsOn:124", 2d, $"SnapAdjustments.VisibleBoundsOn: returns {returnedAt124} for '{prefab}' (line 124)"); return returnedAt124; }
     }
 
     /// <summary>The saved adjustment for this prefab, or null if it has none (a listed prefab whose values are all zero has none either).</summary>
@@ -250,6 +285,13 @@ internal static class SnapAdjustments
         { var returnedAt242 = Bound.Count; if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.Sync: returns {returnedAt242} prefab(s) with a section ({cache.Count} adjusted, {gone.Count} section(s) removed) (line 242)"); return returnedAt242; }
     }
 
+    /// <summary>The order tag of the n-th entry of a block (0 = first): the manager shows a higher number higher.</summary>
+    private static ConfigurationManagerAttributes OrderOf(int n)
+    {
+        if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.OrderOf(n={n})");
+        { var returnedAt1 = new ConfigurationManagerAttributes { Order = 1000 - n }; if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.OrderOf: returns order {returnedAt1.Order} for entry {n} (line 1)"); return returnedAt1; }
+    }
+
     private static Entries BindSection(string prefab)
     {
         if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.BindSection(prefab={prefab})");
@@ -257,16 +299,20 @@ internal static class SnapAdjustments
         var e = new Entries();
         const string axes = "metres along the chest's own axes (X right, Y up, Z front)";
 
+        e.Visible = _config.Bind(section, AdjustmentKeys.VisibleBoundsKey, ModSettings.VisibleBounds != null && ModSettings.VisibleBounds.Value,
+            new ConfigDescription("Measure the snap box of " + prefab + " from its colliders AND its closed, visible meshes (not the open lid). Used for this prefab when [Prefabs] Global Visible Bounds is off; " +
+                "when that is on, every chest follows [Prefabs] VisibleBounds instead.", null, OrderOf(0)));
+
         for (int a = 0; a < 3; a++)
         {
             e.Shift[a] = _config.Bind(section, AdjustmentKeys.AxisKey("Shift", a), 0f,
-                new ConfigDescription("Moves all 14 snap points of " + prefab + " together along this axis, in " + axes + ". A positive number moves them the way the axis points."));
+                new ConfigDescription("Moves all 14 snap points of " + prefab + " together along this axis, in " + axes + ". A positive number moves them the way the axis points.", null, OrderOf(1 + a)));
         }
 
         for (int a = 0; a < 3; a++)
         {
             e.Grow[a] = _config.Bind(section, AdjustmentKeys.AxisKey("Grow", a), 0f,
-                new ConfigDescription("Added to the half-size of the snap box of " + prefab + " along this axis, in metres: 0.05 makes the box 10 cm bigger on that axis, a negative number makes it smaller."));
+                new ConfigDescription("Added to the half-size of the snap box of " + prefab + " along this axis, in metres: 0.05 makes the box 10 cm bigger on that axis, a negative number makes it smaller.", null, OrderOf(4 + a)));
         }
 
         for (int i = 0; i < SnapLayout.Points.Length; i++)
@@ -274,7 +320,7 @@ internal static class SnapAdjustments
             for (int a = 0; a < 3; a++)
             {
                 e.Points[i * 3 + a] = _config.Bind(section, AdjustmentKeys.PointKey(i, SnapLayout.Points[i].EnglishName, a), 0f,
-                    new ConfigDescription("Moves only snap point " + (i + 1) + " (" + SnapLayout.Points[i].EnglishName + ") of " + prefab + ", in " + axes + ". Point numbers follow the Q / E cycling order."));
+                    new ConfigDescription("Moves only snap point " + (i + 1) + " (" + SnapLayout.Points[i].EnglishName + ") of " + prefab + ", in " + axes + ". Point numbers follow the Q / E cycling order.", null, OrderOf(7 + i * 3 + a)));
             }
         }
 
@@ -297,8 +343,13 @@ internal static class SnapAdjustments
             }
         }
 
+        if (e.Visible != null && map.Remove(e.Visible.Definition))
+        {
+            removed++;
+        }
+
         _config.Save();
-        if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.UnbindSection: removed {removed} of {all.Count} entries of '{prefab}'");
+        if (RuleLog.IsOn()) ModLog.Verbose($"SnapAdjustments.UnbindSection: removed {removed} of {all.Count + 1} entries of '{prefab}'");
     }
 
     private static PrefabAdjust Read(Entries e)

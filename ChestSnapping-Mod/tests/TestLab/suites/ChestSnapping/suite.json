@@ -62,6 +62,12 @@
     },
     {
       "guid": "com.kydldev.ChestSnapping",
+      "section": "Prefabs",
+      "key": "Global Visible Bounds",
+      "value": "true"
+    },
+    {
+      "guid": "com.kydldev.ChestSnapping",
       "section": "General",
       "key": "Enable Offsets",
       "value": "true"
@@ -101,6 +107,9 @@
     "adjustment-applies",
     "adjustment-list-live",
     "adjustment-sections",
+    "visible-bounds-switches",
+    "visible-bounds-live",
+    "hub-adjustments-look",
     "stacking",
     "api-register",
     "stack-placement",

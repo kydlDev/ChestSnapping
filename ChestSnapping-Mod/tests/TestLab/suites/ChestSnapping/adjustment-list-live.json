@@ -23,7 +23,7 @@
         "args": {
           "prefab": "piece_chest_wood"
         },
-        "expect": 48
+        "expect": 49
       },
       "timeout": 5
     },
@@ -35,7 +35,7 @@
         "args": {
           "prefab": "MyMod_Crate"
         },
-        "expect": 48
+        "expect": 49
       },
       "timeout": 5
     },
@@ -68,7 +68,7 @@
       "args": {
         "prefab": "MyMod_Crate"
       },
-      "expect": 48,
+      "expect": 49,
       "label": "the prefab that stays in the list keeps its section"
     },
     {

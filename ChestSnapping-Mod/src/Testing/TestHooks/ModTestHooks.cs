@@ -79,9 +79,42 @@ internal static partial class ModTestHooks
     [TestHook("chestsnapping.adjustedList")]
     private static string AdjustedList() { return AdjustmentKeys.JoinList(SnapAdjustments.Names()); }
 
-    /// <summary>How many config entries the section "Adjust: prefab" has right now. Expected outcome: 48 for a listed prefab (Shift 3, Grow 3, 14 points x 3), 0 otherwise.</summary>
+    /// <summary>How many config entries the section "Offsets - prefab" has right now. Expected outcome: 49 for a listed prefab (Visible Bounds 1, Shift 3, Grow 3, 14 points x 3), 0 otherwise.</summary>
     [TestHook("chestsnapping.adjustEntries")]
     private static int AdjustEntries(string prefab) { return SnapAdjustments.EntryCount(prefab); }
+
+    /// <summary>Does the prefab's snap box include its visible meshes under the current settings (Global Visible Bounds, VisibleBounds, the prefab's own entry)?</summary>
+    [TestHook("chestsnapping.visibleBoundsOn")]
+    private static bool VisibleBoundsOn(string prefab) { return SnapAdjustments.VisibleBoundsOn(prefab); }
+
+    /// <summary>Sets the prefab's own Visible Bounds entry (the checkbox in its F6 block).</summary>
+    [TestHook("chestsnapping.adjustSetVisible")]
+    private static bool AdjustSetVisible(string prefab, bool on) { return SnapAdjustments.SetVisibleBounds(prefab, on); }
+
+    /// <summary>
+    /// What the measured snap box of the prefab follows right now: "visible" (it is the same as with the visible meshes forced on and differs from colliders only),
+    /// "colliders", or "same" when the prefab has no visible mesh outside its colliders (then both are equal).
+    /// </summary>
+    [TestHook("chestsnapping.boundsFollow")]
+    private static string BoundsFollow(string prefab)
+    {
+        Transform t = Prefab(prefab).transform;
+        Bounds now, on, off;
+        if (!ChestSnapPoints.TryGetLocalBounds(t, out now) || !ChestSnapPoints.TryGetLocalBounds(t, out on, true) || !ChestSnapPoints.TryGetLocalBounds(t, out off, false)) throw new Exception("no bounds on " + prefab);
+        bool sameAsOn = (now.size - on.size).sqrMagnitude < 1e-6f;
+        bool sameAsOff = (now.size - off.size).sqrMagnitude < 1e-6f;
+        string r = sameAsOn && sameAsOff ? "same" : sameAsOn ? "visible" : sameAsOff ? "colliders" : "other";
+        ModLog.Verbose("ModTestHooks: boundsFollow " + prefab + " -> " + r + " (now " + now.size.ToString("0.000") + ", visible " + on.size.ToString("0.000") + ", colliders " + off.size.ToString("0.000") + ")");
+        return r;
+    }
+
+    /// <summary>Does the spawned chest carry the extra body box that covers its visible meshes (added when they stick out of its colliders)?</summary>
+    [TestHook("chestsnapping.hasVisibleBox")]
+    private static bool HasVisibleBox(GameObject chest)
+    {
+        Transform box = chest.transform.Find("ChestSnapVisibleBox");
+        return box != null && box.gameObject.activeSelf;
+    }
 
     /// <summary>Sets the shift on Y of a prefab through the same call the console commands use (SnapAdjustments.Edit), which writes the config entries.</summary>
     [TestHook("chestsnapping.adjustSetShiftY")]

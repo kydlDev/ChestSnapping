@@ -1,0 +1,220 @@
+{
+  "name": "visible-bounds-switches",
+  "description": "Global Visible Bounds (on: every chest follows VisibleBounds; off: a prefab with its own Visible Bounds entry uses that, others use VisibleBounds) decides what the snap box of the Grausten chest is measured from, checked on the real measured box",
+  "timeout": 90,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "chestsnapping.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.visibleBoundsOn",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": true,
+      "label": "start: Global Visible Bounds on, VisibleBounds on -> the Grausten chest measures its visible meshes"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.boundsFollow",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": "visible",
+      "label": "start: the Grausten chest's snap box is the visible one"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "Prefabs/VisibleBounds": false
+      }
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.visibleBoundsOn",
+        "args": {
+          "prefab": "piece_chest_wood"
+        },
+        "expect": false
+      },
+      "timeout": 5
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.boundsFollow",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": "colliders",
+      "label": "global on, VisibleBounds off -> colliders only"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustSetVisible",
+      "args": {
+        "prefab": "piece_chest_grausten",
+        "on": true
+      },
+      "expect": true,
+      "label": "the Grausten chest gets its own Visible Bounds entry, switched on"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.visibleBoundsOn",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": false,
+      "label": "global on: the prefab's own switch is ignored, every chest follows VisibleBounds"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.boundsFollow",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": "colliders",
+      "label": "global on: still colliders only"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "Prefabs/Global Visible Bounds": false
+      }
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.visibleBoundsOn",
+        "args": {
+          "prefab": "piece_chest_grausten"
+        },
+        "expect": true
+      },
+      "timeout": 5
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.boundsFollow",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": "visible",
+      "label": "global off, VisibleBounds off: the prefab with its own switch on is visible"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.visibleBoundsOn",
+      "args": {
+        "prefab": "piece_chest_wood"
+      },
+      "expect": false,
+      "label": "global off, VisibleBounds off: a prefab without a section stays on colliders"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustSetVisible",
+      "args": {
+        "prefab": "piece_chest_grausten",
+        "on": false
+      },
+      "expect": true,
+      "label": "the prefab's own switch off"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.visibleBoundsOn",
+        "args": {
+          "prefab": "piece_chest_grausten"
+        },
+        "expect": false
+      },
+      "timeout": 5
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.boundsFollow",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": "colliders",
+      "label": "global off, own switch off -> colliders"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "Prefabs/VisibleBounds": true
+      }
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.visibleBoundsOn",
+        "args": {
+          "prefab": "piece_chest_wood"
+        },
+        "expect": true
+      },
+      "timeout": 5
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.visibleBoundsOn",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": false,
+      "label": "global off, VisibleBounds on: the prefab with its own switch off stays off"
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustRemove",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": true,
+      "label": "removing the section"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.visibleBoundsOn",
+        "args": {
+          "prefab": "piece_chest_grausten"
+        },
+        "expect": true
+      },
+      "timeout": 5
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustEntries",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": 0,
+      "label": "the section is gone"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "ChestSnapping"
+    }
+  ]
+}

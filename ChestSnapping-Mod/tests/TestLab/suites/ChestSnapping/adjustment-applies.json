@@ -1,6 +1,6 @@
 {
   "name": "adjustment-applies",
-  "description": "A saved shift (the Shift Y entry of the prefab's own 'Adjust: <prefab>' section, written by SnapAdjustments.Edit like the console commands do) moves the snap points by exactly that amount; [Offsets] Enable off ignores it",
+  "description": "A saved shift (the Shift Y entry of the prefab's own 'Offsets - <prefab>' section, written by SnapAdjustments.Edit like the console commands do) moves the snap points by exactly that amount; [Offsets] Enable off ignores it",
   "timeout": 60,
   "steps": [
     {
@@ -32,7 +32,7 @@
         "args": {
           "prefab": "piece_chest_wood"
         },
-        "expect": 48
+        "expect": 49
       },
       "timeout": 5
     },

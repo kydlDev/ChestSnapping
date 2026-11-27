@@ -2,14 +2,14 @@ using System.Collections.Generic;
 
 namespace ChestSnapping.Tests.Unit;
 
-/// <summary>The naming and list rules of the per-prefab adjustments (config section "Adjust: prefab", entry names, the AdjustedPrefabs list).</summary>
+/// <summary>The naming and list rules of the per-prefab adjustments (config section "Offsets - prefab", entry names, the AdjustedPrefabs list).</summary>
 [TestFixture]
 public class AdjustmentKeysTests
 {
     [Test]
     public void SectionOf_PutsThePrefabAfterThePrefix()
     {
-        Assert.That(AdjustmentKeys.SectionOf("piece_chest_wood"), Is.EqualTo("Adjust: piece_chest_wood"));
+        Assert.That(AdjustmentKeys.SectionOf("piece_chest_wood"), Is.EqualTo("Offsets - piece_chest_wood"));
     }
 
     [Test]
@@ -17,22 +17,22 @@ public class AdjustmentKeysTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(AdjustmentKeys.SectionOf("  MyMod_Crate "), Is.EqualTo("Adjust: MyMod_Crate"));
-            Assert.That(AdjustmentKeys.SectionOf(null), Is.EqualTo("Adjust: "));
+            Assert.That(AdjustmentKeys.SectionOf("  MyMod_Crate "), Is.EqualTo("Offsets - MyMod_Crate"));
+            Assert.That(AdjustmentKeys.SectionOf(null), Is.EqualTo("Offsets - "));
         }
     }
 
     [Test]
     public void PrefabOf_ReadsTheSectionBack()
     {
-        Assert.That(AdjustmentKeys.PrefabOf("Adjust: MyMod_Crate"), Is.EqualTo("MyMod_Crate"));
+        Assert.That(AdjustmentKeys.PrefabOf("Offsets - MyMod_Crate"), Is.EqualTo("MyMod_Crate"));
     }
 
     [TestCase(null)]
     [TestCase("")]
     [TestCase("Prefabs")]
     [TestCase("adjust: lower_case_prefix")]
-    [TestCase("Adjust: ")]
+    [TestCase("Offsets - ")]
     public void PrefabOf_IsNullForASectionThatIsNotAnAdjustment(string section)
     {
         Assert.That(AdjustmentKeys.PrefabOf(section), Is.Null);

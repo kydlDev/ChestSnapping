@@ -1,0 +1,128 @@
+{
+  "name": "visible-bounds-live",
+  "description": "A chest that is already placed gets its visible body box when its prefab's Visible Bounds turns on (global or its own switch) and loses it when it turns off, without placing it again",
+  "timeout": 90,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "chestsnapping.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "spawn",
+      "prefab": "piece_chest_grausten",
+      "dx": 0,
+      "dz": 6,
+      "as": "gc"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.hasVisibleBox",
+        "args": {
+          "chest": "gc"
+        },
+        "expect": true
+      },
+      "timeout": 5
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "Prefabs/VisibleBounds": false
+      }
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.hasVisibleBox",
+        "args": {
+          "chest": "gc"
+        },
+        "expect": false
+      },
+      "timeout": 8
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustSetVisible",
+      "args": {
+        "prefab": "piece_chest_grausten",
+        "on": true
+      },
+      "expect": true,
+      "label": "own switch on, but Global Visible Bounds is still on: nothing changes"
+    },
+    {
+      "do": "check",
+      "check": "hook",
+      "name": "chestsnapping.hasVisibleBox",
+      "args": {
+        "chest": "gc"
+      },
+      "expect": false,
+      "label": "the placed chest is still on its colliders"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "Prefabs/Global Visible Bounds": false
+      }
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.hasVisibleBox",
+        "args": {
+          "chest": "gc"
+        },
+        "expect": true
+      },
+      "timeout": 8
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustSetVisible",
+      "args": {
+        "prefab": "piece_chest_grausten",
+        "on": false
+      },
+      "expect": true,
+      "label": "own switch off"
+    },
+    {
+      "do": "wait",
+      "until": {
+        "check": "hook",
+        "name": "chestsnapping.hasVisibleBox",
+        "args": {
+          "chest": "gc"
+        },
+        "expect": false
+      },
+      "timeout": 8
+    },
+    {
+      "do": "hook",
+      "name": "chestsnapping.adjustRemove",
+      "args": {
+        "prefab": "piece_chest_grausten"
+      },
+      "expect": true
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "ChestSnapping"
+    }
+  ]
+}

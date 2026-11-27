@@ -167,6 +167,7 @@ internal static class ChestSnapPoints
     private static void Reposition(Transform root, string prefabName)
     {
         if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Reposition", 2d, $"ChestSnapPoints.Reposition(root={root}, prefabName={prefabName})");
+        SyncVisibleBox(root, prefabName);
         Vector3[] positions;
         if (!TryComputePositions(root, prefabName, out positions)) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Reposition:170", 2d, $"ChestSnapPoints.Reposition: returns (line 170) - inputs (root={root}, prefabName={prefabName})"); return; }
 
@@ -176,6 +177,27 @@ internal static class ChestSnapPoints
             int index = PointIndex(child);
             if (index >= 0) child.localPosition = positions[index];
         }
+    }
+
+    /// <summary>After a Visible Bounds setting changed: adds the body box when the prefab now wants it, takes it away when it does not.</summary>
+    private static void SyncVisibleBox(Transform root, string prefabName)
+    {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.SyncVisibleBox", 2d, $"ChestSnapPoints.SyncVisibleBox(root={root}, prefabName={prefabName})");
+        bool wanted = SnapAdjustments.VisibleBoundsOn(prefabName);
+        Transform box = root.Find(VisibleBoxName);
+        if (wanted)
+        {
+            if (box != null && !box.gameObject.activeSelf) { UnityEngine.Object.Destroy(box.gameObject); box.name = VisibleBoxName + "Old"; }
+            EnsureVisibleBox(root, prefabName);
+        }
+        else if (box != null)
+        {
+            box.gameObject.SetActive(false); // Destroy() is deferred; inactive at once, so the bounds below ignore it
+            UnityEngine.Object.Destroy(box.gameObject);
+            ResetSupportColliders(root);
+        }
+
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.SyncVisibleBox:done", 2d, $"ChestSnapPoints.SyncVisibleBox: {prefabName} wants the visible box {wanted}, box present {box != null}");
     }
 
     private static void RemovePoints(Transform root)
@@ -256,7 +278,14 @@ internal static class ChestSnapPoints
     /// </summary>
     internal static bool TryGetLocalBounds(Transform root, out Bounds bounds)
     {
-        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetLocalBounds", 2d, $"ChestSnapPoints.TryGetLocalBounds(root={root})");
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetLocalBounds.settings", 2d, $"ChestSnapPoints.TryGetLocalBounds(root={root}): measuring with the visible-mesh setting of the prefab");
+        { var returnedAt257 = TryGetLocalBounds(root, out bounds, null); if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetLocalBounds.settings:257", 2d, $"ChestSnapPoints.TryGetLocalBounds: returns {returnedAt257} for {root} (line 257)"); return returnedAt257; }
+    }
+
+    /// <summary>The same, with the visible-mesh part forced on or off (null = what the settings say for this prefab); the lab tests compare both.</summary>
+    internal static bool TryGetLocalBounds(Transform root, out Bounds bounds, bool? forceVisible)
+    {
+        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetLocalBounds", 2d, $"ChestSnapPoints.TryGetLocalBounds(root={root}, forceVisible={forceVisible})");
         bounds = default(Bounds);
         bool found = false;
         Matrix4x4 worldToRoot = root.worldToLocalMatrix;
@@ -264,6 +293,7 @@ internal static class ChestSnapPoints
         foreach (Collider col in root.GetComponentsInChildren<Collider>(true))
         {
             if (col == null || col.isTrigger) continue;
+            if (col.gameObject.name == VisibleBoxName && !col.gameObject.activeInHierarchy) continue; // the body box of a prefab whose Visible Bounds was just switched off
 
             Vector3 center, size;
             if (!TryGetColliderBox(col, out center, out size)) continue;
@@ -273,7 +303,7 @@ internal static class ChestSnapPoints
 
         if (found)
         {
-            if (ModSettings.VisibleBounds != null && ModSettings.VisibleBounds.Value) EncapsulateVisibleMeshes(root, worldToRoot, ref bounds, ref found);
+            if (forceVisible ?? SnapAdjustments.VisibleBoundsOn(PrefabNames.StripClone(root.gameObject.name))) EncapsulateVisibleMeshes(root, worldToRoot, ref bounds, ref found);
             { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetLocalBounds:276", 2d, $"ChestSnapPoints.TryGetLocalBounds: returns true (line 276) - inputs (root={root})"); return true; }
         }
 
@@ -326,7 +356,7 @@ internal static class ChestSnapPoints
     /// </summary>
     private static void EnsureVisibleBox(Transform root, string prefabName)
     {
-        if (ModSettings.VisibleBounds == null || !ModSettings.VisibleBounds.Value) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.EnsureVisibleBox:328", 2d, $"ChestSnapPoints.EnsureVisibleBox: returns (line 328) - inputs (root={root}, prefabName={prefabName})"); return; }
+        if (!SnapAdjustments.VisibleBoundsOn(prefabName)) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.EnsureVisibleBox:328", 2d, $"ChestSnapPoints.EnsureVisibleBox: returns (line 328) - inputs (root={root}, prefabName={prefabName})"); return; }
         if (root.Find(VisibleBoxName) != null) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.EnsureVisibleBox:329", 2d, $"ChestSnapPoints.EnsureVisibleBox: returns (line 329) - inputs (root={root}, prefabName={prefabName})"); return; }
 
         Bounds solid = default(Bounds);
