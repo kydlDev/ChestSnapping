@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using KydlCore.Common;
 using UnityEngine;
@@ -10,6 +10,7 @@ internal static class ChestSnapPoints
 {
     private const string SnapTag = "snappoint"; // tag vanilla's Piece.GetSnapPoints looks for (direct children only)
     private const string NamePrefix = "$chestsnap_";
+    private const string VisibleBoxName = "ChestSnapVisibleBox";
 
     private static readonly HashSet<string> WarnedPrefabs = new HashSet<string>();
 
@@ -296,14 +297,14 @@ internal static class ChestSnapPoints
             if (col.gameObject.name == VisibleBoxName && !col.gameObject.activeInHierarchy) continue; // the body box of a prefab whose Visible Bounds was just switched off
 
             Vector3 center, size;
-            if (!TryGetColliderBox(col, out center, out size)) continue;
+            if (!SnapBoundsMath.TryGetColliderBox(col, out center, out size)) continue;
 
-            Encapsulate(ref bounds, ref found, worldToRoot * col.transform.localToWorldMatrix, center, size);
+            SnapBoundsMath.Encapsulate(ref bounds, ref found, worldToRoot * col.transform.localToWorldMatrix, center, size);
         }
 
         if (found)
         {
-            if (forceVisible ?? SnapAdjustments.VisibleBoundsOn(PrefabNames.StripClone(root.gameObject.name))) EncapsulateVisibleMeshes(root, worldToRoot, ref bounds, ref found);
+            if (forceVisible ?? SnapAdjustments.VisibleBoundsOn(PrefabNames.StripClone(root.gameObject.name))) SnapBoundsMath.EncapsulateVisibleMeshes(root, worldToRoot, ref bounds, ref found);
             { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetLocalBounds:276", 2d, $"ChestSnapPoints.TryGetLocalBounds: returns true (line 276) - inputs (root={root})"); return true; }
         }
 
@@ -314,40 +315,12 @@ internal static class ChestSnapPoints
             Mesh mesh = mf.sharedMesh;
             if (mesh == null) continue;
 
-            Encapsulate(ref bounds, ref found, worldToRoot * mf.transform.localToWorldMatrix,
+            SnapBoundsMath.Encapsulate(ref bounds, ref found, worldToRoot * mf.transform.localToWorldMatrix,
                 mesh.bounds.center, mesh.bounds.size);
         }
 
         { var returnedAt290 = found; if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetLocalBounds:290", 2d, $"ChestSnapPoints.TryGetLocalBounds: returns {returnedAt290} (line 290)"); return returnedAt290; }
     }
-
-    /// <summary>
-    /// Adds the meshes you actually see on a closed chest to the box: enabled, active (also every parent up to the root), not the "open" lid and not our debug markers.
-    /// Some chests (the Grausten chest) have a collider far smaller than the visible chest, so chests snapped into each other.
-    /// </summary>
-    private static void EncapsulateVisibleMeshes(Transform root, Matrix4x4 worldToRoot, ref Bounds bounds, ref bool found)
-    {
-        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.EncapsulateVisibleMeshes", 2d, $"ChestSnapPoints.EncapsulateVisibleMeshes(root={root}, worldToRoot={worldToRoot}, bounds={bounds}, found={found})");
-        foreach (MeshRenderer mr in root.GetComponentsInChildren<MeshRenderer>(true))
-        {
-            if (mr == null || !mr.enabled) continue;
-
-            string name = mr.gameObject.name;
-            if (name == SnapMarkers.MarkerName || name.IndexOf("open", StringComparison.OrdinalIgnoreCase) >= 0) continue;
-
-            bool active = true;
-            for (Transform t = mr.transform; t != null && t != root.parent; t = t.parent)
-                if (!t.gameObject.activeSelf) { active = false; break; }
-            if (!active) continue;
-
-            MeshFilter mf = mr.GetComponent<MeshFilter>();
-            if (mf == null || mf.sharedMesh == null) continue;
-
-            Encapsulate(ref bounds, ref found, worldToRoot * mf.transform.localToWorldMatrix, mf.sharedMesh.bounds.center, mf.sharedMesh.bounds.size);
-        }
-    }
-
-    private const string VisibleBoxName = "ChestSnapVisibleBox";
 
     /// <summary>
     /// Some chests have a collider far smaller than the chest you see (the Grausten chest: the lid is not in it), so chests were placed into each other and a chest on top
@@ -369,17 +342,17 @@ internal static class ChestSnapPoints
         {
             if (col == null || col.isTrigger) continue;
             Vector3 center, size;
-            if (!TryGetColliderBox(col, out center, out size)) continue;
+            if (!SnapBoundsMath.TryGetColliderBox(col, out center, out size)) continue;
             if (!found) layer = col.gameObject.layer;
             if ((snapMask & (1 << col.gameObject.layer)) != 0) onSnapLayer = true;
-            Encapsulate(ref solid, ref found, worldToRoot * col.transform.localToWorldMatrix, center, size);
+            SnapBoundsMath.Encapsulate(ref solid, ref found, worldToRoot * col.transform.localToWorldMatrix, center, size);
         }
 
         if (!found) { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.EnsureVisibleBox:347", 2d, $"ChestSnapPoints.EnsureVisibleBox: returns (line 347) - inputs (root={root}, prefabName={prefabName})"); return; }
 
         Bounds all = solid;
         bool foundAll = true;
-        EncapsulateVisibleMeshes(root, worldToRoot, ref all, ref foundAll);
+        SnapBoundsMath.EncapsulateVisibleMeshes(root, worldToRoot, ref all, ref foundAll);
 
         const float tolerance = 0.08f;
         bool sticksOut = all.max.x > solid.max.x + tolerance || all.max.y > solid.max.y + tolerance || all.max.z > solid.max.z + tolerance
@@ -406,76 +379,5 @@ internal static class ChestSnapPoints
         if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.ResetSupportColliders", 2d, $"ChestSnapPoints.ResetSupportColliders(root={root})");
         WearNTear wear = root.GetComponent<WearNTear>();
         if (wear != null) HarmonyLib.Traverse.Create(wear).Field("m_colliders").SetValue(null);
-    }
-
-    private static bool TryGetColliderBox(Collider col, out Vector3 center, out Vector3 size)
-    {
-        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetColliderBox", 2d, $"ChestSnapPoints.TryGetColliderBox(col={col})");
-        var box = col as BoxCollider;
-        if (box != null)
-        {
-            center = box.center;
-            size = box.size;
-            { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetColliderBox:388", 2d, $"ChestSnapPoints.TryGetColliderBox: returns true (line 388) - inputs (col={col})"); return true; }
-        }
-
-        var sphere = col as SphereCollider;
-        if (sphere != null)
-        {
-            center = sphere.center;
-            size = Vector3.one * (sphere.radius * 2f);
-            { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetColliderBox:396", 2d, $"ChestSnapPoints.TryGetColliderBox: returns true (line 396) - inputs (col={col})"); return true; }
-        }
-
-        var capsule = col as CapsuleCollider;
-        if (capsule != null)
-        {
-            float d = capsule.radius * 2f;
-            float h = Mathf.Max(capsule.height, d);
-            center = capsule.center;
-            size = capsule.direction == 0 ? new Vector3(h, d, d)
-                 : capsule.direction == 1 ? new Vector3(d, h, d)
-                 : new Vector3(d, d, h);
-            { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetColliderBox:408", 2d, $"ChestSnapPoints.TryGetColliderBox: returns true (line 408) - inputs (col={col})"); return true; }
-        }
-
-        var mc = col as MeshCollider;
-        if (mc != null && mc.sharedMesh != null)
-        {
-            center = mc.sharedMesh.bounds.center;
-            size = mc.sharedMesh.bounds.size;
-            { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetColliderBox:416", 2d, $"ChestSnapPoints.TryGetColliderBox: returns true (line 416) - inputs (col={col})"); return true; }
-        }
-
-        center = Vector3.zero;
-        size = Vector3.zero;
-        { if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.TryGetColliderBox:421", 2d, $"ChestSnapPoints.TryGetColliderBox: returns false (line 421) - inputs (col={col})"); return false; }
-    }
-
-    /// <summary>Transforms the 8 corners of a local-space box by <paramref name="m"/> and grows the bounds.</summary>
-    private static void Encapsulate(ref Bounds bounds, ref bool found, Matrix4x4 m, Vector3 center, Vector3 size)
-    {
-        if (RuleLog.IsOn()) ModLog.Every("ChestSnapPoints.Encapsulate", 2d, $"ChestSnapPoints.Encapsulate(bounds={bounds}, found={found}, m={m}, center={center}, size={size})");
-        Vector3 h = size * 0.5f;
-
-        for (int i = 0; i < 8; i++)
-        {
-            Vector3 corner = center + new Vector3(
-                (i & 1) == 0 ? -h.x : h.x,
-                (i & 2) == 0 ? -h.y : h.y,
-                (i & 4) == 0 ? -h.z : h.z);
-
-            Vector3 p = m.MultiplyPoint3x4(corner);
-
-            if (!found)
-            {
-                bounds = new Bounds(p, Vector3.zero);
-                found = true;
-            }
-            else
-            {
-                bounds.Encapsulate(p);
-            }
-        }
     }
 }

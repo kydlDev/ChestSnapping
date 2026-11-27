@@ -167,8 +167,8 @@ internal static class AdjustmentsPage
         }
 
         var parts = new List<string>();
-        if (adj.Shift != Vector3.zero) parts.Add("shift " + SnapAdjustments.Num(adj.Shift.x) + ", " + SnapAdjustments.Num(adj.Shift.y) + ", " + SnapAdjustments.Num(adj.Shift.z));
-        if (adj.Grow != Vector3.zero) parts.Add("grow " + SnapAdjustments.Num(adj.Grow.x) + ", " + SnapAdjustments.Num(adj.Grow.y) + ", " + SnapAdjustments.Num(adj.Grow.z));
+        if (adj.Shift != Vector3.zero) parts.Add("shift " + SnapAdjustText.Num(adj.Shift.x) + ", " + SnapAdjustText.Num(adj.Shift.y) + ", " + SnapAdjustText.Num(adj.Shift.z));
+        if (adj.Grow != Vector3.zero) parts.Add("grow " + SnapAdjustText.Num(adj.Grow.x) + ", " + SnapAdjustText.Num(adj.Grow.y) + ", " + SnapAdjustText.Num(adj.Grow.z));
         if (adj.Points.Count > 0) parts.Add(adj.Points.Count + " point(s)");
         { var returnedAt164 = string.Join("; ", parts.ToArray()); if (RuleLog.IsOn()) ModLog.Verbose($"AdjustmentsPage.Summary: returns {returnedAt164} (line 164)"); return returnedAt164; }
     }

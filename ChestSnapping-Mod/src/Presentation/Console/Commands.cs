@@ -44,7 +44,7 @@ internal static class CommandUtil
     internal static string Fmt(Vector3 v)
     {
         if (RuleLog.IsOn()) ModLog.Verbose($"CommandUtil.Fmt(v={v})");
-        { var returnedAt48 = "(" + SnapAdjustments.Num(v.x) + ", " + SnapAdjustments.Num(v.y) + ", " + SnapAdjustments.Num(v.z) + ")"; if (RuleLog.IsOn()) ModLog.Verbose($"CommandUtil.Fmt: returns {returnedAt48} (line 48)"); return returnedAt48; }
+        { var returnedAt48 = "(" + SnapAdjustText.Num(v.x) + ", " + SnapAdjustText.Num(v.y) + ", " + SnapAdjustText.Num(v.z) + ")"; if (RuleLog.IsOn()) ModLog.Verbose($"CommandUtil.Fmt: returns {returnedAt48} (line 48)"); return returnedAt48; }
     }
 
     /// <summary>Returns the prefab's real spelling if it is loaded (names are matched case-insensitively).</summary>
