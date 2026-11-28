@@ -26,7 +26,7 @@ Works with all vanilla chests, the wardrobe, the barrel and the pots. Modded che
 |---------|---------|---------|--------------|
 | General | Enable Mod | true | Switches the whole mod on / off while playing |
 | General | Enable Prefabs | true | Chests get snap points (off removes them) |
-| General | Enable Offsets | true | Apply the saved adjustments in `PrefabAdjustments` |
+| General | Enable Offsets | true | Apply the per-prefab adjustments (the `Offsets - <prefab>` sections) |
 | General | Enable Stacking | true | Place a chest on top of another chest without a plank in between |
 | Prefabs | ExtraPrefabs | (empty) | Extra chest prefab names that get snap points |
 | Prefabs | ExcludedPrefabs | (empty) | Prefab names that never get snap points |
@@ -34,7 +34,8 @@ Works with all vanilla chests, the wardrobe, the barrel and the pots. Modded che
 | Prefabs | SnapRange | 1.0 | How close (m) two snap points must be before they lock on |
 | Prefabs | AlignRotation | true | A chest snapped to another chest takes over its rotation |
 | Prefabs | VisibleBounds | true | Measure the chest box from the visible model too, not only the colliders |
-| Offsets | PrefabAdjustments | (empty) | Per-prefab shift / grow / point offsets |
+| Prefabs | Global Visible Bounds | true | On: every chest follows VisibleBounds. Off: each prefab in the F6 Offsets tab uses its own **Visible Bounds** checkbox, every other chest uses VisibleBounds |
+| Offsets | AdjustedPrefabs | (empty) | The prefabs you adjust (comma separated). Each one gets a section `Offsets - <prefab>` with Shift, Grow and 14 point offsets (X / Y / Z each); add them in the F6 Offsets tab |
 | DebugLog | Enable | false | Detailed lines in the BepInEx log for bug reports |
 
 ## Multiplayer
