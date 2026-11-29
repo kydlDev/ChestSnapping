@@ -22,11 +22,13 @@
 - The README is shorter and its settings table describes the Offsets tab and sections; snap point order, modded chests, fine-tuning, the mod-maker API and troubleshooting are in the mod's FAQ (12 questions).
 
 ### Testing
-- Unit tests: 97 passed. Integration tests: 48 passed.
+- Unit tests: 97 passed.
+- Integration tests: 48 passed.
 - Coverage of the testable code: 100%. Mutation testing (Stryker): 100% of the mutants are caught by the tests.
 - Performance benchmarks (BenchmarkDotNet): 7.
 - Static analysis (SonarQube): no Medium or High issues.
-- In game with DrakesTestLab: the full suite of 26 tests per run, run 3 times in a row on the release build, all green (the release requirement).
+- TestLab tests (in game with DrakesTestLab): the full suite of 26 tests per run, run 3 times in a row on the release build, all green (the release requirement).
+- Visual tests: 0 (the mod has no icons or 3D views of its own to check).
 
 ## 2.1.1
 
