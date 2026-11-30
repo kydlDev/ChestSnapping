@@ -8,7 +8,7 @@ Client-side only. Other players and servers do not need it (if they do have it, 
 
 ## Install
 
-Requires BepInEx (BepInExPack_Valheim), Jötunn and KydlCore. A mod manager such as Gale installs them for you.
+Requires BepInEx (BepInExPack_Valheim) and KydlCore 1.2.0 or newer. A mod manager such as Gale installs them for you.
 
 ## How to use it
 
