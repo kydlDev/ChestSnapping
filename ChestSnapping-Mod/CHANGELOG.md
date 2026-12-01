@@ -12,12 +12,12 @@
 
 ### Changed
 - The BepInExPack dependency is now 5.4.2360 (the latest on Hexium), the same as KydlCore.
-- Needs KydlCore 1.2.0 or newer; Jotunn is no longer needed (texts and the network check now come from KydlCore).
+- Needs KydlCore 1.2.0 or newer (texts and the network check now come from KydlCore).
 - The adjustments are now one config section per prefab (`[Offsets - <prefab>]`, 48 numbers) and `[Offsets] AdjustedPrefabs` lists the prefabs, so the F1 manager, Gale and the cfg file show the same numbers. A prefab typed into the list gets its section and its block live, without restarting the game. The single-line `[Offsets] PrefabAdjustments` text is moved into the sections the first time the game starts with this version.
 - Debug log (`[DebugLog] Enable`): much more detailed. Every step says what it did and with which values, every early stop says why, and frequent lines are throttled so the log stays readable.
 
 ### Fixed
-- The README no longer lists Jotunn as a requirement (it needs BepInEx and KydlCore 1.2.0 or newer).
+- The README lists only BepInEx and KydlCore as requirements (it needs BepInEx and KydlCore 1.2.0 or newer).
 - The README showed `[Stacking] Enable` and left out `Enable Stacking`, `SnapRange`, `AlignRotation` and `VisibleBounds`; the settings table now matches the config file.
 
 ### Docs

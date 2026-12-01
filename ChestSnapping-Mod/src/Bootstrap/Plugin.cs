@@ -17,7 +17,7 @@ namespace ChestSnapping;
 /// </summary>
 [BepInPlugin(ModGuid, ModName, ModVersion)]
 [BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.0")]     // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
-// Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly; no Jotunn - MIGRATION_PLAN part 0).
+// Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly - MIGRATION_PLAN part 0).
 public class Plugin : BaseUnityPlugin
 {
     // ModGuid never changes (it is the config file name: BepInEx/config/com.kydldev.ChestSnapping.cfg).
