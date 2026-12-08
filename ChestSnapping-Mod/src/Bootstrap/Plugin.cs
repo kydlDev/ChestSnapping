@@ -1,8 +1,8 @@
 // Plugin.cs - Adds vanilla-style "snappoint" children to chests/containers so they take part in ...
 
 #pragma warning disable S4055 // D-030: player-facing English texts of this mod, the mod has no ResourceManager
+using System;
 using System.IO;
-using System.Reflection;
 using BepInEx;
 using BepInEx.Bootstrap;
 using ChestSnapping.Configuration;
@@ -26,14 +26,14 @@ namespace ChestSnapping.Bootstrap;
 [BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid,
     "1.2.0")] // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
 // Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly - MIGRATION_PLAN part 0).
-public class Plugin : BaseUnityPlugin
+public sealed class Plugin : BaseUnityPlugin, IDisposable
 {
     // ModGuid never changes (it is the config file name: BepInEx/config/com.kydldev.ChestSnapping.cfg). ModVersion =
     // manifest.json version_number = newest CHANGELOG heading (tests check it).
-    public const string ModGuid = "com.kydldev.ChestSnapping";
-    public const string ModName = "ChestSnapping";
+    internal const string ModGuid = "com.kydldev.ChestSnapping";
+    internal const string ModName = "ChestSnapping";
     private const string KydlToolsGuid = "com.kydldev.KydlTools";
-    public const string ModVersion = "2.1.2";
+    internal const string ModVersion = "2.1.3";
     private ConfigReloader _cfgWatcher;
 
     private Harmony _harmony;
@@ -46,7 +46,7 @@ public class Plugin : BaseUnityPlugin
     {
         ModLog.Init(Logger, ModName, () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value);
         ModLog.Info(ModName + " " + ModVersion + " loaded (dll built " +
-                    File.GetLastWriteTime(Assembly.GetExecutingAssembly().Location).ToString("yyyy-MM-dd HH:mm:ss") +
+                    File.GetLastWriteTime(typeof(Plugin).Assembly.Location).ToString("yyyy-MM-dd HH:mm:ss") +
                     ")");
 
         ModSettings.Bind(Config);
@@ -65,7 +65,7 @@ public class Plugin : BaseUnityPlugin
         ModLog.Verbose("Plugin: ModInstaller " + (installed ? "installed" : "reported a problem"));
 
         _harmony = new Harmony(ModGuid);
-        bool patched = PatchInstaller.Apply(_harmony, Assembly.GetExecutingAssembly());
+        bool patched = PatchInstaller.Apply(_harmony, typeof(Plugin).Assembly);
         ModLog.Info(ModName + " ready" + (patched ? "" : " (patching failed, see the log)"));
     }
 
@@ -106,16 +106,9 @@ public class Plugin : BaseUnityPlugin
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Plugin.Update:91", RuleLog.StatusSeconds,
-                    "Plugin.Update: nothing to refresh (queued " + _refreshQueued + ", api changed " + apiChanged +
-                    ")");
-            }
-
-            if (RuleLog.IsOn())
-            {
                 ModLog.Every("Plugin.Update:108", RuleLog.StatusSeconds,
                     $"Plugin.Update: returns nothing to refresh (queued {_refreshQueued}, api " +
-                    $"changed {apiChanged}) (line 108)");
+                    $"changed {apiChanged})");
             }
 
             return;
@@ -140,6 +133,17 @@ public class Plugin : BaseUnityPlugin
 
     private void OnDestroy()
     {
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"Plugin.OnDestroy: disposing (harmony={_harmony}, installer={_installer})");
+        }
+
+        Dispose();
+    }
+
+    /// <summary>Releases the config watcher, the installer and the Harmony patches (Unity calls OnDestroy).</summary>
+    public void Dispose()
+    {
         if (_cfgWatcher != null)
         {
             _cfgWatcher.Dispose();
@@ -152,12 +156,14 @@ public class Plugin : BaseUnityPlugin
             _installer = null;
         }
 
-        if (_harmony != null)
+        bool unpatched = _harmony != null;
+        if (unpatched)
         {
             _harmony.UnpatchSelf();
+            _harmony = null;
         }
 
-        ModLog.Verbose("Plugin: destroyed (patches removed " + (_harmony != null) + ", installer released " +
+        ModLog.Verbose("Plugin: destroyed (patches removed " + unpatched + ", installer released " +
                        (_installer == null) + ")");
     }
 }

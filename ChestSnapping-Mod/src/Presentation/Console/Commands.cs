@@ -58,7 +58,8 @@ internal static class CommandUtil
 
         v = Vector3.zero;
         float x = 0f, y = 0f, z = 0f;
-        bool parsed = args != null && args.Length >= start + 3 &&
+        bool enough = args != null && args.Length >= start + 3;
+        bool parsed = enough &&
                       TryParseFloat(args[start], out x) &&
                       TryParseFloat(args[start + 1], out y) &&
                       TryParseFloat(args[start + 2], out z);
@@ -103,30 +104,38 @@ internal static class CommandUtil
         }
 
         typed = typed.Trim();
-
-        if (ZNetScene.instance != null)
+        string resolved = LoadedPrefabName(typed) ?? typed;
+        if (RuleLog.IsOn())
         {
-            foreach (GameObject p in ZNetScene.instance.m_prefabs)
-            {
-                if (p != null && string.Equals(p.name, typed, StringComparison.OrdinalIgnoreCase))
-                {
-                    string prefabName = p.name;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"CommandUtil.ResolvePrefabName: returns {prefabName}");
-                    }
+            ModLog.Verbose($"CommandUtil.ResolvePrefabName: returns {resolved}");
+        }
 
-                    return prefabName;
-                }
+        return resolved;
+    }
+
+    /// <summary>The loaded prefab whose name matches <paramref name="typed" /> ignoring case, else null.</summary>
+    private static string LoadedPrefabName(string typed)
+    {
+        string found = null;
+        GameObject[] prefabs = ZNetScene.instance != null
+            ? ZNetScene.instance.m_prefabs.ToArray()
+            : Array.Empty<GameObject>();
+        foreach (GameObject p in prefabs)
+        {
+            if (p != null && string.Equals(p.name, typed, StringComparison.OrdinalIgnoreCase))
+            {
+                found = p.name;
+                break;
             }
         }
 
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"CommandUtil.ResolvePrefabName: returns {typed}");
+            ModLog.Verbose($"CommandUtil.LoadedPrefabName: returns {found ?? "null"} for '{typed}' " +
+                           $"({prefabs.Length} prefabs searched)");
         }
 
-        return typed;
+        return found;
     }
 
     /// <summary>Every buildable container prefab that is currently loaded (for tab completion).</summary>
@@ -208,6 +217,8 @@ internal static class CommandUtil
 /// </summary>
 internal class ListContainersCommand : KyCommand
 {
+    private const int NameColumnWidth = 32;
+
     public override string Name => "chestsnap_list";
 
     public override string Help =>
@@ -233,26 +244,24 @@ internal class ListContainersCommand : KyCommand
 
         string filter = args != null && args.Length > 0 ? args[0] : null;
 
+        List<string> rows = BuildRows(filter);
+
+        CommandUtil.Print("Buildable containers (" + rows.Count + "):");
+        foreach (string row in rows)
+        {
+            CommandUtil.Print("  " + row);
+        }
+
+        CommandUtil.Print("Add one with: chestsnap_add <prefab_name>");
+    }
+
+    /// <summary>One sorted line per buildable container prefab whose name contains the filter.</summary>
+    private static List<string> BuildRows(string filter)
+    {
         var rows = new List<string>();
         foreach (GameObject prefab in ZNetScene.instance.m_prefabs)
         {
-            if (prefab == null)
-            {
-                continue;
-            }
-
-            if (prefab.GetComponent<Piece>() == null)
-            {
-                continue; // only things you can build
-            }
-
-            if (prefab.GetComponent<Container>() == null)
-            {
-                continue; // only things that store items
-            }
-
-            if (!string.IsNullOrEmpty(filter) &&
-                prefab.name.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
+            if (!IsListed(prefab, filter))
             {
                 continue;
             }
@@ -262,18 +271,32 @@ internal class ListContainersCommand : KyCommand
             string note = ChestIdentity.IsPlainContainer(prefab) ? "" : "  [ship/cart]";
             string adjusted = SnapAdjustments.Get(prefab.name) != null ? "  [adjusted]" : "";
 
-            rows.Add(prefab.name.PadRight(32) + state + note + adjusted);
+            rows.Add(prefab.name.PadRight(NameColumnWidth) + state + note + adjusted);
         }
 
         rows.Sort(StringComparer.OrdinalIgnoreCase);
-
-        CommandUtil.Print("Buildable containers (" + rows.Count + "):");
-        foreach (string row in rows)
+        if (RuleLog.IsOn())
         {
-            CommandUtil.Print("  " + row);
+            ModLog.Verbose($"ListContainersCommand.BuildRows: returns {rows.Count} row(s) for filter '{filter}'");
         }
 
-        CommandUtil.Print("Add one with: chestsnap_add <prefab_name>");
+        return rows;
+    }
+
+    /// <summary>A buildable piece that stores items and matches the optional name filter.</summary>
+    private static bool IsListed(GameObject prefab, string filter)
+    {
+        bool listed = prefab != null && prefab.GetComponent<Piece>() != null &&
+                      prefab.GetComponent<Container>() != null;
+        bool matches = string.IsNullOrEmpty(filter) ||
+                       (prefab != null && prefab.name.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0);
+        bool result = listed && matches;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ListContainersCommand.IsListed: returns {result} (listed={listed}, matches={matches})");
+        }
+
+        return result;
     }
 
     public override List<string> Options()
@@ -455,7 +478,7 @@ internal abstract class BoxAdjustCommand : KyCommand
             ModLog.Verbose($"BoxAdjustCommand.Run(args={args})");
         }
 
-        Vector3 v = Vector3.zero;
+        Vector3 v;
 
         if (args == null || args.Length < 4 || !CommandUtil.TryParseVector(args, 1, out v))
         {
@@ -536,6 +559,8 @@ internal class GrowCommand : BoxAdjustCommand
 /// <summary>chestsnap_point &lt;prefab&gt; &lt;point&gt; x y z - offsets a single snap point.</summary>
 internal class PointCommand : KyCommand
 {
+    private const int VectorArg = 2; // <prefab> <point> <x> <y> <z>: the vector starts at the third argument
+
     public override string Name => "chestsnap_point";
 
     public override string Help =>
@@ -549,36 +574,10 @@ internal class PointCommand : KyCommand
             ModLog.Verbose($"PointCommand.Run(args={args})");
         }
 
-        if (args == null || args.Length < 5)
+        int idx;
+        Vector3 offset;
+        if (!TryReadArgs(args, out idx, out offset))
         {
-            CommandUtil.Print("Usage: chestsnap_point <prefab_name> <point> <x> <y> <z>");
-            CommandUtil.Print(
-                "<point> is 1-14 (Q/E order) or a name such as top_front_left. See: chestsnap_info <prefab_name>");
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"PointCommand.Run: returns - inputs (args={args})");
-            }
-
-            return;
-        }
-
-        int index;
-        if (!SnapLayout.TryFindPoint(args[1], out index))
-        {
-            CommandUtil.Print("Unknown point '" + args[1] +
-                              "'. Use 1-14 or a name such as top_front_left (see chestsnap_info).");
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"PointCommand.Run: returns - inputs (args={args})");
-            }
-
-            return;
-        }
-
-        Vector3 value;
-        if (!CommandUtil.TryParseVector(args, 2, out value))
-        {
-            CommandUtil.Print("Could not read x y z as numbers.");
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose($"PointCommand.Run: returns - inputs (args={args})");
@@ -588,8 +587,6 @@ internal class PointCommand : KyCommand
         }
 
         string name = CommandUtil.ResolvePrefabName(args[0]);
-        int idx = index;
-        Vector3 offset = value;
 
         SnapAdjustments.Edit(name, a =>
         {
@@ -607,6 +604,47 @@ internal class PointCommand : KyCommand
         CommandUtil.Print(name + ": point " + label +
                           (offset == Vector3.zero ? " offset cleared." : " offset = " + CommandUtil.Fmt(offset) + "."));
         CommandUtil.NoteIfInactive(name);
+    }
+
+    /// <summary>
+    ///     Reads "&lt;prefab&gt; &lt;point&gt; x y z"; prints the reason and gives false when it is wrong.
+    /// </summary>
+    private static bool TryReadArgs(string[] args, out int index, out Vector3 value)
+    {
+        index = 0;
+        value = Vector3.zero;
+        string problem = null;
+        if (args == null || args.Length < 5)
+        {
+            CommandUtil.Print("Usage: chestsnap_point <prefab_name> <point> <x> <y> <z>");
+            problem = "<point> is 1-14 (Q/E order) or a name such as top_front_left. See: chestsnap_info <prefab_name>";
+        }
+        else if (!SnapLayout.TryFindPoint(args[1], out index))
+        {
+            problem = "Unknown point '" + args[1] +
+                      "'. Use 1-14 or a name such as top_front_left (see chestsnap_info).";
+        }
+        else if (!CommandUtil.TryParseVector(args, VectorArg, out value))
+        {
+            problem = "Could not read x y z as numbers.";
+        }
+        else
+        {
+            // all three parts are fine
+        }
+
+        if (problem != null)
+        {
+            CommandUtil.Print(problem);
+        }
+
+        bool ok = problem == null;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"PointCommand.TryReadArgs: returns {ok} (index={index}, value={value})");
+        }
+
+        return ok;
     }
 
     public override List<string> Options()
@@ -637,9 +675,10 @@ internal class ResetCommand : KyCommand
             ModLog.Verbose($"ResetCommand.Run(args={args})");
         }
 
-        if (args == null || args.Length < 1)
+        string name;
+        int idx;
+        if (!TryReadArgs(args, out name, out idx))
         {
-            CommandUtil.Print("Usage: chestsnap_reset <prefab_name> [point]");
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose($"ResetCommand.Run: returns - inputs (args={args})");
@@ -648,48 +687,69 @@ internal class ResetCommand : KyCommand
             return;
         }
 
-        string name = CommandUtil.ResolvePrefabName(args[0]);
-
-        if (SnapAdjustments.Get(name) == null)
+        if (idx >= 0)
         {
-            CommandUtil.Print("'" + name + "' has no saved adjustments.");
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ResetCommand.Run: returns - inputs (args={args})");
-            }
-
-            return;
-        }
-
-        if (args.Length >= 2)
-        {
-            int index;
-            if (!SnapLayout.TryFindPoint(args[1], out index))
-            {
-                CommandUtil.Print("Unknown point '" + args[1] + "'. Use 1-14 or a name such as top_front_left.");
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"ResetCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
-            }
-
-            int idx = index;
             SnapAdjustments.Edit(name, a => a.Points.Remove(idx));
             CommandUtil.Print(name + ": offset of point " + (idx + 1) + " (" + SnapLayout.Points[idx].EnglishName +
                               ") cleared.");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"ResetCommand.Run: returns - point {idx + 1} of {name} cleared");
+            }
+
+            return;
+        }
+
+        SnapAdjustments.Edit(name, a =>
+        {
+            a.Shift = Vector3.zero;
+            a.Grow = Vector3.zero;
+            a.Points.Clear();
+        });
+        CommandUtil.Print(name + ": all adjustments cleared.");
+    }
+
+    /// <summary>
+    ///     Reads "&lt;prefab&gt; [point]"; point is -1 for none. Prints the reason and gives false when wrong.
+    /// </summary>
+    private static bool TryReadArgs(string[] args, out string name, out int point)
+    {
+        name = null;
+        point = -1;
+        string problem = null;
+        if (args == null || args.Length < 1)
+        {
+            problem = "Usage: chestsnap_reset <prefab_name> [point]";
         }
         else
         {
-            SnapAdjustments.Edit(name, a =>
+            name = CommandUtil.ResolvePrefabName(args[0]);
+            if (SnapAdjustments.Get(name) == null)
             {
-                a.Shift = Vector3.zero;
-                a.Grow = Vector3.zero;
-                a.Points.Clear();
-            });
-            CommandUtil.Print(name + ": all adjustments cleared.");
+                problem = "'" + name + "' has no saved adjustments.";
+            }
+            else if (args.Length >= 2 && !SnapLayout.TryFindPoint(args[1], out point))
+            {
+                problem = "Unknown point '" + args[1] + "'. Use 1-14 or a name such as top_front_left.";
+            }
+            else
+            {
+                // the prefab has adjustments and the point (if any) is known
+            }
         }
+
+        if (problem != null)
+        {
+            CommandUtil.Print(problem);
+        }
+
+        bool ok = problem == null;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ResetCommand.TryReadArgs: returns {ok} (name={name}, point={point})");
+        }
+
+        return ok;
     }
 
     public override List<string> Options()
@@ -722,33 +782,9 @@ internal class InfoCommand : KyCommand
             ModLog.Verbose($"InfoCommand.Run(args={args})");
         }
 
-        if (args == null || args.Length < 1)
+        GameObject prefab;
+        if (!TryFindPrefab(args, out prefab))
         {
-            CommandUtil.Print("Usage: chestsnap_info <prefab_name>");
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
-            }
-
-            return;
-        }
-
-        if (ZNetScene.instance == null)
-        {
-            CommandUtil.Print("Load into a world first (prefabs are not available in the main menu).");
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
-            }
-
-            return;
-        }
-
-        string typed = CommandUtil.ResolvePrefabName(args[0]);
-        GameObject prefab = ZNetScene.instance.GetPrefab(typed);
-        if (prefab == null)
-        {
-            CommandUtil.Print("No prefab named '" + typed + "' is loaded. Try chestsnap_list.");
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
@@ -779,7 +815,12 @@ internal class InfoCommand : KyCommand
         CommandUtil.Print("  shift " + CommandUtil.Fmt(adj.Shift) + "   grow " + CommandUtil.Fmt(adj.Grow));
         CommandUtil.Print("  Local positions (after adjustments):");
 
-        Vector3[] positions = ChestBounds.ComputePositions(bounds, SnapAdjustments.Active(name));
+        PrintPositions(ChestBounds.ComputePositions(bounds, SnapAdjustments.Active(name)), adj);
+    }
+
+    /// <summary>Prints one line per snap point, marking the ones that carry their own offset.</summary>
+    private static void PrintPositions(Vector3[] positions, PrefabAdjust adj)
+    {
         for (int i = 0; i < positions.Length; i++)
         {
             string line = "  " + (i + 1) + "  " + SnapLayout.Points[i].EnglishName + "  " +
@@ -793,6 +834,50 @@ internal class InfoCommand : KyCommand
 
             CommandUtil.Print(line);
         }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"InfoCommand.PrintPositions: printed {positions.Length} line(s)");
+        }
+    }
+
+    /// <summary>
+    ///     Finds the loaded prefab named by the first argument; prints the reason and gives false if none.
+    /// </summary>
+    private static bool TryFindPrefab(string[] args, out GameObject prefab)
+    {
+        prefab = null;
+        string problem = null;
+        if (args == null || args.Length < 1)
+        {
+            problem = "Usage: chestsnap_info <prefab_name>";
+        }
+        else if (ZNetScene.instance == null)
+        {
+            problem = "Load into a world first (prefabs are not available in the main menu).";
+        }
+        else
+        {
+            string typed = CommandUtil.ResolvePrefabName(args[0]);
+            prefab = ZNetScene.instance.GetPrefab(typed);
+            if (prefab == null)
+            {
+                problem = "No prefab named '" + typed + "' is loaded. Try chestsnap_list.";
+            }
+        }
+
+        if (problem != null)
+        {
+            CommandUtil.Print(problem);
+        }
+
+        bool found = problem == null;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"InfoCommand.TryFindPrefab: returns {found} (prefab={prefab})");
+        }
+
+        return found;
     }
 
     private static PrefabAdjust ChestSnapPoints_Adjust(string name)
@@ -826,6 +911,9 @@ internal class InfoCommand : KyCommand
 /// <summary>chestsnap_show [on|off] - draws a sphere on every snap point so adjustments are visible.</summary>
 internal class ShowCommand : KyCommand
 {
+    private static readonly string[] OnWords = { "on", "1", "true" };
+    private static readonly string[] OffWords = { "off", "0", "false" };
+
     public override string Name => "chestsnap_show";
 
     public override string Help =>
@@ -839,33 +927,65 @@ internal class ShowCommand : KyCommand
             ModLog.Verbose($"ShowCommand.Run(args={args})");
         }
 
-        bool on = !SnapMarkers.Enabled;
-
-        if (args != null && args.Length > 0)
+        bool? wanted = ParseToggle(args);
+        if (wanted == null)
         {
-            string a = args[0].Trim().ToLowerInvariant();
-            if (a == "on" || a == "1" || a == "true")
+            CommandUtil.Print("Usage: chestsnap_show [on|off]");
+            if (RuleLog.IsOn())
             {
-                on = true;
+                ModLog.Verbose($"ShowCommand.Run: returns - inputs (args={args})");
             }
-            else if (a == "off" || a == "0" || a == "false")
-            {
-                on = false;
-            }
-            else
-            {
-                CommandUtil.Print("Usage: chestsnap_show [on|off]");
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"ShowCommand.Run: returns - inputs (args={args})");
-                }
 
-                return;
-            }
+            return;
         }
 
+        bool on = wanted.Value;
         SnapMarkers.SetEnabled(on);
         CommandUtil.Print("Snap point markers " + (on ? "on" : "off") + ".");
+    }
+
+    /// <summary>
+    ///     on/off/1/0/true/false, or the opposite of now when no argument; null when it is not understood.
+    /// </summary>
+    private static bool? ParseToggle(string[] args)
+    {
+        bool? wanted = !SnapMarkers.Enabled;
+        if (args != null && args.Length > 0)
+        {
+            wanted = Word(args[0].Trim().ToLowerInvariant());
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ShowCommand.ParseToggle: returns {wanted?.ToString() ?? "null"}");
+        }
+
+        return wanted;
+    }
+
+    /// <summary>true for on / 1 / true, false for off / 0 / false, null for anything else.</summary>
+    private static bool? Word(string word)
+    {
+        bool? result = null;
+        if (Array.IndexOf(OnWords, word) >= 0)
+        {
+            result = true;
+        }
+        else if (Array.IndexOf(OffWords, word) >= 0)
+        {
+            result = false;
+        }
+        else
+        {
+            // not a switch word: the caller prints the usage
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ShowCommand.Word: returns {result?.ToString() ?? "null"} for '{word}'");
+        }
+
+        return result;
     }
 
     public override List<string> Options()

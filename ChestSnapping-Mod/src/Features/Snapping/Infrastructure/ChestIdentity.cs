@@ -81,69 +81,39 @@ internal static class ChestIdentity
         }
 
         string name = GetPrefabName(go);
-
+        string kind = null;
         if (PrefabSets.Excluded.Contains(name))
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ChestIdentity.Kind:170", RuleLog.StatusSeconds,
-                    $"ChestIdentity.Kind: returns null - inputs (go={go})");
-            }
-
-            return null;
+            kind = null; // an excluded prefab wins over every list below
         }
-
-        if (PrefabSets.ExtraSet.Contains(name))
+        else if (PrefabSets.ExtraSet.Contains(name))
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ChestIdentity.Kind:181", RuleLog.StatusSeconds,
-                    $"ChestIdentity.Kind: returns \"extra\" - inputs (go={go})");
-            }
-
-            return "extra";
+            kind = "extra";
         }
-
-        if (PrefabSets.Included.Contains(name))
+        else if (PrefabSets.Included.Contains(name))
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ChestIdentity.Kind:192", RuleLog.StatusSeconds,
-                    $"ChestIdentity.Kind: returns \"default\" - inputs (go={go})");
-            }
-
-            return "default";
+            kind = "default";
         }
-
-        if (ChestRegistry.Contains(name))
+        else if (ChestRegistry.Contains(name))
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ChestIdentity.Kind:203", RuleLog.StatusSeconds,
-                    $"ChestIdentity.Kind: returns \"api\" - inputs (go={go})");
-            }
-
-            return "api";
+            kind = "api";
         }
-
-        if (ModSettings.AutoDetectContainers.Value && IsPlainContainer(go))
+        else if (ModSettings.AutoDetectContainers.Value && IsPlainContainer(go))
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ChestIdentity.Kind:214", RuleLog.StatusSeconds,
-                    $"ChestIdentity.Kind: returns \"auto\" - inputs (go={go})");
-            }
-
-            return "auto";
+            kind = "auto";
+        }
+        else
+        {
+            kind = null; // not on any list and not a plain container
         }
 
         if (RuleLog.IsOn())
         {
             ModLog.Every("ChestIdentity.Kind:224", RuleLog.StatusSeconds,
-                $"ChestIdentity.Kind: returns null - inputs (go={go})");
+                $"ChestIdentity.Kind: returns {kind ?? "null"} - inputs (go={go})");
         }
 
-        return null;
+        return kind;
     }
 
     /// <summary>A Container on the root that is not a ship/cart (those have containers too).</summary>

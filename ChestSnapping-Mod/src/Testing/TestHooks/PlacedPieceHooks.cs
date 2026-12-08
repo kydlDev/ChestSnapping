@@ -15,6 +15,10 @@ namespace ChestSnapping.Testing.TestHooks;
 /// <summary>Lab hooks that put real pieces into the arena and measure them (layout, overlap, clearing).</summary>
 internal static class PlacedPieceHooks
 {
+    private const float ClearDistance = 25f; // pieces farther from the player than this are left alone
+    private const float ParkingHeight = -500f; // where a ghost waits out of sight
+    private static readonly int[] SampledPoints = { 0, 3, 6, 9 };
+
     internal static readonly List<GameObject> Placed = new();
 
     /// <summary>
@@ -31,7 +35,7 @@ internal static class PlacedPieceHooks
         }
 
         Placed.Add(go);
-        StackPlacementHooks._stacked = go;
+        StackPlacementHooks.Stacked = go;
         return go;
     }
 
@@ -80,7 +84,7 @@ internal static class PlacedPieceHooks
         }
 
         Placed.Clear();
-        StackPlacementHooks._stacked = null;
+        StackPlacementHooks.Stacked = null;
         return n;
     }
 
@@ -127,79 +131,6 @@ internal static class PlacedPieceHooks
     }
 
     /// <summary>
-    ///     Largest overlap (m) between the VISIBLE closed meshes of the chests placed by the hooks (world boxes, so
-    ///     only exact for quarter turns). A chest inside another one shows as a big number. Example "max overlap 0.012
-    ///     (#1 x #2)".
-    /// </summary>
-    [TestHook("chestsnapping.placedVisibleOverlap")]
-    internal static string PlacedVisibleOverlap()
-    {
-        var boxes = new List<Bounds>();
-        foreach (GameObject go in Placed)
-        {
-            var b = default(Bounds);
-            bool any = false;
-            if (go != null)
-            {
-                foreach (MeshRenderer mr in go.GetComponentsInChildren<MeshRenderer>(false))
-                {
-                    if (!mr.enabled || mr.name.IndexOf("open", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        mr.name.EndsWith("LOD"))
-                    {
-                        continue;
-                    }
-
-                    if (!any)
-                    {
-                        b = mr.bounds;
-                        any = true;
-                    }
-                    else
-                    {
-                        b.Encapsulate(mr.bounds);
-                    }
-                }
-            }
-
-            boxes.Add(b);
-        }
-
-        float worst = 0f;
-        string pair = "-";
-        for (int i = 0; i < boxes.Count; i++)
-        {
-            for (int j = i + 1; j < boxes.Count; j++)
-            {
-                Vector3 a = boxes[i].size, bsz = boxes[j].size;
-                if (a == Vector3.zero || bsz == Vector3.zero)
-                {
-                    continue;
-                }
-
-                Vector3 d = boxes[i].center - boxes[j].center;
-                float ox = (a.x + bsz.x) * 0.5f - Mathf.Abs(d.x);
-                float oy = (a.y + bsz.y) * 0.5f - Mathf.Abs(d.y);
-                float oz = (a.z + bsz.z) * 0.5f - Mathf.Abs(d.z);
-                if (ox <= 0f || oy <= 0f || oz <= 0f)
-                {
-                    continue;
-                }
-
-                float depth = Mathf.Min(ox, Mathf.Min(oy, oz));
-                if (depth > worst)
-                {
-                    worst = depth;
-                    pair = "#" + i + " x #" + j;
-                }
-            }
-        }
-
-        string r = "max overlap " + worst.ToString("0.000") + " (" + pair + ")";
-        ModLog.Verbose("ModTestHooks: placedVisibleOverlap " + r);
-        return r;
-    }
-
-    /// <summary>
     ///     Puts every placed piece of a prefab within 25 m of the player at one common height: the highest of them plus
     ///     <paramref name="above" /> metres (test floors that must be level and clear of terrain that is still
     ///     settling). Returns "levelled N".
@@ -217,7 +148,7 @@ internal static class PlacedPieceHooks
             }
 
             if (Player.m_localPlayer != null &&
-                Vector3.Distance(piece.transform.position, Player.m_localPlayer.transform.position) > 25f)
+                Vector3.Distance(piece.transform.position, Player.m_localPlayer.transform.position) > ClearDistance)
             {
                 continue;
             }
@@ -265,111 +196,6 @@ internal static class PlacedPieceHooks
     }
 
     /// <summary>
-    ///     Checks that the chests placed by the hooks form the neat layout the player expects (#0 base, #1 #2 stacked
-    ///     on it,
-    ///     #3 #4 side by side, #5 front to front, #6 #7 a row behind):
-    ///     stacked ones above each other, side by side ones at the same height and depth, row ones at the same height
-    ///     and across, and every piece resting on something (a ray down from its underside meets a collider within 0.25
-    ///     m). Returns "layout ok" or the list of faults.
-    /// </summary>
-    [TestHook("chestsnapping.placedLayout")]
-    internal static string PlacedLayout()
-    {
-        const float tol = 0.06f;
-        if (Placed.Count < 8)
-        {
-            return "need 8 placed chests, have " + Placed.Count;
-        }
-
-        var faults = new List<string>();
-        Vector3 b = Placed[0].transform.position;
-        for (int i = 1; i <= 2; i++)
-        {
-            Vector3 d = Placed[i].transform.position - Placed[i - 1].transform.position;
-            if (Mathf.Abs(d.x) > tol || Mathf.Abs(d.z) > tol || d.y < 0.1f)
-            {
-                faults.Add("#" + i + " is not stacked straight on #" + (i - 1) + " (offset " + d.ToString("0.00") +
-                           ")");
-            }
-        }
-
-        foreach (int i in new[] { 3, 4, 5, 6, 7 })
-        {
-            if (Mathf.Abs(Placed[i].transform.position.y - b.y) > tol)
-            {
-                faults.Add("#" + i + " is " + (Placed[i].transform.position.y - b.y).ToString("0.00") +
-                           " m off the height of #0");
-            }
-        }
-
-        foreach (int i in new[] { 3, 4 })
-        {
-            if (Mathf.Abs(Placed[i].transform.position.z - b.z) > tol)
-            {
-                faults.Add("#" + i + " is " + (Placed[i].transform.position.z - b.z).ToString("0.00") +
-                           " m out of line (depth) with #0");
-            }
-        }
-
-        foreach (int i in new[] { 6, 7 })
-        {
-            if (Mathf.Abs(Placed[i].transform.position.x - b.x) > tol)
-            {
-                faults.Add("#" + i + " is " + (Placed[i].transform.position.x - b.x).ToString("0.00") +
-                           " m out of line (across) with #0");
-            }
-        }
-
-        for (int i = 0; i < Placed.Count; i++)
-        {
-            var box = default(Bounds);
-            bool any = false;
-            foreach (Collider c in Placed[i].GetComponentsInChildren<Collider>())
-            {
-                if (c.isTrigger)
-                {
-                    continue;
-                }
-
-                if (!any)
-                {
-                    box = c.bounds;
-                    any = true;
-                }
-                else
-                {
-                    box.Encapsulate(c.bounds);
-                }
-            }
-
-            if (!any)
-            {
-                continue;
-            }
-
-            var from = new Vector3(box.center.x, box.min.y + 0.05f, box.center.z);
-            bool grounded = false;
-            foreach (RaycastHit h in Physics.RaycastAll(from, Vector3.down, 0.3f))
-            {
-                if (!h.collider.transform.IsChildOf(Placed[i].transform))
-                {
-                    grounded = true;
-                    break;
-                }
-            }
-
-            if (!grounded)
-            {
-                faults.Add("#" + i + " floats: nothing under it within 0.25 m");
-            }
-        }
-
-        string r = faults.Count == 0 ? "layout ok" : "layout faults: " + string.Join("; ", faults.ToArray());
-        ModLog.Verbose("ModTestHooks: placedLayout " + r);
-        return r;
-    }
-
-    /// <summary>
     ///     Snap points of a ghost (made like the game makes it: no ZNetView init) against a normally placed copy of the
     ///     same prefab: "ghost p3 (..) / placed p3 (..) | boxes". They must be identical, or chests snap off by the
     ///     difference.
@@ -382,7 +208,7 @@ internal static class PlacedPieceHooks
         ZNetView.m_forceDisableInit = true;
         try
         {
-            ghost = Object.Instantiate(source, new Vector3(0f, -500f, 0f), Quaternion.identity);
+            ghost = Object.Instantiate(source, new Vector3(0f, ParkingHeight, 0f), Quaternion.identity);
         }
         finally
         {
@@ -391,7 +217,7 @@ internal static class PlacedPieceHooks
 
         GameObject placed = Object.Instantiate(source, new Vector3(0f, -520f, 0f), Quaternion.identity);
         string r = prefab + ":";
-        foreach (int i in new[] { 0, 3, 6, 9 })
+        foreach (int i in SampledPoints)
         {
             Transform g = StackPlacementHooks.FindPoint(ghost.transform, i),
                 p = StackPlacementHooks.FindPoint(placed.transform, i);

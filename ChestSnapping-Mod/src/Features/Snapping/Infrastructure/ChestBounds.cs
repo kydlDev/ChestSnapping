@@ -181,69 +181,78 @@ internal static class ChestBounds
         }
 
         bounds = default;
-        bool found = false;
         Matrix4x4 worldToRoot = root.worldToLocalMatrix;
-
-        foreach (Collider col in root.GetComponentsInChildren<Collider>(true))
+        bool found = CollectColliders(root, worldToRoot, ref bounds);
+        if (!found)
         {
-            if (col == null || col.isTrigger)
-            {
-                continue;
-            }
-
-            if (col.gameObject.name == VisibleBoxName && !col.gameObject.activeInHierarchy)
-            {
-                continue; // the body box of a prefab whose Visible Bounds was just switched off
-            }
-
-            Vector3 center, size;
-            if (!SnapBoundsMath.TryGetColliderBox(col, out center, out size))
-            {
-                continue;
-            }
-
-            SnapBoundsMath.Encapsulate(ref bounds, ref found, worldToRoot * col.transform.localToWorldMatrix, center,
-                size);
+            found = CollectMeshes(root, worldToRoot, ref bounds);
         }
-
-        if (found)
+        else if (forceVisible ?? SnapAdjustments.VisibleBoundsOn(PrefabNames.StripClone(root.gameObject.name)))
         {
-            if (forceVisible ?? SnapAdjustments.VisibleBoundsOn(PrefabNames.StripClone(root.gameObject.name)))
-            {
-                SnapBoundsMath.EncapsulateVisibleMeshes(root, worldToRoot, ref bounds, ref found);
-            }
-
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ChestBounds.TryGetLocalBounds:618", RuleLog.StatusSeconds,
-                    $"ChestBounds.TryGetLocalBounds: returns {found} - inputs (root={root}, " +
-                    $"forceVisible={forceVisible})");
-            }
-
-            return found;
+            SnapBoundsMath.EncapsulateVisibleMeshes(root, worldToRoot, ref bounds, ref found);
         }
-
-        foreach (MeshFilter mf in root.GetComponentsInChildren<MeshFilter>(true))
+        else
         {
-            if (mf.gameObject.name == SnapMarkers.MarkerName)
-            {
-                continue; // our own debug spheres
-            }
-
-            Mesh mesh = mf.sharedMesh;
-            if (mesh == null)
-            {
-                continue;
-            }
-
-            SnapBoundsMath.Encapsulate(ref bounds, ref found, worldToRoot * mf.transform.localToWorldMatrix,
-                mesh.bounds.center, mesh.bounds.size);
+            // the colliders alone are the box: visible meshes are switched off for this prefab
         }
 
         if (RuleLog.IsOn())
         {
             ModLog.Every("ChestBounds.TryGetLocalBounds:290", RuleLog.StatusSeconds,
-                $"ChestBounds.TryGetLocalBounds: returns {found}");
+                $"ChestBounds.TryGetLocalBounds: returns {found} - inputs (root={root}, " +
+                $"forceVisible={forceVisible})");
+        }
+
+        return found;
+    }
+
+    /// <summary>Folds every solid collider (not the hidden body box) into <paramref name="bounds" />.</summary>
+    private static bool CollectColliders(Transform root, Matrix4x4 worldToRoot, ref Bounds bounds)
+    {
+        bool found = false;
+        foreach (Collider col in root.GetComponentsInChildren<Collider>(true))
+        {
+            // The body box of a prefab whose Visible Bounds was just switched off is inactive: skip it.
+            bool hiddenBox = col != null && col.gameObject.name == VisibleBoxName && !col.gameObject.activeInHierarchy;
+            Vector3 center = Vector3.zero, size = Vector3.zero;
+            bool usable = col != null && !col.isTrigger && !hiddenBox &&
+                          SnapBoundsMath.TryGetColliderBox(col, out center, out size);
+            if (usable)
+            {
+                SnapBoundsMath.Encapsulate(ref bounds, ref found, worldToRoot * col.transform.localToWorldMatrix,
+                    center, size);
+            }
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("ChestBounds.CollectColliders", RuleLog.StatusSeconds,
+                $"ChestBounds.CollectColliders: returns {found} (root={root})");
+        }
+
+        return found;
+    }
+
+    /// <summary>
+    ///     Fallback for prefabs without colliders: folds every mesh (not our debug spheres) into the bounds.
+    /// </summary>
+    private static bool CollectMeshes(Transform root, Matrix4x4 worldToRoot, ref Bounds bounds)
+    {
+        bool found = false;
+        foreach (MeshFilter mf in root.GetComponentsInChildren<MeshFilter>(true))
+        {
+            Mesh mesh = mf.sharedMesh;
+            if (mesh != null && mf.gameObject.name != SnapMarkers.MarkerName)
+            {
+                SnapBoundsMath.Encapsulate(ref bounds, ref found, worldToRoot * mf.transform.localToWorldMatrix,
+                    mesh.bounds.center, mesh.bounds.size);
+            }
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("ChestBounds.CollectMeshes", RuleLog.StatusSeconds,
+                $"ChestBounds.CollectMeshes: returns {found} (root={root})");
         }
 
         return found;
@@ -258,104 +267,85 @@ internal static class ChestBounds
     /// </summary>
     internal static void EnsureVisibleBox(Transform root, string prefabName)
     {
-        if (!SnapAdjustments.VisibleBoundsOn(prefabName))
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ChestBounds.EnsureVisibleBox:669", RuleLog.StatusSeconds,
-                    $"ChestBounds.EnsureVisibleBox: returns - inputs (root={root}, " +
-                    $"prefabName={prefabName})");
-            }
-
-            return;
-        }
-
-        if (root.Find(VisibleBoxName) != null)
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ChestBounds.EnsureVisibleBox:681", RuleLog.StatusSeconds,
-                    $"ChestBounds.EnsureVisibleBox: returns - inputs (root={root}, " +
-                    $"prefabName={prefabName})");
-            }
-
-            return;
-        }
-
-        var solid = default(Bounds);
-        bool found = false;
-        int layer = root.gameObject.layer;
-        int snapMask = LayerMask.GetMask("piece", "piece_nonsolid");
+        Bounds solid = default;
+        int layer = 0;
         bool onSnapLayer = false;
+        bool measured = SnapAdjustments.VisibleBoundsOn(prefabName) && root.Find(VisibleBoxName) == null &&
+                        MeasureSolid(root, out solid, out layer, out onSnapLayer);
+        if (measured)
+        {
+            Bounds all = solid;
+            bool foundAll = true;
+            SnapBoundsMath.EncapsulateVisibleMeshes(root, root.worldToLocalMatrix, ref all, ref foundAll);
+            if (SticksOut(all, solid) || !onSnapLayer)
+            {
+                // The game only finds snap points of pieces whose colliders are on the piece layers
+                // (Piece.GetSnapPoints). Pots keep their colliders on the default layer, so their points were never
+                // found and the ghost hung 0.2 m in the air; the box carries the piece layer for them.
+                AddBodyBox(root, prefabName, all, onSnapLayer ? layer : LayerMask.NameToLayer("piece"));
+            }
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("ChestBounds.EnsureVisibleBox:669", RuleLog.StatusSeconds,
+                $"ChestBounds.EnsureVisibleBox: returns - inputs (root={root}, prefabName={prefabName}, " +
+                $"measured={measured})");
+        }
+    }
+
+    /// <summary>The solid colliders' box, the layer of the first one and whether any is on a snap layer.</summary>
+    private static bool MeasureSolid(Transform root, out Bounds solid, out int layer, out bool onSnapLayer)
+    {
+        solid = default;
+        bool found = false;
+        layer = root.gameObject.layer;
+        int snapMask = LayerMask.GetMask("piece", "piece_nonsolid");
+        onSnapLayer = false;
         Matrix4x4 worldToRoot = root.worldToLocalMatrix;
         foreach (Collider col in root.GetComponentsInChildren<Collider>(true))
         {
-            if (col == null || col.isTrigger)
-            {
-                continue;
-            }
-
             Vector3 center, size;
-            if (!SnapBoundsMath.TryGetColliderBox(col, out center, out size))
+            if (col == null || col.isTrigger || !SnapBoundsMath.TryGetColliderBox(col, out center, out size))
             {
                 continue;
             }
 
-            if (!found)
-            {
-                layer = col.gameObject.layer;
-            }
-
-            if ((snapMask & (1 << col.gameObject.layer)) != 0)
-            {
-                onSnapLayer = true;
-            }
-
+            layer = found ? layer : col.gameObject.layer;
+            onSnapLayer |= (snapMask & (1 << col.gameObject.layer)) != 0;
             SnapBoundsMath.Encapsulate(ref solid, ref found, worldToRoot * col.transform.localToWorldMatrix, center,
                 size);
         }
 
-        if (!found)
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ChestBounds.EnsureVisibleBox:726", RuleLog.StatusSeconds,
-                    $"ChestBounds.EnsureVisibleBox: returns - inputs (root={root}, " +
-                    $"prefabName={prefabName})");
-            }
-
-            return;
+            ModLog.Every("ChestBounds.MeasureSolid", RuleLog.StatusSeconds,
+                $"ChestBounds.MeasureSolid: returns {found} (layer={layer}, onSnapLayer={onSnapLayer})");
         }
 
-        Bounds all = solid;
-        bool foundAll = true;
-        SnapBoundsMath.EncapsulateVisibleMeshes(root, worldToRoot, ref all, ref foundAll);
+        return found;
+    }
 
+    /// <summary>True when the visible meshes stick out of the colliders by more than 8 cm on any side.</summary>
+    private static bool SticksOut(Bounds all, Bounds solid)
+    {
         const float tolerance = 0.08f;
-        bool sticksOut = all.max.x > solid.max.x + tolerance || all.max.y > solid.max.y + tolerance ||
-                         all.max.z > solid.max.z + tolerance
-                         || all.min.x < solid.min.x - tolerance || all.min.y < solid.min.y - tolerance ||
-                         all.min.z < solid.min.z - tolerance;
-        if (!sticksOut && onSnapLayer)
+        Vector3 over = all.max - solid.max;
+        Vector3 under = solid.min - all.min;
+        bool sticksOut = Mathf.Max(Mathf.Max(over.x, over.y, over.z), Mathf.Max(under.x, under.y, under.z)) >
+                         tolerance;
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ChestBounds.EnsureVisibleBox:747", RuleLog.StatusSeconds,
-                    $"ChestBounds.EnsureVisibleBox: returns - inputs (root={root}, " +
-                    $"prefabName={prefabName})");
-            }
-
-            return;
+            ModLog.Every("ChestBounds.SticksOut", RuleLog.StatusSeconds,
+                $"ChestBounds.SticksOut: returns {sticksOut} (over={over}, under={under})");
         }
 
-        // The game only finds snap points of pieces whose colliders are on the piece layers (Piece.GetSnapPoints). Pots
-        // keep their colliders on the default layer, so their points were never found and the ghost hung 0.2 m in the
-        // air; the box carries the piece layer for them.
-        if (!onSnapLayer)
-        {
-            layer = LayerMask.NameToLayer("piece");
-        }
+        return sticksOut;
+    }
 
+    /// <summary>Adds the body box child that covers the visible chest and resets the support colliders.</summary>
+    private static void AddBodyBox(Transform root, string prefabName, Bounds all, int layer)
+    {
         var go = new GameObject(VisibleBoxName);
         go.layer = layer;
         go.transform.SetParent(root, false);

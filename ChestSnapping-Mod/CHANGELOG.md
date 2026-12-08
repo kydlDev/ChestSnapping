@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.3
+
+### Changed
+- Internal clean-up only, no change in how chests snap or stack: long methods and classes are split into smaller ones, every method logs for the debug log, and the code passes the Sonar and class-size checks.
+
 ## 2.1.2
 
 ### New

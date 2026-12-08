@@ -27,66 +27,16 @@ internal static class StackingPatch
         out State __state)
     {
         __state = null;
-        if (!ModSettings.StackingOn || ___m_placementGhost == null || GameCamera.instance == null)
+        Piece ghostPiece;
+        Piece hitPiece;
+        WearNTear wear = null;
+        bool aimed = TryAim(___m_placementGhost, ___m_placeRayMask, ___m_placeWaterRayMask, out ghostPiece,
+            out hitPiece);
+        if (aimed)
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("StackingPatch.Prefix:23", RuleLog.StatusSeconds,
-                    $"StackingPatch.Prefix: returns - inputs (___m_placementGhost={___m_placementGhost}, " +
-                    $"___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})");
-            }
-
-            return;
+            wear = Decide(___m_placementGhost, hitPiece);
         }
 
-        // Cheap name test first: the raycast only runs while a chest is in the hand.
-        if (!ChestIdentity.IsChest(___m_placementGhost))
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("StackingPatch.Prefix:26", RuleLog.StatusSeconds,
-                    $"StackingPatch.Prefix: returns - inputs (___m_placementGhost={___m_placementGhost}, " +
-                    $"___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})");
-            }
-
-            return;
-        }
-
-        Piece ghostPiece = ___m_placementGhost.GetComponent<Piece>();
-        if (ghostPiece == null)
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("StackingPatch.Prefix:29", RuleLog.StatusSeconds,
-                    $"StackingPatch.Prefix: returns - inputs (___m_placementGhost={___m_placementGhost}, " +
-                    $"___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})");
-            }
-
-            return;
-        }
-
-        // Same mask choice as Player.UpdatePlacementGhost: a piece that may not be in water uses the water ray mask.
-        int mask = ghostPiece.m_waterPiece || ghostPiece.m_noInWater ? ___m_placeWaterRayMask : ___m_placeRayMask;
-        Transform cam = GameCamera.instance.transform;
-        RaycastHit hit;
-        if (!Physics.Raycast(cam.position, cam.forward, out hit, RayLength, mask))
-        {
-            ModLog.Verbose("StackingPatch: camera ray hit nothing (mask " + mask + ") - vanilla decides");
-            return;
-        }
-
-        if (hit.collider == null || hit.collider.attachedRigidbody != null)
-        {
-            ModLog.Verbose("StackingPatch: ray hit " +
-                           (hit.collider == null ? "no collider" : hit.collider.name + " (has a rigidbody)") +
-                           " - vanilla decides");
-            return;
-        }
-
-        Piece hitPiece = hit.collider.GetComponentInParent<Piece>();
-        ModLog.Verbose("StackingPatch: ray hit " + hit.collider.name + ", piece " +
-                       (hitPiece == null ? "none" : hitPiece.name));
-        WearNTear wear = Decide(___m_placementGhost, hitPiece);
         if (wear == null)
         {
             if (RuleLog.IsOn())
@@ -108,6 +58,65 @@ internal static class StackingPatch
         ModLog.Verbose("StackingPatch: " + ChestIdentity.GetPrefabName(___m_placementGhost) + " aimed at chest "
                        + ChestIdentity.GetPrefabName(wear.gameObject) +
                        " - counted as a support, side faces allowed, for this placement test");
+    }
+
+    /// <summary>
+    ///     A chest ghost is in the hand and the camera ray hits a plain piece: gives the ghost's and the hit piece (the
+    ///     latter may be null for ground or rock).
+    /// </summary>
+    private static bool TryAim(GameObject ghost, int rayMask, int waterRayMask, out Piece ghostPiece,
+        out Piece hitPiece)
+    {
+        ghostPiece = null;
+        hitPiece = null;
+        bool ready = ModSettings.StackingOn && ghost != null && GameCamera.instance != null;
+        // Cheap name test first: the raycast only runs while a chest is in the hand.
+        bool aimed = false;
+        if (ready && ChestIdentity.IsChest(ghost))
+        {
+            ghostPiece = ghost.GetComponent<Piece>();
+            aimed = ghostPiece != null && TryRay(ghostPiece, rayMask, waterRayMask, out hitPiece);
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("StackingPatch.TryAim", RuleLog.StatusSeconds,
+                $"StackingPatch.TryAim: returns {aimed} (ghost={ghost}, ready={ready}, hitPiece={hitPiece})");
+        }
+
+        return aimed;
+    }
+
+    /// <summary>
+    ///     The camera ray hits a collider without a rigidbody: gives the piece it belongs to (may be null).
+    /// </summary>
+    private static bool TryRay(Piece ghostPiece, int rayMask, int waterRayMask, out Piece hitPiece)
+    {
+        // Same mask choice as Player.UpdatePlacementGhost: a piece that may not be in water uses the water ray mask.
+        int mask = ghostPiece.m_waterPiece || ghostPiece.m_noInWater ? waterRayMask : rayMask;
+        Transform cam = GameCamera.instance.transform;
+        RaycastHit hit;
+        hitPiece = null;
+        bool hitSomething = Physics.Raycast(cam.position, cam.forward, out hit, RayLength, mask);
+        bool usable = hitSomething && hit.collider != null && hit.collider.attachedRigidbody == null;
+        if (usable)
+        {
+            hitPiece = hit.collider.GetComponentInParent<Piece>();
+            ModLog.Verbose("StackingPatch: ray hit " + hit.collider.name + ", piece " +
+                           (hitPiece == null ? "none" : hitPiece.name));
+        }
+        else
+        {
+            string why = "camera ray hit nothing (mask " + mask + ")";
+            if (hitSomething)
+            {
+                why = "ray hit " + (hit.collider == null ? "no collider" : hit.collider.name + " (has a rigidbody)");
+            }
+
+            ModLog.Verbose("StackingPatch: " + why + " - vanilla decides");
+        }
+
+        return usable;
     }
 
     internal static void Finalizer(State __state)
@@ -148,48 +157,15 @@ internal static class StackingPatch
             ModLog.Every("State.Decide", RuleLog.StatusSeconds, $"State.Decide(ghost={ghost}, hitPiece={hitPiece})");
         }
 
-        if (!ModSettings.StackingOn || ghost == null || hitPiece == null)
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("State.Decide:84", RuleLog.StatusSeconds,
-                    $"State.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
-            }
-
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"StackingPatch.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
-            }
-
-            return null;
-        }
-
-        WearNTear wear = hitPiece.GetComponent<WearNTear>();
-        if (wear == null)
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("State.Decide:87", RuleLog.StatusSeconds,
-                    $"State.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
-            }
-
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"StackingPatch.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
-            }
-
-            return null;
-        }
-
-        bool needed = StackingRules.NeedsSupportOverride(ChestIdentity.IsChest(ghost),
+        bool inputsKnown = ModSettings.StackingOn && ghost != null && hitPiece != null;
+        WearNTear wear = inputsKnown ? hitPiece.GetComponent<WearNTear>() : null;
+        bool needed = wear != null && StackingRules.NeedsSupportOverride(ChestIdentity.IsChest(ghost),
             ChestIdentity.IsChest(hitPiece.gameObject), wear.m_supports);
         WearNTear support = needed ? wear : null;
         if (RuleLog.IsOn())
         {
             ModLog.Every("State.Decide:175", RuleLog.StatusSeconds,
-                $"State.Decide: returns {support}");
+                $"State.Decide: returns {support} (inputsKnown={inputsKnown}, wear={wear})");
         }
 
         return support;
@@ -198,8 +174,8 @@ internal static class StackingPatch
     /// <summary>What Prefix changed, so Finalizer can put it back.</summary>
     internal sealed class State
     {
-        public Piece Ghost;
-        public bool GhostNotOnTilting;
-        public WearNTear Wear;
+        internal Piece Ghost;
+        internal bool GhostNotOnTilting;
+        internal WearNTear Wear;
     }
 }

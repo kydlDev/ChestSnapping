@@ -47,10 +47,10 @@ public class SnappingPropertyTests
     [Test]
     public void Delta_StaysInHalfATurn_AndFlipsSignWhenSwapped()
     {
-        Props.Check(Prop.ForAll(Yaw.ToArbitrary(), Yaw.ToArbitrary(), (a, b) =>
+        Props.Check(Prop.ForAll(Yaw.ToArbitrary(), Yaw.ToArbitrary(), (from, to) =>
         {
-            float d = ChestAlignment.Delta(a, b);
-            float back = ChestAlignment.Delta(b, a);
+            float d = ChestAlignment.Delta(from, to);
+            float back = ChestAlignment.Delta(to, from);
             return (d >= -180.001f && d <= 180.001f && Math.Abs(d + back) < 0.01f) ||
                    Math.Abs(Math.Abs(d) - 180f) < 0.01f;
         }));

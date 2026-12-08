@@ -1,4 +1,4 @@
-// SnapLayout.cs - Localization key without the leading '$'
+// SnapLayout.cs - The 14 snap points of a chest (their order, names and where they sit on the box).
 
 using System;
 using System.Collections.Generic;
@@ -9,18 +9,59 @@ using UnityEngine;
 
 namespace ChestSnapping.Features.Snapping.Infrastructure;
 
-internal struct SnapDef
+internal struct SnapDef : IEquatable<SnapDef>
 {
-    /// <summary>Localization key without the leading '$'.</summary>
-    public string TokenKey;
+    /// <summary>Two definitions are the same point when their localization keys match.</summary>
+    /// <param name="other">The definition to compare with.</param>
+    /// <returns>True when both have the same token key.</returns>
+    public bool Equals(SnapDef other)
+    {
+        bool same = TokenKey == other.TokenKey;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SnapDef.Equals", RuleLog.StatusSeconds,
+                $"SnapDef.Equals: returns {same} for {TokenKey} and {other.TokenKey}");
+        }
 
-    public string EnglishName;
+        return same;
+    }
+
+    /// <inheritdoc />
+    public override bool Equals(object obj)
+    {
+        bool same = obj is SnapDef other && Equals(other);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SnapDef.Equals(object)", RuleLog.StatusSeconds,
+                $"SnapDef.Equals(object): returns {same} for {TokenKey}");
+        }
+
+        return same;
+    }
+
+    /// <inheritdoc />
+    public override int GetHashCode()
+    {
+        int hash = TokenKey == null ? 0 : TokenKey.GetHashCode();
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SnapDef.GetHashCode", RuleLog.StatusSeconds,
+                $"SnapDef.GetHashCode: returns {hash} for {TokenKey}");
+        }
+
+        return hash;
+    }
+
+    /// <summary>Localization key without the leading '$'.</summary>
+    internal string TokenKey;
+
+    internal string EnglishName;
 
     /// <summary>-1 / 0 / +1 per axis, multiplied with the bounds' half-size and added to the bounds' center.</summary>
-    public Vector3 Factor;
+    internal Vector3 Factor;
 
     /// <summary>GameObject name. The leading '$' makes the vanilla message translate it.</summary>
-    public string ObjectName => "$" + TokenKey;
+    internal string ObjectName => "$" + TokenKey;
 }
 
 /// <summary>
@@ -32,25 +73,25 @@ internal struct SnapDef
 /// </summary>
 internal static class SnapLayout
 {
-    public static readonly SnapDef[] Points = Build();
+    private const int CornerCount = 8; // 2 sides x 2 depths x 2 levels
+
+    internal static readonly SnapDef[] Points = Build();
 
     private static SnapDef[] Build()
     {
         var list = new List<SnapDef>();
 
-        // Corners: bottom first, then top. Within a level: front-left, front-right, back-left, back-right.
-        foreach (float y in new[] { -1f, 1f })
+        // Corners: bottom first, then top. Within a level: front-left, front-right, back-left, back-right. The bits of
+        // i pick the side (1 = right), the depth (2 = back) and the level (4 = top).
+        for (int i = 0; i < CornerCount; i++)
         {
-            foreach (float z in new[] { 1f, -1f })
-            {
-                foreach (float x in new[] { -1f, 1f })
-                {
-                    string level = y < 0 ? "Bottom" : "Top";
-                    string depth = z > 0 ? "Front" : "Back";
-                    string side = x < 0 ? "Left" : "Right";
-                    list.Add(Make(level + " " + depth + " " + side, new Vector3(x, y, z)));
-                }
-            }
+            float x = (i & 1) == 0 ? -1f : 1f;
+            float z = (i & 2) == 0 ? 1f : -1f;
+            float y = (i & 4) == 0 ? -1f : 1f;
+            string level = y < 0 ? "Bottom" : "Top";
+            string depth = z > 0 ? "Front" : "Back";
+            string side = x < 0 ? "Left" : "Right";
+            list.Add(Make(level + " " + depth + " " + side, new Vector3(x, y, z)));
         }
 
         // Face centers.
@@ -86,7 +127,7 @@ internal static class SnapLayout
     }
 
     /// <summary>Index into <see cref="Points" /> for a GameObject name like "$chestsnap_top_center", or -1.</summary>
-    public static int IndexOfObjectName(string objectName)
+    internal static int IndexOfObjectName(string objectName)
     {
         if (RuleLog.IsOn())
         {
@@ -94,34 +135,26 @@ internal static class SnapLayout
                 $"SnapLayout.IndexOfObjectName(objectName={objectName})");
         }
 
-        for (int i = 0; i < Points.Length; i++)
+        int found = -1;
+        for (int i = 0; found < 0 && i < Points.Length; i++)
         {
-            if (string.Equals(Points[i].ObjectName, objectName, StringComparison.Ordinal))
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapLayout.IndexOfObjectName:83", RuleLog.StatusSeconds,
-                        $"SnapLayout.IndexOfObjectName: returns {i}");
-                }
-
-                return i;
-            }
+            found = string.Equals(Points[i].ObjectName, objectName, StringComparison.Ordinal) ? i : -1;
         }
 
         if (RuleLog.IsOn())
         {
             ModLog.Every("SnapLayout.IndexOfObjectName:118", RuleLog.StatusSeconds,
-                $"SnapLayout.IndexOfObjectName: returns -1 - inputs (objectName={objectName})");
+                $"SnapLayout.IndexOfObjectName: returns {found} - inputs (objectName={objectName})");
         }
 
-        return -1;
+        return found;
     }
 
     /// <summary>
     ///     Resolves "5", "p5", "top_front_left" or "Top Front Left" (case-insensitive) to an index into
     ///     <see cref="Points" />. Numbers are 1-based, matching the Q/E cycling order.
     /// </summary>
-    public static bool TryFindPoint(string key, out int index)
+    internal static bool TryFindPoint(string key, out int index)
     {
         if (RuleLog.IsOn())
         {
@@ -129,67 +162,49 @@ internal static class SnapLayout
         }
 
         index = -1;
-        if (string.IsNullOrWhiteSpace(key))
+        if (!string.IsNullOrWhiteSpace(key))
         {
-            if (RuleLog.IsOn())
+            string k = key.Trim();
+            string digits = k.Length > 1 && (k[0] == 'p' || k[0] == 'P') ? k.Substring(1) : k;
+            int number;
+            if (int.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out number))
             {
-                ModLog.Every("SnapLayout.TryFindPoint:142", RuleLog.StatusSeconds,
-                    $"SnapLayout.TryFindPoint: returns {index >= 0} (blank key) - inputs (key={key})");
+                bool inRange = number >= 1 && number <= Points.Length;
+                index = inRange ? number - 1 : -1;
             }
-
-            return index >= 0;
+            else
+            {
+                index = IndexOfEnglishName(k.Replace(' ', '_').Replace('-', '_'));
+            }
         }
 
-        string k = key.Trim();
-
-        string digits = k.Length > 1 && (k[0] == 'p' || k[0] == 'P') ? k.Substring(1) : k;
-        int number;
-        if (int.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out number))
+        bool found = index >= 0;
+        if (RuleLog.IsOn())
         {
-            if (number < 1 || number > Points.Length)
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapLayout.TryFindPoint:159", RuleLog.StatusSeconds,
-                        $"SnapLayout.TryFindPoint: returns {index >= 0} (number {number} outside 1..{Points.Length})" +
-                        $" - inputs (key={key})");
-                }
-
-                return index >= 0;
-            }
-
-            index = number - 1;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapLayout.TryFindPoint:170", RuleLog.StatusSeconds,
-                    $"SnapLayout.TryFindPoint: returns {index >= 0}, index {index} - inputs (key={key})");
-            }
-
-            return index >= 0;
+            ModLog.Every("SnapLayout.TryFindPoint:199", RuleLog.StatusSeconds,
+                $"SnapLayout.TryFindPoint: returns {found}, index {index} - inputs (key={key})");
         }
 
-        string normalized = k.Replace(' ', '_').Replace('-', '_');
-        for (int i = 0; i < Points.Length; i++)
-        {
-            if (string.Equals(Points[i].EnglishName.Replace(' ', '_'), normalized, StringComparison.OrdinalIgnoreCase))
-            {
-                index = i;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapLayout.TryFindPoint:187", RuleLog.StatusSeconds,
-                        $"SnapLayout.TryFindPoint: returns {index >= 0}, index {index} - inputs (key={key})");
-                }
+        return found;
+    }
 
-                return index >= 0;
-            }
+    /// <summary>Index of the point whose English name (spaces as underscores) equals the text, or -1.</summary>
+    private static int IndexOfEnglishName(string normalized)
+    {
+        int found = -1;
+        for (int i = 0; found < 0 && i < Points.Length; i++)
+        {
+            bool same = string.Equals(Points[i].EnglishName.Replace(' ', '_'), normalized,
+                StringComparison.OrdinalIgnoreCase);
+            found = same ? i : -1;
         }
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapLayout.TryFindPoint:199", RuleLog.StatusSeconds,
-                $"SnapLayout.TryFindPoint: returns {index >= 0} (no such point) - inputs (key={key})");
+            ModLog.Every("SnapLayout.IndexOfEnglishName", RuleLog.StatusSeconds,
+                $"SnapLayout.IndexOfEnglishName: returns {found} (normalized={normalized})");
         }
 
-        return index >= 0;
+        return found;
     }
 }

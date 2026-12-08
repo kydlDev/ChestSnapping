@@ -26,6 +26,11 @@ namespace ChestSnapping.Presentation.Hub.Pages;
 /// </summary>
 internal static class AdjustmentsPage
 {
+    private const int FieldMinWidth = 220;
+    private const int PickMinWidth = 300;
+    private const int SectionGapTop = 12;
+    private const int SectionGapBottom = 6;
+
     private const string PickText = "Pick a known chest...";
     private const long PollMs = 500;
 
@@ -119,7 +124,7 @@ internal static class AdjustmentsPage
 
         string text = typed;
         TextField field = UiControls.TextField(text, AdjustmentKeys.MaxNameLength, v => text = v);
-        field.style.minWidth = 220;
+        field.style.minWidth = FieldMinWidth;
         field.style.flexGrow = 1; // the add row fills the width of the window
 
         var known = new List<string>();
@@ -149,7 +154,7 @@ internal static class AdjustmentsPage
 
         VisualElement pick =
             UiControls.Dropdown(known, PickText, n => n == PickText ? PickText : n, chosen => add(chosen));
-        pick.style.minWidth = 300;
+        pick.style.minWidth = PickMinWidth;
         pick.style.flexGrow = 1;
         VisualElement row = UiControls.Line(
             pick,
@@ -287,8 +292,8 @@ internal static class AdjustmentsPage
         var line = new VisualElement();
         line.style.height = height;
         line.style.flexShrink = 0;
-        line.style.marginTop = 12;
-        line.style.marginBottom = 6;
+        line.style.marginTop = SectionGapTop;
+        line.style.marginBottom = SectionGapBottom;
         line.style.backgroundColor = UiKit.Border;
         if (RuleLog.IsOn())
         {

@@ -8,6 +8,9 @@ namespace ChestSnapping.Features.Snapping.Domain;
 /// <summary>Pure rotation rule for chests that snap to another chest (no game types, unit-tested).</summary>
 internal static class ChestAlignment
 {
+    private const float FullTurn = 360f;
+    private const float HalfTurn = 180f;
+
     private const float Quarter = 90f;
 
     /// <summary>
@@ -28,7 +31,7 @@ internal static class ChestAlignment
 
         float turns = (float)Math.Round(Delta(ghostYaw, targetYaw) / Quarter, MidpointRounding.AwayFromZero);
         float yaw = targetYaw + turns * Quarter;
-        yaw %= 360f;
+        yaw %= FullTurn;
         float aligned = yaw < 0f ? yaw + 360f : yaw;
         if (RuleLog.IsOn())
         {
@@ -48,14 +51,14 @@ internal static class ChestAlignment
         }
 
         float d = (a - b) % 360f;
-        if (d > 180f)
+        if (d > HalfTurn)
         {
-            d -= 360f;
+            d -= FullTurn;
         }
 
-        if (d < -180f)
+        if (d < -HalfTurn)
         {
-            d += 360f;
+            d += FullTurn;
         }
 
         if (RuleLog.IsOn())

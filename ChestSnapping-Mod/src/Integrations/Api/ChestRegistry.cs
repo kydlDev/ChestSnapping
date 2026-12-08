@@ -23,7 +23,7 @@ namespace ChestSnapping.Integrations.Api;
 public static class ChestRegistry
 {
     /// <summary>Increases when a method is added or changes meaning, so a caller can check what it talks to.</summary>
-    public const int ApiVersion = 1;
+    public static readonly int ApiVersion = 1;
 
     private static readonly object Gate = new();
     private static readonly HashSet<string> Registered = new(StringComparer.OrdinalIgnoreCase);

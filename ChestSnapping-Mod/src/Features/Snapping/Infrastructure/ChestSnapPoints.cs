@@ -38,25 +38,7 @@ internal static class ChestSnapPoints
             bool want = ChestIdentity.Wants(piece.gameObject);
             bool has = HasPoints(piece.transform);
 
-            if (want && !has)
-            {
-                AddPoints(piece.transform, prefabName);
-                ModLog.Verbose("ChestSnapPoints: added snap points to " + prefabName);
-            }
-            else if (want && refresh)
-            {
-                Reposition(piece.transform, prefabName);
-            }
-            else if (!want && has)
-            {
-                RemovePoints(piece.transform);
-                ModLog.Verbose("ChestSnapPoints: removed snap points from " + prefabName);
-            }
-            else
-            {
-                // every other state needs no change
-            }
-
+            ApplyState(piece.transform, prefabName, want, has, refresh);
             if (want && SnapMarkers.Enabled)
             {
                 SnapMarkers.Sync(piece.transform);
@@ -65,6 +47,34 @@ internal static class ChestSnapPoints
         catch (Exception e)
         {
             ModLog.Warn("ChestSnapPoints: could not update snap points on " + piece.name + ": " + e);
+        }
+    }
+
+    /// <summary>
+    ///     Adds, moves or removes the points so they match <paramref name="want" />; every other state is a no-op.
+    /// </summary>
+    private static void ApplyState(Transform root, string prefabName, bool want, bool has, bool refresh)
+    {
+        if (want && !has)
+        {
+            AddPoints(root, prefabName);
+            ModLog.Verbose("ChestSnapPoints: added snap points to " + prefabName);
+        }
+        else if (want && refresh)
+        {
+            Reposition(root, prefabName);
+        }
+        else if (!want && has)
+        {
+            RemovePoints(root);
+            ModLog.Verbose("ChestSnapPoints: removed snap points from " + prefabName);
+        }
+        else
+        {
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"ChestSnapPoints.ApplyState: no change for {prefabName} (want={want}, has={has})");
+            }
         }
     }
 

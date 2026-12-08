@@ -26,37 +26,16 @@ internal static class SnapAdjustText
 
         var map = new Dictionary<string, PrefabAdjust>(StringComparer.OrdinalIgnoreCase);
 
-        if (!string.IsNullOrWhiteSpace(text))
+        string[] entries = string.IsNullOrWhiteSpace(text)
+            ? Array.Empty<string>()
+            : text.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
+        foreach (string entry in entries)
         {
-            foreach (string entry in text.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
+            string name;
+            PrefabAdjust adj = ParseEntry(entry, out name);
+            if (adj != null && !adj.IsEmpty)
             {
-                if (string.IsNullOrWhiteSpace(entry))
-                {
-                    continue;
-                }
-
-                int colon = entry.IndexOf(':');
-                string name = colon > 0 ? entry.Substring(0, colon).Trim() : "";
-                if (name.Length == 0)
-                {
-                    ModLog.Warn(
-                        "PrefabAdjustments: ignoring '" + entry.Trim() + "' (expected 'prefab: shift=x,y,z ...').");
-                    continue;
-                }
-
-                var adj = new PrefabAdjust();
-                string[] tokens = entry.Substring(colon + 1)
-                    .Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
-
-                foreach (string token in tokens)
-                {
-                    ParseToken(name, token, adj);
-                }
-
-                if (!adj.IsEmpty)
-                {
-                    map[name] = adj;
-                }
+                map[name] = adj;
             }
         }
 
@@ -66,6 +45,39 @@ internal static class SnapAdjustText
         }
 
         return map;
+    }
+
+    /// <summary>Reads one "prefab: shift=x,y,z ..." entry; null (with a warning) when it has no prefab name.</summary>
+    private static PrefabAdjust ParseEntry(string entry, out string name)
+    {
+        int colon = entry.IndexOf(':');
+        name = colon > 0 ? entry.Substring(0, colon).Trim() : "";
+        PrefabAdjust adj = null;
+        if (string.IsNullOrWhiteSpace(entry))
+        {
+            name = "";
+        }
+        else if (name.Length == 0)
+        {
+            ModLog.Warn("PrefabAdjustments: ignoring '" + entry.Trim() + "' (expected 'prefab: shift=x,y,z ...').");
+        }
+        else
+        {
+            adj = new PrefabAdjust();
+            string[] tokens = entry.Substring(colon + 1)
+                .Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+            foreach (string token in tokens)
+            {
+                ParseToken(name, token, adj);
+            }
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"SnapAdjustText.ParseEntry: returns {(adj == null ? "null" : "an entry")} for '{name}'");
+        }
+
+        return adj;
     }
 
     private static void ParseToken(string prefab, string token, PrefabAdjust adj)

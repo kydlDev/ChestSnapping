@@ -15,7 +15,7 @@ namespace ChestSnapping;
 public static class ChestSnappingApi
 {
     /// <summary>The API version other mods can check.</summary>
-    public const int ApiVersion = ChestRegistry.ApiVersion;
+    public static readonly int ApiVersion = ChestRegistry.ApiVersion;
 
     /// <summary>Makes a chest prefab known to ChestSnapping.</summary>
     /// <param name="prefabName">The chest prefab name.</param>

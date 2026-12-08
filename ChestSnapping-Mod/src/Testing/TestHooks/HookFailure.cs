@@ -8,9 +8,9 @@ namespace ChestSnapping.Testing.TestHooks;
 ///     A test hook could not do its job (prefab missing, no bounds, no chest): DrakesTestLab shows the message as the
 ///     failure reason of the step.
 /// </summary>
-internal sealed class HookFailure : Exception
+public sealed class HookFailure : Exception
 {
-    internal HookFailure(string message) : base(message)
+    public HookFailure(string message) : base(message)
     {
     }
 }

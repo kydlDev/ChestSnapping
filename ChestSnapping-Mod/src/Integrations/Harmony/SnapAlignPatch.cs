@@ -20,9 +20,12 @@ namespace ChestSnapping.Integrations.Harmony;
 [HarmonyPatch(typeof(Player), "FindClosestSnapPoints")]
 internal static class SnapAlignPatch
 {
+    private const float TurnTolerance = 0.01f; // degrees that still count as no turn
+
     internal static void Postfix(bool __result, Transform ghost, Transform b)
     {
-        if (!__result || !ModSettings.PrefabsOn || !ModSettings.AlignRotation.Value || ghost == null || b == null)
+        Piece target;
+        if (!Eligible(__result, ghost, b) || !TryFindTarget(ghost, b, out target))
         {
             if (RuleLog.IsOn())
             {
@@ -34,34 +37,9 @@ internal static class SnapAlignPatch
             return;
         }
 
-        if (!ChestIdentity.IsChest(ghost.gameObject))
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapAlignPatch.Postfix:39", RuleLog.StatusSeconds,
-                    $"SnapAlignPatch.Postfix: returns - inputs (__result={__result}, ghost={ghost}, " +
-                    $"b={b})");
-            }
-
-            return;
-        }
-
-        Piece target = b.GetComponentInParent<Piece>();
-        if (target == null || !ChestIdentity.IsChest(target.gameObject))
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapAlignPatch.Postfix:51", RuleLog.StatusSeconds,
-                    $"SnapAlignPatch.Postfix: returns - inputs (__result={__result}, ghost={ghost}, " +
-                    $"b={b})");
-            }
-
-            return;
-        }
-
         float before = ghost.eulerAngles.y;
         float yaw = ChestAlignment.AlignedYaw(before, target.transform.eulerAngles.y);
-        if (Mathf.Abs(ChestAlignment.Delta(yaw, before)) < 0.01f)
+        if (Mathf.Abs(ChestAlignment.Delta(yaw, before)) < TurnTolerance)
         {
             if (RuleLog.IsOn())
             {
@@ -77,5 +55,37 @@ internal static class SnapAlignPatch
         ModLog.Verbose("SnapAlignPatch: " + ChestIdentity.GetPrefabName(ghost.gameObject) + " snapped to " +
                        ChestIdentity.GetPrefabName(target.gameObject)
                        + ", yaw " + before.ToString("0.0") + " -> " + yaw.ToString("0.0"));
+    }
+
+    /// <summary>The snap found a point, the feature is on and both transforms exist.</summary>
+    private static bool Eligible(bool snapped, Transform ghost, Transform b)
+    {
+        bool featureOn = ModSettings.PrefabsOn && ModSettings.AlignRotation.Value;
+        bool transformsKnown = ghost != null && b != null;
+        bool eligible = snapped && featureOn && transformsKnown;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SnapAlignPatch.Eligible", RuleLog.StatusSeconds,
+                $"SnapAlignPatch.Eligible: returns {eligible} (snapped={snapped}, featureOn={featureOn}, " +
+                $"transformsKnown={transformsKnown})");
+        }
+
+        return eligible;
+    }
+
+    /// <summary>The ghost and the piece it snaps to are both chests: gives that piece.</summary>
+    private static bool TryFindTarget(Transform ghost, Transform b, out Piece target)
+    {
+        bool ghostIsChest = ChestIdentity.IsChest(ghost.gameObject);
+        target = ghostIsChest ? b.GetComponentInParent<Piece>() : null;
+        bool found = target != null && ChestIdentity.IsChest(target.gameObject);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SnapAlignPatch.TryFindTarget", RuleLog.StatusSeconds,
+                $"SnapAlignPatch.TryFindTarget: returns {found} (ghost={ghost}, ghostIsChest={ghostIsChest}, " +
+                $"target={target})");
+        }
+
+        return found;
     }
 }

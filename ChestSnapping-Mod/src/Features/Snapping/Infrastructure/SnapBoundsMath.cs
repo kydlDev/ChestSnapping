@@ -13,6 +13,9 @@ namespace ChestSnapping.Features.Snapping.Infrastructure;
 /// </summary>
 internal static class SnapBoundsMath
 {
+    private const float Diameter = 2f; // a sphere's box is twice its radius on every axis
+    private const int BoxCorners = 8;
+
     /// <summary>
     ///     Adds the meshes you actually see on a closed chest to the box: enabled, active (also every parent up to the
     ///     root), not the "open" lid and not our debug markers. Some chests (the Grausten chest) have a collider far
@@ -30,41 +33,53 @@ internal static class SnapBoundsMath
 
         foreach (MeshRenderer mr in root.GetComponentsInChildren<MeshRenderer>(true))
         {
-            if (mr == null || !mr.enabled)
+            MeshFilter mf = IsSeenOnClosedChest(mr, root) ? mr.GetComponent<MeshFilter>() : null;
+            if (mf != null && mf.sharedMesh != null)
             {
-                continue;
+                Encapsulate(ref bounds, ref found, worldToRoot * mf.transform.localToWorldMatrix,
+                    mf.sharedMesh.bounds.center, mf.sharedMesh.bounds.size);
             }
-
-            string name = mr.gameObject.name;
-            if (name == SnapMarkers.MarkerName || name.IndexOf("open", StringComparison.OrdinalIgnoreCase) >= 0)
-            {
-                continue;
-            }
-
-            bool active = true;
-            for (Transform t = mr.transform; t != null && t != root.parent; t = t.parent)
-            {
-                if (!t.gameObject.activeSelf)
-                {
-                    active = false;
-                    break;
-                }
-            }
-
-            if (!active)
-            {
-                continue;
-            }
-
-            MeshFilter mf = mr.GetComponent<MeshFilter>();
-            if (mf == null || mf.sharedMesh == null)
-            {
-                continue;
-            }
-
-            Encapsulate(ref bounds, ref found, worldToRoot * mf.transform.localToWorldMatrix,
-                mf.sharedMesh.bounds.center, mf.sharedMesh.bounds.size);
         }
+    }
+
+    /// <summary>Enabled, not a debug marker, not an "open" lid and active all the way up to the root.</summary>
+    private static bool IsSeenOnClosedChest(MeshRenderer mr, Transform root)
+    {
+        bool seen = mr != null && mr.enabled;
+        if (seen)
+        {
+            string name = mr.gameObject.name;
+            seen = name != SnapMarkers.MarkerName && name.IndexOf("open", StringComparison.OrdinalIgnoreCase) < 0 &&
+                   ActiveUpTo(mr.transform, root.parent);
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SnapBoundsMath.IsSeenOnClosedChest", RuleLog.StatusSeconds,
+                $"SnapBoundsMath.IsSeenOnClosedChest: returns {seen} (mr={mr})");
+        }
+
+        return seen;
+    }
+
+    /// <summary>
+    ///     Every transform from <paramref name="start" /> up to (not including) <paramref name="stop" /> is active.
+    /// </summary>
+    private static bool ActiveUpTo(Transform start, Transform stop)
+    {
+        bool active = true;
+        for (Transform t = start; active && t != null && t != stop; t = t.parent)
+        {
+            active = t.gameObject.activeSelf;
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SnapBoundsMath.ActiveUpTo", RuleLog.StatusSeconds,
+                $"SnapBoundsMath.ActiveUpTo: returns {active} (start={start}, stop={stop})");
+        }
+
+        return active;
     }
 
     internal static bool TryGetColliderBox(Collider col, out Vector3 center, out Vector3 size)
@@ -75,89 +90,68 @@ internal static class SnapBoundsMath
                 $"SnapBoundsMath.TryGetColliderBox(col={col})");
         }
 
-        var box = col as BoxCollider;
-        if (box != null)
+        bool usable = true;
+        switch (col)
         {
-            center = box.center;
-            size = box.size;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapBoundsMath.TryGetColliderBox:87", RuleLog.StatusSeconds,
-                    $"SnapBoundsMath.TryGetColliderBox: returns {box != null} (box) - inputs (col={col})");
-            }
-
-            return box != null;
+            case BoxCollider box:
+                center = box.center;
+                size = box.size;
+                break;
+            case SphereCollider sphere:
+                center = sphere.center;
+                size = Vector3.one * (sphere.radius * Diameter);
+                break;
+            case CapsuleCollider capsule:
+                center = capsule.center;
+                size = CapsuleSize(capsule);
+                break;
+            case MeshCollider mc when mc.sharedMesh != null:
+                center = mc.sharedMesh.bounds.center;
+                size = mc.sharedMesh.bounds.size;
+                break;
+            default:
+                center = Vector3.zero;
+                size = Vector3.zero;
+                usable = false; // no usable collider shape (a mesh collider without a mesh included)
+                break;
         }
 
-        var sphere = col as SphereCollider;
-        if (sphere != null)
-        {
-            center = sphere.center;
-            size = Vector3.one * (sphere.radius * 2f);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapBoundsMath.TryGetColliderBox:103", RuleLog.StatusSeconds,
-                    $"SnapBoundsMath.TryGetColliderBox: returns {sphere != null} (sphere) - inputs (col={col})");
-            }
-
-            return sphere != null;
-        }
-
-        var capsule = col as CapsuleCollider;
-        if (capsule != null)
-        {
-            float d = capsule.radius * 2f;
-            float h = Mathf.Max(capsule.height, d);
-            center = capsule.center;
-            // direction: 0 = X axis, 1 = Y axis, otherwise Z axis
-            size = new Vector3(d, d, h);
-            if (capsule.direction == 0)
-            {
-                size = new Vector3(h, d, d);
-            }
-            else if (capsule.direction == 1)
-            {
-                size = new Vector3(d, h, d);
-            }
-            else
-            {
-                // the Z axis (direction 2) keeps the default size
-            }
-
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapBoundsMath.TryGetColliderBox:123", RuleLog.StatusSeconds,
-                    $"SnapBoundsMath.TryGetColliderBox: returns {capsule != null} (capsule) - inputs (col={col})");
-            }
-
-            return capsule != null;
-        }
-
-        var mc = col as MeshCollider;
-        if (mc != null && mc.sharedMesh != null)
-        {
-            center = mc.sharedMesh.bounds.center;
-            size = mc.sharedMesh.bounds.size;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapBoundsMath.TryGetColliderBox:139", RuleLog.StatusSeconds,
-                    $"SnapBoundsMath.TryGetColliderBox: returns {mc.sharedMesh != null} (mesh) - inputs (col={col})");
-            }
-
-            return mc.sharedMesh != null;
-        }
-
-        center = Vector3.zero;
-        size = Vector3.zero;
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapBoundsMath.TryGetColliderBox:152", RuleLog.StatusSeconds,
-                $"SnapBoundsMath.TryGetColliderBox: returns {mc != null && mc.sharedMesh != null} (no usable " +
-                $"collider shape) - inputs (col={col})");
+            ModLog.Every("SnapBoundsMath.TryGetColliderBox:87", RuleLog.StatusSeconds,
+                $"SnapBoundsMath.TryGetColliderBox: returns {usable} - inputs (col={col})");
         }
 
-        // only a mesh collider with a mesh is left as a usable shape, and it was handled above
-        return mc != null && mc.sharedMesh != null;
+        return usable;
+    }
+
+    /// <summary>The box around a capsule: direction 0 = X axis, 1 = Y axis, otherwise Z axis.</summary>
+    private static Vector3 CapsuleSize(CapsuleCollider capsule)
+    {
+        float d = capsule.radius * Diameter;
+        float h = Mathf.Max(capsule.height, d);
+        var size = new Vector3(d, d, h);
+        if (capsule.direction == 0)
+        {
+            size = new Vector3(h, d, d);
+        }
+        else if (capsule.direction == 1)
+        {
+            size = new Vector3(d, h, d);
+        }
+        else
+        {
+            // direction 2: the Z axis keeps the default size
+        }
+
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SnapBoundsMath.CapsuleSize", RuleLog.StatusSeconds,
+                $"SnapBoundsMath.CapsuleSize: returns {size} (direction={capsule.direction})");
+        }
+
+        return size;
     }
 
     /// <summary>Transforms the 8 corners of a local-space box by <paramref name="m" /> and grows the bounds.</summary>
@@ -171,7 +165,7 @@ internal static class SnapBoundsMath
 
         Vector3 h = size * 0.5f;
 
-        for (int i = 0; i < 8; i++)
+        for (int i = 0; i < BoxCorners; i++)
         {
             Vector3 corner = center + new Vector3(
                 (i & 1) == 0 ? -h.x : h.x,

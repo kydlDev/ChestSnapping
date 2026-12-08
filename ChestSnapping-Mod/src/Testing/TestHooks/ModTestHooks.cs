@@ -20,6 +20,8 @@ namespace ChestSnapping.Testing.TestHooks;
 /// </summary>
 internal static class ModTestHooks
 {
+    private const int HeightDecimals = 3;
+
     internal static GameObject Prefab(string name)
     {
         GameObject p = ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(name) : null;
@@ -117,7 +119,7 @@ internal static class ModTestHooks
 
         Vector3[] plain = ChestBounds.ComputePositions(bounds, null);
         Vector3[] applied = ChestBounds.ComputePositions(bounds, SnapAdjustments.Active(prefab));
-        return (float)Math.Round(applied[0].y - plain[0].y, 3);
+        return (float)Math.Round(applied[0].y - plain[0].y, HeightDecimals);
     }
 
     /// <summary>Adds a prefab to the adjusted list, like the F6 tab's Add button. Expected outcome: true.</summary>
@@ -370,7 +372,7 @@ internal static class ModTestHooks
 
         if (best == null)
         {
-            throw new HookFailure("no placed piece " + aim + " near the player");
+            throw new HookFailure("no placed piece " + aim + " near the " + nameof(player));
         }
 
         Bounds bounds;

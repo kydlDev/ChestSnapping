@@ -16,29 +16,31 @@ namespace ChestSnapping.Configuration;
 /// </summary>
 internal static class ModSettings
 {
+    private const int PairWidth = 2; // the orphaned entries array holds section, key, section, key ...
+
     /// <summary>
     ///     What <see cref="Old" /> returns when no moved entry holds a value: the switches default to on.
     /// </summary>
     private const bool OldDefault = true;
 
     // [General]
-    public static ConfigEntry<bool> EnableMod { get; private set; }
+    internal static ConfigEntry<bool> EnableMod { get; private set; }
 
     // [Prefabs]
-    public static ConfigEntry<bool> PrefabsEnable { get; private set; }
-    public static ConfigEntry<string> ExtraPrefabs { get; private set; }
-    public static ConfigEntry<string> ExcludedPrefabs { get; private set; }
-    public static ConfigEntry<bool> AutoDetectContainers { get; private set; }
-    public static ConfigEntry<float> SnapRange { get; private set; }
-    public static ConfigEntry<bool> AlignRotation { get; private set; }
-    public static ConfigEntry<bool> VisibleBounds { get; private set; }
-    public static ConfigEntry<bool> GlobalVisibleBounds { get; private set; }
+    internal static ConfigEntry<bool> PrefabsEnable { get; private set; }
+    internal static ConfigEntry<string> ExtraPrefabs { get; private set; }
+    internal static ConfigEntry<string> ExcludedPrefabs { get; private set; }
+    internal static ConfigEntry<bool> AutoDetectContainers { get; private set; }
+    internal static ConfigEntry<float> SnapRange { get; private set; }
+    internal static ConfigEntry<bool> AlignRotation { get; private set; }
+    internal static ConfigEntry<bool> VisibleBounds { get; private set; }
+    internal static ConfigEntry<bool> GlobalVisibleBounds { get; private set; }
 
     // [Offsets]
-    public static ConfigEntry<bool> OffsetsEnable { get; private set; }
-    public static ConfigEntry<string> AdjustedPrefabs { get; private set; }
+    internal static ConfigEntry<bool> OffsetsEnable { get; private set; }
+    internal static ConfigEntry<string> AdjustedPrefabs { get; private set; }
 
-    public static ConfigEntry<string>
+    internal static ConfigEntry<string>
         Adjustments
     {
         get;
@@ -46,22 +48,22 @@ internal static class ModSettings
     } // the one-line text of version 2.1; read once and moved into the per-prefab sections (hidden)
 
     // [Stacking]
-    public static ConfigEntry<bool> StackingEnable { get; private set; }
+    internal static ConfigEntry<bool> StackingEnable { get; private set; }
 
     // [DebugLog]
-    public static ConfigEntry<bool> DebugLog { get; private set; }
+    internal static ConfigEntry<bool> DebugLog { get; private set; }
 
     /// <summary>Is the mod switched on ([General] Enable Mod)? Off means inert: no snap points on any chest.</summary>
-    public static bool On => EnableMod == null || EnableMod.Value;
+    internal static bool On => EnableMod == null || EnableMod.Value;
 
     /// <summary>Do chests get snap points? EnableMod and [Prefabs] Enable.</summary>
-    public static bool PrefabsOn => Functions.IsOn(On, PrefabsEnable == null || PrefabsEnable.Value);
+    internal static bool PrefabsOn => Functions.IsOn(On, PrefabsEnable == null || PrefabsEnable.Value);
 
     /// <summary>Are the saved point adjustments applied? EnableMod and [Offsets] Enable.</summary>
-    public static bool OffsetsOn => Functions.IsOn(On, OffsetsEnable == null || OffsetsEnable.Value);
+    internal static bool OffsetsOn => Functions.IsOn(On, OffsetsEnable == null || OffsetsEnable.Value);
 
     /// <summary>Can a chest be placed on another chest without planks? EnableMod and [Stacking] Enable.</summary>
-    public static bool StackingOn => Functions.IsOn(On, StackingEnable == null || StackingEnable.Value);
+    internal static bool StackingOn => Functions.IsOn(On, StackingEnable == null || StackingEnable.Value);
 
     /// The value the player had in an entry that moved (still in the file as an orphan before DropRemoved deletes it):
     /// the first of the given (section, key, section, key, ...) pairs that holds a bool; true when there is none.
@@ -74,10 +76,12 @@ internal static class ModSettings
 
         // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same
         // way)
+#pragma warning disable S3011 // OrphanedEntries is not public in every BepInEx 5 build (read only, see above)
         PropertyInfo orphans = typeof(ConfigFile).GetProperty("OrphanedEntries",
             BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+#pragma warning restore S3011
         IDictionary dict = orphans != null ? orphans.GetValue(c, null) as IDictionary : null;
-        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += 2)
+        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += PairWidth)
         {
             var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
             bool b;

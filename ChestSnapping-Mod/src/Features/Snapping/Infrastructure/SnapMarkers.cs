@@ -15,6 +15,8 @@ namespace ChestSnapping.Features.Snapping.Infrastructure;
 /// </summary>
 internal static class SnapMarkers
 {
+    private const int CornerPoints = 8; // snap points 0 to 7 are the box corners
+
     internal const string MarkerName = "chestsnap_marker";
 
     private const float MarkerSize = 0.1f; // meters (sphere diameter)
@@ -65,7 +67,7 @@ internal static class SnapMarkers
 
             if (Enabled && marker == null)
             {
-                CreateMarker(point, index < 8);
+                CreateMarker(point, index < CornerPoints);
             }
             else if (!Enabled && marker != null)
             {

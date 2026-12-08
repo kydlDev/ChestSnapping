@@ -20,18 +20,18 @@ namespace ChestSnapping.Features.Adjustments.Infrastructure;
 internal sealed class PrefabAdjust
 {
     /// <summary>Extra offset for single points, keyed by index into <see cref="SnapLayout.Points" />.</summary>
-    public readonly Dictionary<int, Vector3> Points = new();
+    internal readonly Dictionary<int, Vector3> Points = new();
 
     /// <summary>
     ///     Added to the box's half-size on each axis. +0.05 makes the box 10 cm bigger along that axis, negative values
     ///     shrink it (handy for chests with an oversized invisible collider).
     /// </summary>
-    public Vector3 Grow;
+    internal Vector3 Grow;
 
     /// <summary>Moves the whole snap box, i.e. all 14 points together.</summary>
-    public Vector3 Shift;
+    internal Vector3 Shift;
 
-    public bool IsEmpty => Shift == Vector3.zero && Grow == Vector3.zero && Points.Count == 0;
+    internal bool IsEmpty => Shift == Vector3.zero && Grow == Vector3.zero && Points.Count == 0;
 }
 
 /// <summary>

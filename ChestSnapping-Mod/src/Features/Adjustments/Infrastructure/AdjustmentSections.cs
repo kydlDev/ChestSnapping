@@ -18,10 +18,15 @@ namespace ChestSnapping.Features.Adjustments.Infrastructure;
 /// </summary>
 internal static class AdjustmentSections
 {
+    private const int Axes = 3; // X, Y, Z
+    private const int ZAxis = 2;
+    private const int GrowOrder = 4; // manager order of the first Grow entry (Visible 0, Shift 1 to 3)
+    private const int PointOrder = 7; // manager order of the first Point entry
+
     internal static readonly Dictionary<string, AdjustmentEntries> Bound = new(StringComparer.OrdinalIgnoreCase);
-    internal static Dictionary<string, PrefabAdjust> Cache = new(StringComparer.OrdinalIgnoreCase);
-    internal static ConfigFile Config;
     internal static volatile bool Stale = true;
+    internal static Dictionary<string, PrefabAdjust> Cache { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    internal static ConfigFile Config { get; set; }
 
     internal static void Write(AdjustmentEntries e, PrefabAdjust adj)
     {
@@ -39,7 +44,7 @@ internal static class AdjustmentSections
             for (int i = 0; i < SnapLayout.Points.Length; i++)
             {
                 Vector3 v;
-                SetVector(e.Points, i * 3, adj.Points.TryGetValue(i, out v) ? v : Vector3.zero);
+                SetVector(e.Points, i * Axes, adj.Points.TryGetValue(i, out v) ? v : Vector3.zero);
             }
         }
         finally
@@ -66,7 +71,7 @@ internal static class AdjustmentSections
 
         entries[at].Value = Clean(v.x);
         entries[at + 1].Value = Clean(v.y);
-        entries[at + 2].Value = Clean(v.z);
+        entries[at + ZAxis].Value = Clean(v.z);
     }
 
     /// <summary>The value as it is written to the file: rounded to 4 decimals (0.1 mm), never -0.</summary>
@@ -209,7 +214,7 @@ internal static class AdjustmentSections
                                   "when that is on, every chest follows [Prefabs] VisibleBounds instead.", null,
                 OrderOf(0)));
 
-        for (int a = 0; a < 3; a++)
+        for (int a = 0; a < Axes; a++)
         {
             e.Shift[a] = Config.Bind(section, AdjustmentKeys.AxisKey("Shift", a), 0f,
                 new ConfigDescription(
@@ -217,26 +222,26 @@ internal static class AdjustmentSections
                     ". A positive number moves them the way the axis points.", null, OrderOf(1 + a)));
         }
 
-        for (int a = 0; a < 3; a++)
+        for (int a = 0; a < Axes; a++)
         {
             e.Grow[a] = Config.Bind(section, AdjustmentKeys.AxisKey("Grow", a), 0f,
                 new ConfigDescription(
                     "Added to the half-size of the snap box of " + prefab +
                     " along this axis, in metres: 0.05 makes the box 10 cm bigger on that axis, a negative number " +
                     "makes it smaller.",
-                    null, OrderOf(4 + a)));
+                    null, OrderOf(GrowOrder + a)));
         }
 
         for (int i = 0; i < SnapLayout.Points.Length; i++)
         {
-            for (int a = 0; a < 3; a++)
+            for (int a = 0; a < Axes; a++)
             {
-                e.Points[i * 3 + a] = Config.Bind(section,
+                e.Points[i * Axes + a] = Config.Bind(section,
                     AdjustmentKeys.PointKey(i, SnapLayout.Points[i].EnglishName, a), 0f,
                     new ConfigDescription(
                         "Moves only snap point " + (i + 1) + " (" + SnapLayout.Points[i].EnglishName + ") of " +
                         prefab + ", in " + axes + ". Point numbers follow the Q / E cycling order.", null,
-                        OrderOf(7 + i * 3 + a)));
+                        OrderOf(PointOrder + i * Axes + a)));
             }
         }
 
@@ -377,8 +382,8 @@ internal static class AdjustmentSections
 /// <summary>The bound config entries of one adjusted prefab.</summary>
 internal sealed class AdjustmentEntries
 {
-    public readonly ConfigEntry<float>[] Grow = new ConfigEntry<float>[3];
-    public readonly ConfigEntry<float>[] Points = new ConfigEntry<float>[14 * 3];
-    public readonly ConfigEntry<float>[] Shift = new ConfigEntry<float>[3];
-    public ConfigEntry<bool> Visible;
+    internal readonly ConfigEntry<float>[] Grow = new ConfigEntry<float>[3];
+    internal readonly ConfigEntry<float>[] Points = new ConfigEntry<float>[14 * 3];
+    internal readonly ConfigEntry<float>[] Shift = new ConfigEntry<float>[3];
+    internal ConfigEntry<bool> Visible;
 }
