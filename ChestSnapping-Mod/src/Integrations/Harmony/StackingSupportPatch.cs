@@ -75,8 +75,8 @@ internal static class StackingSupportPatch
             return neighbour.m_supports;
         }
 
-        bool bothChests = ChestSnapPoints.IsChest(self.gameObject) &&
-                          ChestSnapPoints.IsChest(neighbour.gameObject);
+        bool bothChests = ChestIdentity.IsChest(self.gameObject) &&
+                          ChestIdentity.IsChest(neighbour.gameObject);
         if (RuleLog.IsOn())
         {
             ModLog.Every("StackingSupportPatch.Supports:53", RuleLog.StatusSeconds,

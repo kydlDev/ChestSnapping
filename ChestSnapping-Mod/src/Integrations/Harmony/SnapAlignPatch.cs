@@ -34,7 +34,7 @@ internal static class SnapAlignPatch
             return;
         }
 
-        if (!ChestSnapPoints.IsChest(ghost.gameObject))
+        if (!ChestIdentity.IsChest(ghost.gameObject))
         {
             if (RuleLog.IsOn())
             {
@@ -47,7 +47,7 @@ internal static class SnapAlignPatch
         }
 
         Piece target = b.GetComponentInParent<Piece>();
-        if (target == null || !ChestSnapPoints.IsChest(target.gameObject))
+        if (target == null || !ChestIdentity.IsChest(target.gameObject))
         {
             if (RuleLog.IsOn())
             {
@@ -74,8 +74,8 @@ internal static class SnapAlignPatch
         }
 
         ghost.rotation = Quaternion.Euler(0f, yaw, 0f);
-        ModLog.Verbose("SnapAlignPatch: " + ChestSnapPoints.GetPrefabName(ghost.gameObject) + " snapped to " +
-                       ChestSnapPoints.GetPrefabName(target.gameObject)
+        ModLog.Verbose("SnapAlignPatch: " + ChestIdentity.GetPrefabName(ghost.gameObject) + " snapped to " +
+                       ChestIdentity.GetPrefabName(target.gameObject)
                        + ", yaw " + before.ToString("0.0") + " -> " + yaw.ToString("0.0"));
     }
 }

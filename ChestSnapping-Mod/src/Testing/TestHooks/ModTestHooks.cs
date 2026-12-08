@@ -18,9 +18,9 @@ namespace ChestSnapping.Testing.TestHooks;
 ///     KydlCore D-084: hooks for DrakesTestLab (tests/TestLab/suites/ChestSnapping). They read the real prefabs of the
 ///     loaded world.
 /// </summary>
-internal static partial class ModTestHooks
+internal static class ModTestHooks
 {
-    private static GameObject Prefab(string name)
+    internal static GameObject Prefab(string name)
     {
         GameObject p = ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(name) : null;
         if (p == null)
@@ -36,7 +36,7 @@ internal static partial class ModTestHooks
     ///     facing +z, god mode on.
     /// </summary>
     [TestHook("chestsnapping.arena")]
-    private static string Arena()
+    internal static string Arena()
     {
         return TestArena.MovePlayer();
     }
@@ -45,20 +45,20 @@ internal static partial class ModTestHooks
     ///     Is the feature running (FeatureRegistry state after its Enable switches)? ids: snapping, adjustments.
     /// </summary>
     [TestHook("chestsnapping.featureRunning")]
-    private static bool FeatureRunning(string id)
+    internal static bool FeatureRunning(string id)
     {
         return ModInstaller.Current != null && ModInstaller.Current.Features.IsRunning(id);
     }
 
     /// <summary>Is this tab (settings) registered in the KY hub right now?</summary>
     [TestHook("chestsnapping.tabRegistered")]
-    private static bool TabRegistered(string id)
+    internal static bool TabRegistered(string id)
     {
         return KyHub.HasTab(Plugin.ModGuid, id);
     }
 
     [TestHook("chestsnapping.selftest")]
-    private static string SelfTest()
+    internal static string SelfTest()
     {
         return TestLabSupport.RunInGameTests(typeof(InGameTests));
     }
@@ -67,9 +67,9 @@ internal static partial class ModTestHooks
     ///     "default", "extra", "api", "auto" or "none": does this prefab get snap points under the current config?
     /// </summary>
     [TestHook("chestsnapping.source")]
-    private static string Source(string prefab)
+    internal static string Source(string prefab)
     {
-        return ChestSnapPoints.Source(Prefab(prefab)) ?? "none";
+        return ChestIdentity.Source(Prefab(prefab)) ?? "none";
     }
 
     /// <summary>
@@ -77,7 +77,7 @@ internal static partial class ModTestHooks
     ///     its snap points. The ghost is destroyed again; nothing is placed in the world.
     /// </summary>
     [TestHook("chestsnapping.ghostPoints")]
-    private static int GhostPoints(string prefab)
+    internal static int GhostPoints(string prefab)
     {
         GameObject source = Prefab(prefab);
         GameObject ghost;
@@ -106,23 +106,23 @@ internal static partial class ModTestHooks
     ///     position minus the plain measured one. 0 when there is no adjustment or [Offsets] Enable is off.
     /// </summary>
     [TestHook("chestsnapping.adjustDeltaY")]
-    private static float AdjustDeltaY(string prefab)
+    internal static float AdjustDeltaY(string prefab)
     {
         GameObject p = Prefab(prefab);
         Bounds bounds;
-        if (!ChestSnapPoints.TryGetLocalBounds(p.transform, out bounds))
+        if (!ChestBounds.TryGetLocalBounds(p.transform, out bounds))
         {
             throw new HookFailure("no bounds on " + prefab);
         }
 
-        Vector3[] plain = ChestSnapPoints.ComputePositions(bounds, null);
-        Vector3[] applied = ChestSnapPoints.ComputePositions(bounds, SnapAdjustments.Active(prefab));
+        Vector3[] plain = ChestBounds.ComputePositions(bounds, null);
+        Vector3[] applied = ChestBounds.ComputePositions(bounds, SnapAdjustments.Active(prefab));
         return (float)Math.Round(applied[0].y - plain[0].y, 3);
     }
 
     /// <summary>Adds a prefab to the adjusted list, like the F6 tab's Add button. Expected outcome: true.</summary>
     [TestHook("chestsnapping.adjustAdd")]
-    private static bool AdjustAdd(string prefab)
+    internal static bool AdjustAdd(string prefab)
     {
         return SnapAdjustments.Add(prefab);
     }
@@ -132,14 +132,14 @@ internal static partial class ModTestHooks
     ///     listed.
     /// </summary>
     [TestHook("chestsnapping.adjustRemove")]
-    private static bool AdjustRemove(string prefab)
+    internal static bool AdjustRemove(string prefab)
     {
         return SnapAdjustments.Remove(prefab);
     }
 
     /// <summary>The adjusted prefabs, joined with ", " (what the F6 tab shows, one block each).</summary>
     [TestHook("chestsnapping.adjustedList")]
-    private static string AdjustedList()
+    internal static string AdjustedList()
     {
         return AdjustmentKeys.JoinList(SnapAdjustments.Names());
     }
@@ -149,7 +149,7 @@ internal static partial class ModTestHooks
     ///     prefab (Visible Bounds 1, Shift 3, Grow 3, 14 points x 3), 0 otherwise.
     /// </summary>
     [TestHook("chestsnapping.adjustEntries")]
-    private static int AdjustEntries(string prefab)
+    internal static int AdjustEntries(string prefab)
     {
         return SnapAdjustments.EntryCount(prefab);
     }
@@ -159,14 +159,14 @@ internal static partial class ModTestHooks
     ///     VisibleBounds, the prefab's own entry)?
     /// </summary>
     [TestHook("chestsnapping.visibleBoundsOn")]
-    private static bool VisibleBoundsOn(string prefab)
+    internal static bool VisibleBoundsOn(string prefab)
     {
         return SnapAdjustments.VisibleBoundsOn(prefab);
     }
 
     /// <summary>Sets the prefab's own Visible Bounds entry (the checkbox in its F6 block).</summary>
     [TestHook("chestsnapping.adjustSetVisible")]
-    private static bool AdjustSetVisible(string prefab, bool on)
+    internal static bool AdjustSetVisible(string prefab, bool on)
     {
         return SnapAdjustments.SetVisibleBounds(prefab, on);
     }
@@ -177,12 +177,12 @@ internal static partial class ModTestHooks
     ///     mesh outside its colliders (then both are equal).
     /// </summary>
     [TestHook("chestsnapping.boundsFollow")]
-    private static string BoundsFollow(string prefab)
+    internal static string BoundsFollow(string prefab)
     {
         Transform t = Prefab(prefab).transform;
         Bounds now, on, off;
-        if (!ChestSnapPoints.TryGetLocalBounds(t, out now) || !ChestSnapPoints.TryGetLocalBounds(t, out on, true) ||
-            !ChestSnapPoints.TryGetLocalBounds(t, out off, false))
+        if (!ChestBounds.TryGetLocalBounds(t, out now) || !ChestBounds.TryGetLocalBounds(t, out on, true) ||
+            !ChestBounds.TryGetLocalBounds(t, out off, false))
         {
             throw new HookFailure("no bounds on " + prefab);
         }
@@ -217,7 +217,7 @@ internal static partial class ModTestHooks
     ///     its colliders)?
     /// </summary>
     [TestHook("chestsnapping.hasVisibleBox")]
-    private static bool HasVisibleBox(GameObject chest)
+    internal static bool HasVisibleBox(GameObject chest)
     {
         Transform box = chest.transform.Find("ChestSnapVisibleBox");
         return box != null && box.gameObject.activeSelf;
@@ -228,7 +228,7 @@ internal static partial class ModTestHooks
     ///     writes the config entries.
     /// </summary>
     [TestHook("chestsnapping.adjustSetShiftY")]
-    private static bool AdjustSetShiftY(string prefab, float y)
+    internal static bool AdjustSetShiftY(string prefab, float y)
     {
         SnapAdjustments.Edit(prefab, a => a.Shift = new Vector3(a.Shift.x, y, a.Shift.z));
         return SnapAdjustments.Get(prefab) != null || y == 0f;
@@ -239,7 +239,7 @@ internal static partial class ModTestHooks
     ///     piece (chest on chest), else "none". Uses the real prefabs and the real decision code; nothing is placed.
     /// </summary>
     [TestHook("chestsnapping.stackDecision")]
-    private static string StackDecision(string ghost, string hit)
+    internal static string StackDecision(string ghost, string hit)
     {
         WearNTear wear = StackingPatch.Decide(Prefab(ghost), Prefab(hit).GetComponent<Piece>());
         string r = wear != null ? "override" : "none";
@@ -249,7 +249,7 @@ internal static partial class ModTestHooks
 
     /// <summary>WearNTear.m_supports of the prefab (a chest must never stay a support after the patch ran).</summary>
     [TestHook("chestsnapping.supports")]
-    private static bool Supports(string prefab)
+    internal static bool Supports(string prefab)
     {
         WearNTear wear = Prefab(prefab).GetComponent<WearNTear>();
         if (wear == null)
@@ -264,14 +264,14 @@ internal static partial class ModTestHooks
     ///     Calls the public API like another mod would: ChestSnappingApi.RegisterChest. Returns the API's answer.
     /// </summary>
     [TestHook("chestsnapping.apiRegister")]
-    private static bool ApiRegister(string prefab)
+    internal static bool ApiRegister(string prefab)
     {
         return ChestSnappingApi.RegisterChest(prefab);
     }
 
     /// <summary>Calls ChestSnappingApi.UnregisterChest.</summary>
     [TestHook("chestsnapping.apiUnregister")]
-    private static bool ApiUnregister(string prefab)
+    internal static bool ApiUnregister(string prefab)
     {
         return ChestSnappingApi.UnregisterChest(prefab);
     }
@@ -285,7 +285,7 @@ internal static partial class ModTestHooks
     ///     the player's own ghost and the placement marker are put back; nothing is placed.
     /// </summary>
     [TestHook("chestsnapping.placementStatus")]
-    private static string PlacementStatus(string prefab, string aim)
+    internal static string PlacementStatus(string prefab, string aim)
     {
         Player player = Player.m_localPlayer;
         if (player == null)
@@ -344,7 +344,7 @@ internal static partial class ModTestHooks
     ///     Moves the game camera 1.5 m in front of and 1.2 m above the top of the nearest placed piece named
     ///     <paramref name="aim" /> and looks at that top.
     /// </summary>
-    private static Transform AimCameraAtPiece(Player player, string aim)
+    internal static Transform AimCameraAtPiece(Player player, string aim)
     {
         if (GameCamera.instance == null)
         {
@@ -355,7 +355,7 @@ internal static partial class ModTestHooks
         float bestDistance = float.MaxValue;
         foreach (Piece piece in Object.FindObjectsByType<Piece>(FindObjectsSortMode.None))
         {
-            if (piece.GetComponent<ZNetView>() == null || ChestSnapPoints.GetPrefabName(piece.gameObject) != aim)
+            if (piece.GetComponent<ZNetView>() == null || ChestIdentity.GetPrefabName(piece.gameObject) != aim)
             {
                 continue;
             }
@@ -374,7 +374,7 @@ internal static partial class ModTestHooks
         }
 
         Bounds bounds;
-        if (!ChestSnapPoints.TryGetLocalBounds(best.transform, out bounds))
+        if (!ChestBounds.TryGetLocalBounds(best.transform, out bounds))
         {
             throw new HookFailure("no bounds on " + aim);
         }

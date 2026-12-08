@@ -40,7 +40,7 @@ internal static class StackingPatch
         }
 
         // Cheap name test first: the raycast only runs while a chest is in the hand.
-        if (!ChestSnapPoints.IsChest(___m_placementGhost))
+        if (!ChestIdentity.IsChest(___m_placementGhost))
         {
             if (RuleLog.IsOn())
             {
@@ -105,8 +105,8 @@ internal static class StackingPatch
         // m_notOnTiltingSurface would call that a tilted surface. The snap moves the ghost onto the ground / floor
         // anyway, so it is allowed for this call.
         ghostPiece.m_notOnTiltingSurface = false;
-        ModLog.Verbose("StackingPatch: " + ChestSnapPoints.GetPrefabName(___m_placementGhost) + " aimed at chest "
-                       + ChestSnapPoints.GetPrefabName(wear.gameObject) +
+        ModLog.Verbose("StackingPatch: " + ChestIdentity.GetPrefabName(___m_placementGhost) + " aimed at chest "
+                       + ChestIdentity.GetPrefabName(wear.gameObject) +
                        " - counted as a support, side faces allowed, for this placement test");
     }
 
@@ -183,8 +183,8 @@ internal static class StackingPatch
             return null;
         }
 
-        bool needed = StackingRules.NeedsSupportOverride(ChestSnapPoints.IsChest(ghost),
-            ChestSnapPoints.IsChest(hitPiece.gameObject), wear.m_supports);
+        bool needed = StackingRules.NeedsSupportOverride(ChestIdentity.IsChest(ghost),
+            ChestIdentity.IsChest(hitPiece.gameObject), wear.m_supports);
         WearNTear support = needed ? wear : null;
         if (RuleLog.IsOn())
         {

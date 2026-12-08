@@ -65,7 +65,7 @@ internal static class InGameTests
         }
 
         Bounds b;
-        string r = ChestSnapPoints.TryGetLocalBounds(chest.transform, out b)
+        string r = ChestBounds.TryGetLocalBounds(chest.transform, out b)
             ? "PASS: wood chest box " + b.size + " has " + SnapLayout.Points.Length + " snap points to place"
             : "FAIL: no colliders or meshes on piece_chest_wood";
         ModLog.Verbose("InGameTests: World_SnapPointsOnWoodChest -> " + r);

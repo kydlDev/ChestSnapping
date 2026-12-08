@@ -20,7 +20,7 @@ internal static class SnapRangePatch
 {
     internal static void Prefix(Transform ghost, ref float maxSnapDistance)
     {
-        if (!ModSettings.PrefabsOn || ghost == null || !ChestSnapPoints.IsChest(ghost.gameObject))
+        if (!ModSettings.PrefabsOn || ghost == null || !ChestIdentity.IsChest(ghost.gameObject))
         {
             if (RuleLog.IsOn())
             {
@@ -49,7 +49,7 @@ internal static class SnapRangePatch
             return;
         }
 
-        ModLog.Verbose("SnapRangePatch: " + ChestSnapPoints.GetPrefabName(ghost.gameObject) + " snap range " +
+        ModLog.Verbose("SnapRangePatch: " + ChestIdentity.GetPrefabName(ghost.gameObject) + " snap range " +
                        maxSnapDistance + " -> " + range);
         maxSnapDistance = range;
     }
@@ -67,7 +67,7 @@ internal static class SnapSize
             ModLog.Every("SnapSize.Of", RuleLog.StatusSeconds, $"SnapSize.Of(go={go})");
         }
 
-        string name = ChestSnapPoints.GetPrefabName(go);
+        string name = ChestIdentity.GetPrefabName(go);
         float size;
         if (Cache.TryGetValue(name, out size))
         {
@@ -80,7 +80,7 @@ internal static class SnapSize
         }
 
         Bounds bounds;
-        size = ChestSnapPoints.TryGetLocalBounds(go.transform, out bounds)
+        size = ChestBounds.TryGetLocalBounds(go.transform, out bounds)
             ? Mathf.Max(bounds.size.x, bounds.size.z)
             : float.MaxValue;
         Cache[name] = size;

@@ -111,7 +111,7 @@ public static class ChestRegistry
             ModLog.Every("ChestRegistry.IsChest", RuleLog.StatusSeconds, $"ChestRegistry.IsChest(chest={chest})");
         }
 
-        bool isChest = chest != null && ChestSnapPoints.IsChest(chest);
+        bool isChest = chest != null && ChestIdentity.IsChest(chest);
         if (RuleLog.IsOn())
         {
             ModLog.Every("ChestRegistry.IsChest:69", RuleLog.StatusSeconds,

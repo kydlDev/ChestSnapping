@@ -179,7 +179,7 @@ internal static class CommandUtil
             {
                 Print("Note: no prefab named '" + name + "' is loaded right now - check the spelling.");
             }
-            else if (ChestSnapPoints.Source(prefab) == null)
+            else if (ChestIdentity.Source(prefab) == null)
             {
                 Print("Note: '" + name + "' has no snap points yet. Run: chestsnap_add " + name);
             }
@@ -257,9 +257,9 @@ internal class ListContainersCommand : KyCommand
                 continue;
             }
 
-            string source = ChestSnapPoints.Source(prefab);
+            string source = ChestIdentity.Source(prefab);
             string state = source != null ? "snap points (" + source + ")" : "-";
-            string note = ChestSnapPoints.IsPlainContainer(prefab) ? "" : "  [ship/cart]";
+            string note = ChestIdentity.IsPlainContainer(prefab) ? "" : "  [ship/cart]";
             string adjusted = SnapAdjustments.Get(prefab.name) != null ? "  [adjusted]" : "";
 
             rows.Add(prefab.name.PadRight(32) + state + note + adjusted);
@@ -758,10 +758,10 @@ internal class InfoCommand : KyCommand
         }
 
         string name = prefab.name;
-        CommandUtil.Print(name + "  -  snap points: " + (ChestSnapPoints.Source(prefab) ?? "none (not on the list)"));
+        CommandUtil.Print(name + "  -  snap points: " + (ChestIdentity.Source(prefab) ?? "none (not on the list)"));
 
         Bounds bounds;
-        if (!ChestSnapPoints.TryGetLocalBounds(prefab.transform, out bounds))
+        if (!ChestBounds.TryGetLocalBounds(prefab.transform, out bounds))
         {
             CommandUtil.Print("  No colliders or meshes found, so no snap points can be placed.");
             if (RuleLog.IsOn())
@@ -779,7 +779,7 @@ internal class InfoCommand : KyCommand
         CommandUtil.Print("  shift " + CommandUtil.Fmt(adj.Shift) + "   grow " + CommandUtil.Fmt(adj.Grow));
         CommandUtil.Print("  Local positions (after adjustments):");
 
-        Vector3[] positions = ChestSnapPoints.ComputePositions(bounds, SnapAdjustments.Active(name));
+        Vector3[] positions = ChestBounds.ComputePositions(bounds, SnapAdjustments.Active(name));
         for (int i = 0; i < positions.Length; i++)
         {
             string line = "  " + (i + 1) + "  " + SnapLayout.Points[i].EnglishName + "  " +
