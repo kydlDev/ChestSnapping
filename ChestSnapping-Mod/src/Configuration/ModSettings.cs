@@ -16,30 +16,34 @@ namespace ChestSnapping;
 internal static class ModSettings
 {
     // [General]
-    public static ConfigEntry<bool> EnableMod;
+    public static ConfigEntry<bool> EnableMod { get; private set; }
 
     // [Prefabs]
-    public static ConfigEntry<bool> PrefabsEnable;
-    public static ConfigEntry<string> ExtraPrefabs;
-    public static ConfigEntry<string> ExcludedPrefabs;
-    public static ConfigEntry<bool> AutoDetectContainers;
-    public static ConfigEntry<float> SnapRange;
-    public static ConfigEntry<bool> AlignRotation;
-    public static ConfigEntry<bool> VisibleBounds;
-    public static ConfigEntry<bool> GlobalVisibleBounds;
+    public static ConfigEntry<bool> PrefabsEnable { get; private set; }
+    public static ConfigEntry<string> ExtraPrefabs { get; private set; }
+    public static ConfigEntry<string> ExcludedPrefabs { get; private set; }
+    public static ConfigEntry<bool> AutoDetectContainers { get; private set; }
+    public static ConfigEntry<float> SnapRange { get; private set; }
+    public static ConfigEntry<bool> AlignRotation { get; private set; }
+    public static ConfigEntry<bool> VisibleBounds { get; private set; }
+    public static ConfigEntry<bool> GlobalVisibleBounds { get; private set; }
 
     // [Offsets]
-    public static ConfigEntry<bool> OffsetsEnable;
-    public static ConfigEntry<string> AdjustedPrefabs;
+    public static ConfigEntry<bool> OffsetsEnable { get; private set; }
+    public static ConfigEntry<string> AdjustedPrefabs { get; private set; }
 
     public static ConfigEntry<string>
-        Adjustments; // the one-line text of version 2.1; read once and moved into the per-prefab sections (hidden)
+        Adjustments
+    {
+        get;
+        private set;
+    } // the one-line text of version 2.1; read once and moved into the per-prefab sections (hidden)
 
     // [Stacking]
-    public static ConfigEntry<bool> StackingEnable;
+    public static ConfigEntry<bool> StackingEnable { get; private set; }
 
     // [DebugLog]
-    public static ConfigEntry<bool> DebugLog;
+    public static ConfigEntry<bool> DebugLog { get; private set; }
 
     /// <summary>Is the mod switched on ([General] Enable Mod)? Off means inert: no snap points on any chest.</summary>
     public static bool On => EnableMod == null || EnableMod.Value;
