@@ -103,7 +103,7 @@ internal static partial class ModTestHooks
     {
         if (_stacked == null)
         {
-            return false;
+            return _stacked != null;
         }
 
         WearNTear wear = _stacked.GetComponent<WearNTear>();

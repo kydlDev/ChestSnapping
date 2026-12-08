@@ -38,16 +38,14 @@ internal static class AdjustmentKeys
                 $"AdjustmentKeys.SectionOf(prefab={prefab})");
         }
 
+        string section = SectionPrefix + (prefab ?? string.Empty).Trim();
+        if (RuleLog.IsOn())
         {
-            string returnedAt34 = SectionPrefix + (prefab ?? string.Empty).Trim();
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("AdjustmentKeys.SectionOf:34", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.SectionOf: returns {returnedAt34}");
-            }
-
-            return returnedAt34;
+            RuleLog.Every("AdjustmentKeys.SectionOf:34", RuleLog.StatusSeconds,
+                $"AdjustmentKeys.SectionOf: returns {section}");
         }
+
+        return section;
     }
 
     /// <summary>The prefab a section belongs to.</summary>
@@ -64,28 +62,23 @@ internal static class AdjustmentKeys
         if (section == null || !section.StartsWith(SectionPrefix, StringComparison.Ordinal) ||
             section.Length == SectionPrefix.Length)
         {
-            {
-                const string returnedAt45 = null;
-                if (RuleLog.IsOn())
-                {
-                    RuleLog.Every("AdjustmentKeys.PrefabOf:45", RuleLog.StatusSeconds,
-                        $"AdjustmentKeys.PrefabOf: returns null - '{section}' is not an adjustment section");
-                }
-
-                return returnedAt45;
-            }
-        }
-
-        {
-            string returnedAt48 = section.Substring(SectionPrefix.Length).Trim();
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("AdjustmentKeys.PrefabOf:48", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.PrefabOf: returns {returnedAt48}");
+                RuleLog.Every("AdjustmentKeys.PrefabOf:45", RuleLog.StatusSeconds,
+                    $"AdjustmentKeys.PrefabOf: returns null - '{section}' is not an adjustment section");
             }
 
-            return returnedAt48;
+            return null;
         }
+
+        string prefab = section.Substring(SectionPrefix.Length).Trim();
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("AdjustmentKeys.PrefabOf:48", RuleLog.StatusSeconds,
+                $"AdjustmentKeys.PrefabOf: returns {prefab}");
+        }
+
+        return prefab;
     }
 
     /// <summary>The entry name of one axis of a group value: "Shift X", "Grow Z".</summary>
@@ -100,16 +93,14 @@ internal static class AdjustmentKeys
                 $"AdjustmentKeys.AxisKey(group={group}, axis={axis})");
         }
 
+        string key = group + " " + AxisNames[Math.Max(0, Math.Min(2, axis))];
+        if (RuleLog.IsOn())
         {
-            string returnedAt58 = group + " " + AxisNames[Math.Max(0, Math.Min(2, axis))];
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("AdjustmentKeys.AxisKey:58", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.AxisKey: returns {returnedAt58}");
-            }
-
-            return returnedAt58;
+            RuleLog.Every("AdjustmentKeys.AxisKey:58", RuleLog.StatusSeconds,
+                $"AdjustmentKeys.AxisKey: returns {key}");
         }
+
+        return key;
     }
 
     /// <summary>The entry name of one axis of one snap point: "Point 5 Top Back Left X".</summary>
@@ -125,17 +116,15 @@ internal static class AdjustmentKeys
                 $"AdjustmentKeys.PointKey(index={index}, pointName={pointName}, axis={axis})");
         }
 
+        string key = "Point " + (index + 1) + " " + pointName + " " +
+                     AxisNames[Math.Max(0, Math.Min(2, axis))];
+        if (RuleLog.IsOn())
         {
-            string returnedAt68 = "Point " + (index + 1) + " " + pointName + " " +
-                                  AxisNames[Math.Max(0, Math.Min(2, axis))];
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("AdjustmentKeys.PointKey:68", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.PointKey: returns {returnedAt68}");
-            }
-
-            return returnedAt68;
+            RuleLog.Every("AdjustmentKeys.PointKey:68", RuleLog.StatusSeconds,
+                $"AdjustmentKeys.PointKey: returns {key}");
         }
+
+        return key;
     }
 
     /// <summary>
@@ -154,17 +143,14 @@ internal static class AdjustmentKeys
 
         string n = name == null ? string.Empty : name.Trim();
         bool valid = n.Length > 0 && n.Length <= MaxNameLength && n.IndexOfAny(Forbidden) < 0 && n.IndexOf(' ') < 0;
+        if (RuleLog.IsOn())
         {
-            bool returnedAt79 = valid;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("AdjustmentKeys.IsValidName:79", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.IsValidName: returns {returnedAt79} for '{n}' (length {n.Length}, " +
-                    $"max {MaxNameLength}) (line 79)");
-            }
-
-            return returnedAt79;
+            RuleLog.Every("AdjustmentKeys.IsValidName:79", RuleLog.StatusSeconds,
+                $"AdjustmentKeys.IsValidName: returns {valid} for '{n}' (length {n.Length}, " +
+                $"max {MaxNameLength}) (line 79)");
         }
+
+        return valid;
     }
 
     /// <summary>
@@ -194,17 +180,14 @@ internal static class AdjustmentKeys
             }
         }
 
+        string listed = string.Join(", ", names.ToArray());
+        if (RuleLog.IsOn())
         {
-            List<string> returnedAt101 = names;
-            string listed = string.Join(", ", returnedAt101.ToArray());
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("AdjustmentKeys.ParseList:101", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.ParseList: returns {returnedAt101.Count} name(s): {listed}");
-            }
-
-            return returnedAt101;
+            RuleLog.Every("AdjustmentKeys.ParseList:101", RuleLog.StatusSeconds,
+                $"AdjustmentKeys.ParseList: returns {names.Count} name(s): {listed}");
         }
+
+        return names;
     }
 
     /// <summary>The list text for these names: "a, b, c".</summary>
@@ -217,16 +200,14 @@ internal static class AdjustmentKeys
             RuleLog.Every("AdjustmentKeys.JoinList", RuleLog.StatusSeconds, $"AdjustmentKeys.JoinList(names={names})");
         }
 
+        string joined = string.Join(", ", new List<string>(names ?? new string[0]).ToArray());
+        if (RuleLog.IsOn())
         {
-            string returnedAt111 = string.Join(", ", new List<string>(names ?? new string[0]).ToArray());
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("AdjustmentKeys.JoinList:111", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.JoinList: returns '{returnedAt111}'");
-            }
-
-            return returnedAt111;
+            RuleLog.Every("AdjustmentKeys.JoinList:111", RuleLog.StatusSeconds,
+                $"AdjustmentKeys.JoinList: returns '{joined}'");
         }
+
+        return joined;
     }
 
     /// <summary>
@@ -250,16 +231,14 @@ internal static class AdjustmentKeys
             names.Add(n);
         }
 
+        string joined = JoinList(names);
+        if (RuleLog.IsOn())
         {
-            string returnedAt125 = JoinList(names);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("AdjustmentKeys.AddName:125", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.AddName: returns '{returnedAt125}' after adding '{n}'");
-            }
-
-            return returnedAt125;
+            RuleLog.Every("AdjustmentKeys.AddName:125", RuleLog.StatusSeconds,
+                $"AdjustmentKeys.AddName: returns '{joined}' after adding '{n}'");
         }
+
+        return joined;
     }
 
     /// <summary>The list text without the name (any letter case).</summary>
@@ -276,15 +255,13 @@ internal static class AdjustmentKeys
 
         List<string> names = ParseList(csv);
         names.RemoveAll(x => string.Equals(x, (name ?? string.Empty).Trim(), StringComparison.OrdinalIgnoreCase));
+        string joined = JoinList(names);
+        if (RuleLog.IsOn())
         {
-            string returnedAt138 = JoinList(names);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("AdjustmentKeys.RemoveName:138", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.RemoveName: returns '{returnedAt138}' after removing '{name}'");
-            }
-
-            return returnedAt138;
+            RuleLog.Every("AdjustmentKeys.RemoveName:138", RuleLog.StatusSeconds,
+                $"AdjustmentKeys.RemoveName: returns '{joined}' after removing '{name}'");
         }
+
+        return joined;
     }
 }

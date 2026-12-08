@@ -26,16 +26,13 @@ internal static class PrefabNames
         var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (string.IsNullOrWhiteSpace(csv))
         {
+            if (RuleLog.IsOn())
             {
-                HashSet<string> returnedAt21 = set;
-                if (RuleLog.IsOn())
-                {
-                    RuleLog.Every("PrefabNames.Parse:31", RuleLog.StatusSeconds,
-                        $"PrefabNames.Parse: returns {returnedAt21}");
-                }
-
-                return returnedAt21;
+                RuleLog.Every("PrefabNames.Parse:31", RuleLog.StatusSeconds,
+                    $"PrefabNames.Parse: returns {set}");
             }
+
+            return set;
         }
 
         foreach (string part in csv.Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries))
@@ -47,16 +44,13 @@ internal static class PrefabNames
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            HashSet<string> returnedAt33 = set;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("PrefabNames.Parse:51", RuleLog.StatusSeconds,
-                    $"PrefabNames.Parse: returns {returnedAt33}");
-            }
-
-            return returnedAt33;
+            RuleLog.Every("PrefabNames.Parse:51", RuleLog.StatusSeconds,
+                $"PrefabNames.Parse: returns {set}");
         }
+
+        return set;
     }
 
     /// <summary>The prefab name of a GameObject name: "piece_chest_wood(Clone)" becomes "piece_chest_wood".</summary>
@@ -72,16 +66,14 @@ internal static class PrefabNames
 
         if (objectName == null)
         {
+            string noName = string.Empty;
+            if (RuleLog.IsOn())
             {
-                string returnedAt44 = string.Empty;
-                if (RuleLog.IsOn())
-                {
-                    RuleLog.Every("PrefabNames.StripClone:44", RuleLog.StatusSeconds,
-                        $"PrefabNames.StripClone: returns {returnedAt44}");
-                }
-
-                return returnedAt44;
+                RuleLog.Every("PrefabNames.StripClone:44", RuleLog.StatusSeconds,
+                    $"PrefabNames.StripClone: returns '{noName}' - the object name is {objectName ?? "null"}");
             }
+
+            return noName;
         }
 
         return objectName.EndsWith(CloneSuffix, StringComparison.Ordinal)
@@ -100,15 +92,13 @@ internal static class PrefabNames
             RuleLog.Verbose($"PrefabNames.Append(csv={csv}, name={name})");
         }
 
+        string appended = string.IsNullOrWhiteSpace(csv) ? name : csv.TrimEnd(',', ' ') + ", " + name;
+        if (RuleLog.IsOn())
         {
-            string returnedAt59 = string.IsNullOrWhiteSpace(csv) ? name : csv.TrimEnd(',', ' ') + ", " + name;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"PrefabNames.Append: returns {returnedAt59}");
-            }
-
-            return returnedAt59;
+            RuleLog.Verbose($"PrefabNames.Append: returns {appended}");
         }
+
+        return appended;
     }
 
     /// <summary>Removes a name (case-insensitive) from a list text.</summary>
@@ -135,14 +125,12 @@ internal static class PrefabNames
             }
         }
 
+        string remaining = string.Join(", ", kept.ToArray());
+        if (RuleLog.IsOn())
         {
-            string returnedAt82 = string.Join(", ", kept.ToArray());
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"PrefabNames.Remove: returns {returnedAt82}");
-            }
-
-            return returnedAt82;
+            RuleLog.Verbose($"PrefabNames.Remove: returns {remaining}");
         }
+
+        return remaining;
     }
 }

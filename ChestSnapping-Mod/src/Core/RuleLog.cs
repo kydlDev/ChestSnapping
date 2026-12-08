@@ -62,24 +62,31 @@ public static class RuleLog
     /// </summary>
     public static bool Every(string key, double seconds, string message)
     {
-        if (!On)
+        bool written = On && MarkDue(key, seconds);
+        if (written)
         {
-            return false;
+            Sink(message);
         }
 
+        return written;
+    }
+
+    /// <summary>
+    ///     True when the key's last line is older than <paramref name="seconds" />; then the key is stamped now.
+    /// </summary>
+    private static bool MarkDue(string key, double seconds)
+    {
         long now = Clock.ElapsedMilliseconds;
         lock (LastWritten)
         {
-            if (LastWritten.TryGetValue(key, out long last) && now - last < seconds * MillisecondsPerSecond)
+            bool due = !LastWritten.TryGetValue(key, out long last) || now - last >= seconds * MillisecondsPerSecond;
+            if (due)
             {
-                return false;
+                LastWritten[key] = now;
             }
 
-            LastWritten[key] = now;
+            return due;
         }
-
-        Sink(message);
-        return true;
     }
 
     /// <summary>

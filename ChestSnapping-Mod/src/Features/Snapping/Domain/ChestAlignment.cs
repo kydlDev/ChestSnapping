@@ -29,16 +29,14 @@ internal static class ChestAlignment
         float turns = (float)Math.Round(Delta(ghostYaw, targetYaw) / Quarter, MidpointRounding.AwayFromZero);
         float yaw = targetYaw + turns * Quarter;
         yaw %= 360f;
+        float aligned = yaw < 0f ? yaw + 360f : yaw;
+        if (RuleLog.IsOn())
         {
-            float returnedAt24 = yaw < 0f ? yaw + 360f : yaw;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("ChestAlignment.AlignedYaw:24", RuleLog.StatusSeconds,
-                    $"ChestAlignment.AlignedYaw: returns {returnedAt24}");
-            }
-
-            return returnedAt24;
+            RuleLog.Every("ChestAlignment.AlignedYaw:24", RuleLog.StatusSeconds,
+                $"ChestAlignment.AlignedYaw: returns {aligned}");
         }
+
+        return aligned;
     }
 
     /// <summary>The signed difference a - b in degrees, wrapped to -180..180.</summary>
@@ -60,15 +58,12 @@ internal static class ChestAlignment
             d += 360f;
         }
 
+        if (RuleLog.IsOn())
         {
-            float returnedAt34 = d;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("ChestAlignment.Delta:65", RuleLog.StatusSeconds,
-                    $"ChestAlignment.Delta: returns {returnedAt34}");
-            }
-
-            return returnedAt34;
+            RuleLog.Every("ChestAlignment.Delta:65", RuleLog.StatusSeconds,
+                $"ChestAlignment.Delta: returns {d}");
         }
+
+        return d;
     }
 }

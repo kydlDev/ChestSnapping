@@ -60,40 +60,27 @@ internal static class StackingSupportPatch
                 $"StackingSupportPatch.Supports(neighbour={neighbour}, self={self})");
         }
 
-        if (neighbour.m_supports)
+        // the game's own value wins when it already says "supports", and stays as it is while stacking is off
+        if (neighbour.m_supports || !ModSettings.StackingOn || self == null)
         {
             if (RuleLog.IsOn())
             {
                 ModLog.Every("StackingSupportPatch.Supports:70", RuleLog.StatusSeconds,
-                    $"StackingSupportPatch.Supports: returns true - inputs (neighbour={neighbour}, " +
-                    $"self={self})");
+                    $"StackingSupportPatch.Supports: returns the field m_supports={neighbour.m_supports} - inputs " +
+                    $"(neighbour={neighbour}, self={self}, stackingOn={ModSettings.StackingOn})");
             }
 
-            return true;
+            return neighbour.m_supports;
         }
 
-        if (!ModSettings.StackingOn || self == null)
+        bool bothChests = ChestSnapPoints.IsChest(self.gameObject) &&
+                          ChestSnapPoints.IsChest(neighbour.gameObject);
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("StackingSupportPatch.Supports:82", RuleLog.StatusSeconds,
-                    $"StackingSupportPatch.Supports: returns false - inputs (neighbour={neighbour}, " +
-                    $"self={self})");
-            }
-
-            return false;
+            ModLog.Every("StackingSupportPatch.Supports:53", RuleLog.StatusSeconds,
+                $"StackingSupportPatch.Supports: returns {bothChests}");
         }
 
-        {
-            bool returnedAt53 = ChestSnapPoints.IsChest(self.gameObject) &&
-                                ChestSnapPoints.IsChest(neighbour.gameObject);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("StackingSupportPatch.Supports:53", RuleLog.StatusSeconds,
-                    $"StackingSupportPatch.Supports: returns {returnedAt53}");
-            }
-
-            return returnedAt53;
-        }
+        return bothChests;
     }
 }

@@ -20,14 +20,12 @@ internal static class Functions
             RuleLog.Verbose($"Functions.IsOn(enableAll={enableAll}, own={own})");
         }
 
+        bool isOn = enableAll && own;
+        if (RuleLog.IsOn())
         {
-            bool returnedAt14 = enableAll && own;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"Functions.IsOn: returns {returnedAt14}");
-            }
-
-            return returnedAt14;
+            RuleLog.Verbose($"Functions.IsOn: returns {isOn}");
         }
+
+        return isOn;
     }
 }

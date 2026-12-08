@@ -59,15 +59,12 @@ internal static class SnapAdjustText
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            Dictionary<string, PrefabAdjust> returnedAt384 = map;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SnapAdjustText.ParseLegacy: returns {returnedAt384.Count} prefab(s)");
-            }
-
-            return returnedAt384;
+            ModLog.Verbose($"SnapAdjustText.ParseLegacy: returns {map.Count} prefab(s)");
         }
+
+        return map;
     }
 
     private static void ParseToken(string prefab, string token, PrefabAdjust adj)
@@ -84,16 +81,14 @@ internal static class SnapAdjustText
         {
             ModLog.Warn(
                 "PrefabAdjustments: ignoring '" + token + "' for " + prefab + " (expected key=x,y,z).");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapAdjustText.ParseToken:92", RuleLog.StatusSeconds,
-                        $"SnapAdjustText.ParseToken: returns - inputs (prefab={prefab}, token={token}, " +
-                        $"adj={adj})");
-                }
-
-                return;
+                ModLog.Every("SnapAdjustText.ParseToken:92", RuleLog.StatusSeconds,
+                    $"SnapAdjustText.ParseToken: returns - inputs (prefab={prefab}, token={token}, " +
+                    $"adj={adj})");
             }
+
+            return;
         }
 
         string key = token.Substring(0, eq).Trim().ToLowerInvariant();
@@ -133,41 +128,24 @@ internal static class SnapAdjustText
         v = Vector3.zero;
 
         string[] parts = csv.Split(',');
-        if (parts.Length != 3)
+        float x = 0f, y = 0f, z = 0f;
+        bool parsed = parts.Length == 3 &&
+                      TryParseFloat(parts[0], out x) &&
+                      TryParseFloat(parts[1], out y) &&
+                      TryParseFloat(parts[2], out z);
+        if (parsed)
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapAdjustText.TryParseVector:141", RuleLog.StatusSeconds,
-                    $"SnapAdjustText.TryParseVector: returns false - inputs (csv={csv})");
-            }
-
-            return false;
+            v = new Vector3(x, y, z);
         }
 
-        float x, y, z;
-        if (!TryParseFloat(parts[0], out x) ||
-            !TryParseFloat(parts[1], out y) ||
-            !TryParseFloat(parts[2], out z))
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapAdjustText.TryParseVector:156", RuleLog.StatusSeconds,
-                    $"SnapAdjustText.TryParseVector: returns false - inputs (csv={csv})");
-            }
-
-            return false;
+            ModLog.Every("SnapAdjustText.TryParseVector:167", RuleLog.StatusSeconds,
+                $"SnapAdjustText.TryParseVector: returns {parsed}, v={v} ({parts.Length} part(s)) - inputs " +
+                $"(csv={csv})");
         }
 
-        v = new Vector3(x, y, z);
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapAdjustText.TryParseVector:167", RuleLog.StatusSeconds,
-                    $"SnapAdjustText.TryParseVector: returns true - inputs (csv={csv})");
-            }
-
-            return true;
-        }
+        return parsed;
     }
 
     private static bool TryParseFloat(string s, out float value)
@@ -177,16 +155,14 @@ internal static class SnapAdjustText
             ModLog.Every("SnapAdjustText.TryParseFloat", RuleLog.StatusSeconds, $"SnapAdjustText.TryParseFloat(s={s})");
         }
 
+        bool parsed = float.TryParse(s.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
+        if (RuleLog.IsOn())
         {
-            bool returnedAt445 = float.TryParse(s.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapAdjustText.TryParseFloat:445", RuleLog.StatusSeconds,
-                    $"SnapAdjustText.TryParseFloat: returns {returnedAt445} for '{s}'");
-            }
-
-            return returnedAt445;
+            ModLog.Every("SnapAdjustText.TryParseFloat:445", RuleLog.StatusSeconds,
+                $"SnapAdjustText.TryParseFloat: returns {parsed} for '{s}'");
         }
+
+        return parsed;
     }
 
     internal static string Csv(Vector3 v)
@@ -196,15 +172,13 @@ internal static class SnapAdjustText
             ModLog.Verbose($"SnapAdjustText.Csv(v={v})");
         }
 
+        string csv = Num(v.x) + "," + Num(v.y) + "," + Num(v.z);
+        if (RuleLog.IsOn())
         {
-            string returnedAt451 = Num(v.x) + "," + Num(v.y) + "," + Num(v.z);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SnapAdjustText.Csv: returns {returnedAt451}");
-            }
-
-            return returnedAt451;
+            ModLog.Verbose($"SnapAdjustText.Csv: returns {csv}");
         }
+
+        return csv;
     }
 
     /// <summary>Invariant-culture number with at most 4 decimals and no "-0".</summary>
@@ -220,14 +194,12 @@ internal static class SnapAdjustText
             f = 0f; // turns -0 into +0
         }
 
+        string text = f.ToString("0.####", CultureInfo.InvariantCulture);
+        if (RuleLog.IsOn())
         {
-            string returnedAt459 = f.ToString("0.####", CultureInfo.InvariantCulture);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SnapAdjustText.Num: returns {returnedAt459}");
-            }
-
-            return returnedAt459;
+            ModLog.Verbose($"SnapAdjustText.Num: returns {text}");
         }
+
+        return text;
     }
 }

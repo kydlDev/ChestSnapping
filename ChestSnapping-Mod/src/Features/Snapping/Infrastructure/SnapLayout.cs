@@ -61,15 +61,13 @@ internal static class SnapLayout
         list.Add(Make("Left Center", new Vector3(-1, 0, 0)));
         list.Add(Make("Right Center", new Vector3(1, 0, 0)));
 
+        SnapDef[] defs = list.ToArray();
+        if (RuleLog.IsOn())
         {
-            SnapDef[] returnedAt63 = list.ToArray();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SnapLayout.Build: returns {returnedAt63}");
-            }
-
-            return returnedAt63;
+            ModLog.Verbose($"SnapLayout.Build: returns {defs}");
         }
+
+        return defs;
     }
 
     private static SnapDef Make(string english, Vector3 factor)
@@ -100,26 +98,23 @@ internal static class SnapLayout
         {
             if (string.Equals(Points[i].ObjectName, objectName, StringComparison.Ordinal))
             {
-                int returnedAt83 = i;
                 if (RuleLog.IsOn())
                 {
                     ModLog.Every("SnapLayout.IndexOfObjectName:83", RuleLog.StatusSeconds,
-                        $"SnapLayout.IndexOfObjectName: returns {returnedAt83}");
+                        $"SnapLayout.IndexOfObjectName: returns {i}");
                 }
 
-                return returnedAt83;
+                return i;
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapLayout.IndexOfObjectName:118", RuleLog.StatusSeconds,
-                    $"SnapLayout.IndexOfObjectName: returns -1 - inputs (objectName={objectName})");
-            }
-
-            return -1;
+            ModLog.Every("SnapLayout.IndexOfObjectName:118", RuleLog.StatusSeconds,
+                $"SnapLayout.IndexOfObjectName: returns -1 - inputs (objectName={objectName})");
         }
+
+        return -1;
     }
 
     /// <summary>
@@ -139,10 +134,10 @@ internal static class SnapLayout
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapLayout.TryFindPoint:142", RuleLog.StatusSeconds,
-                    $"SnapLayout.TryFindPoint: returns false - inputs (key={key})");
+                    $"SnapLayout.TryFindPoint: returns {index >= 0} (blank key) - inputs (key={key})");
             }
 
-            return false;
+            return index >= 0;
         }
 
         string k = key.Trim();
@@ -156,22 +151,21 @@ internal static class SnapLayout
                 if (RuleLog.IsOn())
                 {
                     ModLog.Every("SnapLayout.TryFindPoint:159", RuleLog.StatusSeconds,
-                        $"SnapLayout.TryFindPoint: returns false - inputs (key={key})");
+                        $"SnapLayout.TryFindPoint: returns {index >= 0} (number {number} outside 1..{Points.Length})" +
+                        $" - inputs (key={key})");
                 }
 
-                return false;
+                return index >= 0;
             }
 
             index = number - 1;
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapLayout.TryFindPoint:170", RuleLog.StatusSeconds,
-                        $"SnapLayout.TryFindPoint: returns true - inputs (key={key})");
-                }
-
-                return true;
+                ModLog.Every("SnapLayout.TryFindPoint:170", RuleLog.StatusSeconds,
+                    $"SnapLayout.TryFindPoint: returns {index >= 0}, index {index} - inputs (key={key})");
             }
+
+            return index >= 0;
         }
 
         string normalized = k.Replace(' ', '_').Replace('-', '_');
@@ -180,26 +174,22 @@ internal static class SnapLayout
             if (string.Equals(Points[i].EnglishName.Replace(' ', '_'), normalized, StringComparison.OrdinalIgnoreCase))
             {
                 index = i;
+                if (RuleLog.IsOn())
                 {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Every("SnapLayout.TryFindPoint:187", RuleLog.StatusSeconds,
-                            $"SnapLayout.TryFindPoint: returns true - inputs (key={key})");
-                    }
-
-                    return true;
+                    ModLog.Every("SnapLayout.TryFindPoint:187", RuleLog.StatusSeconds,
+                        $"SnapLayout.TryFindPoint: returns {index >= 0}, index {index} - inputs (key={key})");
                 }
+
+                return index >= 0;
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapLayout.TryFindPoint:199", RuleLog.StatusSeconds,
-                    $"SnapLayout.TryFindPoint: returns false - inputs (key={key})");
-            }
-
-            return false;
+            ModLog.Every("SnapLayout.TryFindPoint:199", RuleLog.StatusSeconds,
+                $"SnapLayout.TryFindPoint: returns {index >= 0} (no such point) - inputs (key={key})");
         }
+
+        return index >= 0;
     }
 }

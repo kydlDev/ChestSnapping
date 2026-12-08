@@ -153,15 +153,13 @@ internal static class StackingPatch
                     $"State.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
             }
 
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"StackingPatch.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
-                }
-
-                return null;
+                ModLog.Verbose(
+                    $"StackingPatch.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
             }
+
+            return null;
         }
 
         WearNTear wear = hitPiece.GetComponent<WearNTear>();
@@ -173,29 +171,25 @@ internal static class StackingPatch
                     $"State.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
             }
 
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"StackingPatch.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
-                }
-
-                return null;
+                ModLog.Verbose(
+                    $"StackingPatch.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
             }
+
+            return null;
         }
 
         bool needed = StackingRules.NeedsSupportOverride(ChestSnapPoints.IsChest(ghost),
             ChestSnapPoints.IsChest(hitPiece.gameObject), wear.m_supports);
+        WearNTear support = needed ? wear : null;
+        if (RuleLog.IsOn())
         {
-            WearNTear returnedAt90 = needed ? wear : null;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("State.Decide:175", RuleLog.StatusSeconds,
-                    $"State.Decide: returns {returnedAt90}");
-            }
-
-            return returnedAt90;
+            ModLog.Every("State.Decide:175", RuleLog.StatusSeconds,
+                $"State.Decide: returns {support}");
         }
+
+        return support;
     }
 
     /// <summary>What Prefix changed, so Finalizer can put it back.</summary>

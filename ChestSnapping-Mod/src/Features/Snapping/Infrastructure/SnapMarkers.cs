@@ -113,15 +113,13 @@ internal static class SnapMarkers
                     $"SnapMarkers.EnsureAssets: already made (sphere {_sphere.name})");
             }
 
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapMarkers.EnsureAssets:110", RuleLog.StatusSeconds,
-                        $"SnapMarkers.EnsureAssets: returns - assets made, sphere {_sphere?.name}");
-                }
-
-                return;
+                ModLog.Every("SnapMarkers.EnsureAssets:110", RuleLog.StatusSeconds,
+                    $"SnapMarkers.EnsureAssets: returns - assets made, sphere {_sphere?.name}");
             }
+
+            return;
         }
 
         // Borrow the built-in sphere mesh from a throw-away primitive.
@@ -152,15 +150,12 @@ internal static class SnapMarkers
 
         Material material = shader != null ? new Material(shader) : new Material(fallback);
         material.color = color;
+        if (RuleLog.IsOn())
         {
-            Material returnedAt105 = material;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapMarkers.MakeMaterial:105", RuleLog.StatusSeconds,
-                    $"SnapMarkers.MakeMaterial: returns {returnedAt105}");
-            }
-
-            return returnedAt105;
+            ModLog.Every("SnapMarkers.MakeMaterial:105", RuleLog.StatusSeconds,
+                $"SnapMarkers.MakeMaterial: returns {material}");
         }
+
+        return material;
     }
 }

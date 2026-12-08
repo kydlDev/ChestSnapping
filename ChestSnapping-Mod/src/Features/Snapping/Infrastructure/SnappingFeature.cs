@@ -26,15 +26,13 @@ internal sealed class SnappingFeature : IFeature
             ModLog.Verbose($"SnappingFeature.IsEnabled(): prefabs on {ModSettings.PrefabsOn}");
         }
 
+        bool enabled = ModSettings.PrefabsOn;
+        if (RuleLog.IsOn())
         {
-            bool returnedAt23 = ModSettings.PrefabsOn;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SnappingFeature.IsEnabled: returns {returnedAt23}");
-            }
-
-            return returnedAt23;
+            ModLog.Verbose($"SnappingFeature.IsEnabled: returns {enabled}");
         }
+
+        return enabled;
     }
 
     public bool Start()

@@ -26,15 +26,13 @@ internal sealed class StackingFeature : IFeature
             ModLog.Verbose($"StackingFeature.IsEnabled(): stacking on {ModSettings.StackingOn}");
         }
 
+        bool enabled = ModSettings.StackingOn;
+        if (RuleLog.IsOn())
         {
-            bool returnedAt23 = ModSettings.StackingOn;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"StackingFeature.IsEnabled: returns {returnedAt23}");
-            }
-
-            return returnedAt23;
+            ModLog.Verbose($"StackingFeature.IsEnabled: returns {enabled}");
         }
+
+        return enabled;
     }
 
     public bool Start()

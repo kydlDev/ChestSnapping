@@ -15,6 +15,11 @@ namespace ChestSnapping;
 /// </summary>
 internal static class ModSettings
 {
+    /// <summary>
+    ///     What <see cref="Old" /> returns when no moved entry holds a value: the switches default to on.
+    /// </summary>
+    private const bool OldDefault = true;
+
     // [General]
     public static ConfigEntry<bool> EnableMod { get; private set; }
 
@@ -77,27 +82,22 @@ internal static class ModSettings
             bool b;
             if (dict.Contains(def) && bool.TryParse((dict[def] as string ?? "").Trim(), out b))
             {
+                if (RuleLog.IsOn())
                 {
-                    bool returnedAt61 = b;
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"ModSettings.Old: returns {returnedAt61}");
-                    }
-
-                    return returnedAt61;
+                    ModLog.Verbose($"ModSettings.Old: returns {b}");
                 }
+
+                return b;
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ModSettings.Old:92", RuleLog.StatusSeconds,
-                    $"ModSettings.Old: returns true - inputs (c={c})");
-            }
-
-            return true;
+            ModLog.Every("ModSettings.Old:92", RuleLog.StatusSeconds,
+                $"ModSettings.Old: returns {OldDefault} (no old entry) - inputs (c={c})");
         }
+
+        return OldDefault;
     }
 
     /// <summary>Binds every entry. Called once, first thing after the log is ready.</summary>

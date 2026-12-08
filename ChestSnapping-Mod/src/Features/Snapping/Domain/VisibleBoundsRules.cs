@@ -30,16 +30,13 @@ internal static class VisibleBoundsRules
         }
 
         bool on = global || !prefabValue.HasValue ? globalValue : prefabValue.Value;
+        if (RuleLog.IsOn())
         {
-            bool returnedAt24 = on;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("VisibleBoundsRules.Effective:24", RuleLog.StatusSeconds,
-                    $"VisibleBoundsRules.Effective: returns {returnedAt24} (global switch {global}, global " +
-                    $"value {globalValue}, prefab value {prefabValue}) (line 24)");
-            }
-
-            return returnedAt24;
+            RuleLog.Every("VisibleBoundsRules.Effective:24", RuleLog.StatusSeconds,
+                $"VisibleBoundsRules.Effective: returns {on} (global switch {global}, global " +
+                $"value {globalValue}, prefab value {prefabValue}) (line 24)");
         }
+
+        return on;
     }
 }

@@ -80,15 +80,13 @@ internal static class SnapBoundsMath
         {
             center = box.center;
             size = box.size;
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:87", RuleLog.StatusSeconds,
-                        $"SnapBoundsMath.TryGetColliderBox: returns true - inputs (col={col})");
-                }
-
-                return true;
+                ModLog.Every("SnapBoundsMath.TryGetColliderBox:87", RuleLog.StatusSeconds,
+                    $"SnapBoundsMath.TryGetColliderBox: returns {box != null} (box) - inputs (col={col})");
             }
+
+            return box != null;
         }
 
         var sphere = col as SphereCollider;
@@ -96,15 +94,13 @@ internal static class SnapBoundsMath
         {
             center = sphere.center;
             size = Vector3.one * (sphere.radius * 2f);
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:103", RuleLog.StatusSeconds,
-                        $"SnapBoundsMath.TryGetColliderBox: returns true - inputs (col={col})");
-                }
-
-                return true;
+                ModLog.Every("SnapBoundsMath.TryGetColliderBox:103", RuleLog.StatusSeconds,
+                    $"SnapBoundsMath.TryGetColliderBox: returns {sphere != null} (sphere) - inputs (col={col})");
             }
+
+            return sphere != null;
         }
 
         var capsule = col as CapsuleCollider;
@@ -128,15 +124,13 @@ internal static class SnapBoundsMath
                 // the Z axis (direction 2) keeps the default size
             }
 
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:123", RuleLog.StatusSeconds,
-                        $"SnapBoundsMath.TryGetColliderBox: returns true - inputs (col={col})");
-                }
-
-                return true;
+                ModLog.Every("SnapBoundsMath.TryGetColliderBox:123", RuleLog.StatusSeconds,
+                    $"SnapBoundsMath.TryGetColliderBox: returns {capsule != null} (capsule) - inputs (col={col})");
             }
+
+            return capsule != null;
         }
 
         var mc = col as MeshCollider;
@@ -144,28 +138,26 @@ internal static class SnapBoundsMath
         {
             center = mc.sharedMesh.bounds.center;
             size = mc.sharedMesh.bounds.size;
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:139", RuleLog.StatusSeconds,
-                        $"SnapBoundsMath.TryGetColliderBox: returns true - inputs (col={col})");
-                }
-
-                return true;
+                ModLog.Every("SnapBoundsMath.TryGetColliderBox:139", RuleLog.StatusSeconds,
+                    $"SnapBoundsMath.TryGetColliderBox: returns {mc.sharedMesh != null} (mesh) - inputs (col={col})");
             }
+
+            return mc.sharedMesh != null;
         }
 
         center = Vector3.zero;
         size = Vector3.zero;
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapBoundsMath.TryGetColliderBox:152", RuleLog.StatusSeconds,
-                    $"SnapBoundsMath.TryGetColliderBox: returns false - inputs (col={col})");
-            }
-
-            return false;
+            ModLog.Every("SnapBoundsMath.TryGetColliderBox:152", RuleLog.StatusSeconds,
+                $"SnapBoundsMath.TryGetColliderBox: returns {mc != null && mc.sharedMesh != null} (no usable " +
+                $"collider shape) - inputs (col={col})");
         }
+
+        // only a mesh collider with a mesh is left as a usable shape, and it was handled above
+        return mc != null && mc.sharedMesh != null;
     }
 
     /// <summary>Transforms the 8 corners of a local-space box by <paramref name="m" /> and grows the bounds.</summary>

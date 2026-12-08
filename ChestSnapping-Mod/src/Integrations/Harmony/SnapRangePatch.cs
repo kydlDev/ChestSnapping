@@ -69,13 +69,12 @@ internal static class SnapSize
         float size;
         if (Cache.TryGetValue(name, out size))
         {
-            float returnedAt39 = size;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapSize.Of:73", RuleLog.StatusSeconds, $"SnapSize.Of: returns {returnedAt39}");
+                ModLog.Every("SnapSize.Of:73", RuleLog.StatusSeconds, $"SnapSize.Of: returns {size} (cached)");
             }
 
-            return returnedAt39;
+            return size;
         }
 
         Bounds bounds;
@@ -83,14 +82,11 @@ internal static class SnapSize
             ? Mathf.Max(bounds.size.x, bounds.size.z)
             : float.MaxValue;
         Cache[name] = size;
+        if (RuleLog.IsOn())
         {
-            float returnedAt44 = size;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapSize.Of:88", RuleLog.StatusSeconds, $"SnapSize.Of: returns {returnedAt44}");
-            }
-
-            return returnedAt44;
+            ModLog.Every("SnapSize.Of:88", RuleLog.StatusSeconds, $"SnapSize.Of: returns {size}");
         }
+
+        return size;
     }
 }

@@ -23,15 +23,13 @@ internal sealed class AdjustmentsFeature : IFeature
             ModLog.Verbose($"AdjustmentsFeature.IsEnabled(): offsets on {ModSettings.OffsetsOn}");
         }
 
+        bool enabled = ModSettings.OffsetsOn;
+        if (RuleLog.IsOn())
         {
-            bool returnedAt20 = ModSettings.OffsetsOn;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"AdjustmentsFeature.IsEnabled: returns {returnedAt20}");
-            }
-
-            return returnedAt20;
+            ModLog.Verbose($"AdjustmentsFeature.IsEnabled: returns {enabled}");
         }
+
+        return enabled;
     }
 
     public bool Start()

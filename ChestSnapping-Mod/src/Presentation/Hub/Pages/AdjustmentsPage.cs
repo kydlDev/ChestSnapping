@@ -62,16 +62,13 @@ internal static class AdjustmentsPage
             }
         }).Every(PollMs);
 
+        if (RuleLog.IsOn())
         {
-            VisualElement returnedAt32 = root;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"AdjustmentsPage.Build: returns the page with {root.childCount} child element(s)");
-            }
-
-            return returnedAt32;
+            ModLog.Verbose(
+                $"AdjustmentsPage.Build: returns the page with {root.childCount} child element(s)");
         }
+
+        return root;
     }
 
     private static void Fill(VisualElement root, ConfigFile config, HashSet<string> open, string typed)
@@ -151,20 +148,18 @@ internal static class AdjustmentsPage
             UiControls.Dropdown(known, PickText, n => n == PickText ? PickText : n, chosen => add(chosen));
         pick.style.minWidth = 300;
         pick.style.flexGrow = 1;
+        VisualElement row = UiControls.Line(
+            pick,
+            field,
+            UiControls.Button("Add prefab", () => add(text), true));
+        if (RuleLog.IsOn())
         {
-            VisualElement returnedAt96 = UiControls.Line(
-                pick,
-                field,
-                UiControls.Button("Add prefab", () => add(text), true));
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"AdjustmentsPage.AddRow: returns the add row ({known.Count} known chest(s) to pick from) (line " +
-                    $"96)");
-            }
-
-            return returnedAt96;
+            ModLog.Verbose(
+                $"AdjustmentsPage.AddRow: returns the add row ({known.Count} known chest(s) to pick from) (line " +
+                $"96)");
         }
+
+        return row;
     }
 
     private static VisualElement Block(VisualElement root, ConfigFile config, HashSet<string> open, string name)
@@ -220,15 +215,12 @@ internal static class AdjustmentsPage
             })));
         block.Add(body);
         show(isOpen);
+        if (RuleLog.IsOn())
         {
-            VisualElement returnedAt146 = block;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"AdjustmentsPage.Block: returns the block of {name} (open {isOpen})");
-            }
-
-            return returnedAt146;
+            ModLog.Verbose($"AdjustmentsPage.Block: returns the block of {name} (open {isOpen})");
         }
+
+        return block;
     }
 
     /// <summary>
@@ -244,15 +236,14 @@ internal static class AdjustmentsPage
 
         if (adj == null || adj.IsEmpty)
         {
+            const string NoChanges = "no changes yet";
+            if (RuleLog.IsOn())
             {
-                const string returnedAt156 = "no changes yet";
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"AdjustmentsPage.Summary: returns {returnedAt156}");
-                }
-
-                return returnedAt156;
+                ModLog.Verbose(
+                    $"AdjustmentsPage.Summary: returns '{NoChanges}' - adj={(adj == null ? "null" : "empty")}");
             }
+
+            return NoChanges;
         }
 
         var parts = new List<string>();
@@ -273,15 +264,13 @@ internal static class AdjustmentsPage
             parts.Add(adj.Points.Count + " point(s)");
         }
 
+        string summary = string.Join("; ", parts.ToArray());
+        if (RuleLog.IsOn())
         {
-            string returnedAt164 = string.Join("; ", parts.ToArray());
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"AdjustmentsPage.Summary: returns {returnedAt164}");
-            }
-
-            return returnedAt164;
+            ModLog.Verbose($"AdjustmentsPage.Summary: returns {summary}");
         }
+
+        return summary;
     }
 
     private static VisualElement Separator()
@@ -298,14 +287,11 @@ internal static class AdjustmentsPage
         line.style.marginTop = 12;
         line.style.marginBottom = 6;
         line.style.backgroundColor = UiKit.Border;
+        if (RuleLog.IsOn())
         {
-            VisualElement returnedAt176 = line;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"AdjustmentsPage.Separator: returns the line (height {height})");
-            }
-
-            return returnedAt176;
+            ModLog.Verbose($"AdjustmentsPage.Separator: returns the line (height {height})");
         }
+
+        return line;
     }
 }

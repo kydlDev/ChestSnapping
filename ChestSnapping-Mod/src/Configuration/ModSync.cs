@@ -39,15 +39,12 @@ internal static class ModSync
         ModLog.Verbose(
             $"ModSync.Share: [{entry.Definition.Section}] {entry.Definition.Key} is decided by the server (mod " +
             $"version {Plugin.ModVersion})");
+        if (RuleLog.IsOn())
         {
-            ConfigEntry<T> returnedAt40 = shared;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ModSync.Share: returns {returnedAt40}");
-            }
-
-            return returnedAt40;
+            ModLog.Verbose($"ModSync.Share: returns {shared}");
         }
+
+        return shared;
     }
 
     /// <summary>

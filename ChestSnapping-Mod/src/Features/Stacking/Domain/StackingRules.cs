@@ -26,15 +26,12 @@ internal static class StackingRules
         }
 
         bool result = ghostIsChest && hitIsChest && !hitSupports;
+        if (RuleLog.IsOn())
         {
-            bool returnedAt20 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("StackingRules.NeedsSupportOverride:20", RuleLog.StatusSeconds,
-                    $"StackingRules.NeedsSupportOverride: returns {returnedAt20}");
-            }
-
-            return returnedAt20;
+            RuleLog.Every("StackingRules.NeedsSupportOverride:20", RuleLog.StatusSeconds,
+                $"StackingRules.NeedsSupportOverride: returns {result}");
         }
+
+        return result;
     }
 }

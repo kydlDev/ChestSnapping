@@ -37,29 +37,25 @@ internal static class HubTabs
             s => AdjustmentKeys.PrefabOf(s) != null);
         ModLog.Verbose("HubTabs: settings tab " + (tab != null ? "registered" : "FAILED") +
                        ", prefab blocks panel on the Offsets tab " + (adjust ? "registered" : "FAILED"));
+        bool registered = tab != null && adjust;
+        if (RuleLog.IsOn())
         {
-            bool returnedAt38 = tab != null && adjust;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"HubTabs.RegisterModPage: returns {returnedAt38}");
-            }
-
-            return returnedAt38;
+            ModLog.Verbose($"HubTabs.RegisterModPage: returns {registered}");
         }
+
+        return registered;
     }
 
     internal static bool UnregisterModPage()
     {
         KyHub.RemoveTab(Plugin.ModGuid, SettingsId);
         KyHub.RemoveGroupPanel(Plugin.ModGuid, OffsetsGroup);
+        bool removed = !KyHub.HasTab(Plugin.ModGuid, SettingsId);
+        if (RuleLog.IsOn())
         {
-            bool returnedAt29 = !KyHub.HasTab(Plugin.ModGuid, SettingsId);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"HubTabs.UnregisterModPage: returns {returnedAt29}");
-            }
-
-            return returnedAt29;
+            ModLog.Verbose($"HubTabs.UnregisterModPage: returns {removed}");
         }
+
+        return removed;
     }
 }

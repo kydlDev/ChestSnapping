@@ -62,17 +62,14 @@ internal static class SnapAdjustments
         _config.SettingChanged += (s, e) => _stale = true;
         int imported = ImportLegacy(ModSettings.Adjustments.Value);
         int count = Sync();
+        if (RuleLog.IsOn())
         {
-            int returnedAt79 = count;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"SnapAdjustments.Initialize: returns {returnedAt79} prefab(s) with a section, {imported} moved " +
-                    $"from the old text entry (line 79)");
-            }
-
-            return returnedAt79;
+            ModLog.Verbose(
+                $"SnapAdjustments.Initialize: returns {count} prefab(s) with a section, {imported} moved " +
+                $"from the old text entry (line 79)");
         }
+
+        return count;
     }
 
     /// <summary>The prefabs that have an adjustment section, in the order they were added.</summary>
@@ -85,16 +82,14 @@ internal static class SnapAdjustments
         }
 
         Ensure();
+        List<string> names = AdjustmentKeys.ParseList(ModSettings.AdjustedPrefabs.Value);
+        if (RuleLog.IsOn())
         {
-            List<string> returnedAt88 = AdjustmentKeys.ParseList(ModSettings.AdjustedPrefabs.Value);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapAdjustments.Names:88", RuleLog.StatusSeconds,
-                    $"SnapAdjustments.Names: returns {returnedAt88.Count} prefab(s)");
-            }
-
-            return returnedAt88;
+            ModLog.Every("SnapAdjustments.Names:88", RuleLog.StatusSeconds,
+                $"SnapAdjustments.Names: returns {names.Count} prefab(s)");
         }
+
+        return names;
     }
 
     /// <summary>How many config entries the prefab's section has right now (0 when it is not in the list).</summary>
@@ -110,16 +105,13 @@ internal static class SnapAdjustments
         int count = prefab != null && Bound.TryGetValue(prefab.Trim(), out e)
             ? e.Shift.Length + e.Grow.Length + e.Points.Length + 1
             : 0;
+        if (RuleLog.IsOn())
         {
-            int returnedAt104 = count;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"SnapAdjustments.EntryCount: returns {returnedAt104} entries for '{prefab}'");
-            }
-
-            return returnedAt104;
+            ModLog.Verbose(
+                $"SnapAdjustments.EntryCount: returns {count} entries for '{prefab}'");
         }
+
+        return count;
     }
 
     /// <summary>
@@ -133,16 +125,14 @@ internal static class SnapAdjustments
             ModLog.Every("SnapAdjustments.Active", RuleLog.StatusSeconds, $"SnapAdjustments.Active(prefab={prefab})");
         }
 
+        PrefabAdjust active = ModSettings.OffsetsOn ? Get(prefab) : null;
+        if (RuleLog.IsOn())
         {
-            PrefabAdjust returnedAt96 = ModSettings.OffsetsOn ? Get(prefab) : null;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapAdjustments.Active:96", RuleLog.StatusSeconds,
-                    $"SnapAdjustments.Active: returns {returnedAt96}");
-            }
-
-            return returnedAt96;
+            ModLog.Every("SnapAdjustments.Active:96", RuleLog.StatusSeconds,
+                $"SnapAdjustments.Active: returns {active}");
         }
+
+        return active;
     }
 
     /// <summary>The prefab's own Visible Bounds entry, or null when the prefab has no adjustment section.</summary>
@@ -157,16 +147,13 @@ internal static class SnapAdjustments
         Ensure();
         Entries e;
         bool? own = prefab != null && Bound.TryGetValue(prefab.Trim(), out e) ? e.Visible.Value : null;
+        if (RuleLog.IsOn())
         {
-            bool? returnedAt110 = own;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapAdjustments.VisibleBoundsOf:110", RuleLog.StatusSeconds,
-                    $"SnapAdjustments.VisibleBoundsOf: returns {returnedAt110} for '{prefab}'");
-            }
-
-            return returnedAt110;
+            ModLog.Every("SnapAdjustments.VisibleBoundsOf:110", RuleLog.StatusSeconds,
+                $"SnapAdjustments.VisibleBoundsOf: returns {own} for '{prefab}'");
         }
+
+        return own;
     }
 
     /// <summary>
@@ -180,33 +167,28 @@ internal static class SnapAdjustments
             ModLog.Verbose($"SnapAdjustments.SetVisibleBounds(prefab={prefab}, on={on})");
         }
 
-        if (!Add(prefab))
+        bool listed = Add(prefab);
+        if (!listed)
         {
+            if (RuleLog.IsOn())
             {
-                const bool returnedAt117 = false;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"SnapAdjustments.SetVisibleBounds: returns {returnedAt117} - '{prefab}' is not a usable " +
-                        $"prefab name (line 117)");
-                }
-
-                return returnedAt117;
+                ModLog.Verbose(
+                    $"SnapAdjustments.SetVisibleBounds: returns {listed} - '{prefab}' is not a usable prefab name");
             }
+
+            return listed;
         }
 
         Bound[prefab.Trim()].Visible.Value = on;
         _stale = true;
+        bool applied = Bound[prefab.Trim()].Visible.Value == on;
+        if (RuleLog.IsOn())
         {
-            bool returnedAt125 = Bound[prefab.Trim()].Visible.Value == on;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"SnapAdjustments.SetVisibleBounds: returns {returnedAt125} for '{prefab}' set to {on}");
-            }
-
-            return returnedAt125;
+            ModLog.Verbose(
+                $"SnapAdjustments.SetVisibleBounds: returns {applied} for '{prefab}' set to {on}");
         }
+
+        return applied;
     }
 
     /// <summary>
@@ -223,16 +205,14 @@ internal static class SnapAdjustments
 
         bool global = ModSettings.GlobalVisibleBounds == null || ModSettings.GlobalVisibleBounds.Value;
         bool globalValue = ModSettings.VisibleBounds != null && ModSettings.VisibleBounds.Value;
+        bool visible = VisibleBoundsRules.Effective(global, globalValue, VisibleBoundsOf(prefab));
+        if (RuleLog.IsOn())
         {
-            bool returnedAt124 = VisibleBoundsRules.Effective(global, globalValue, VisibleBoundsOf(prefab));
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapAdjustments.VisibleBoundsOn:124", RuleLog.StatusSeconds,
-                    $"SnapAdjustments.VisibleBoundsOn: returns {returnedAt124} for '{prefab}'");
-            }
-
-            return returnedAt124;
+            ModLog.Every("SnapAdjustments.VisibleBoundsOn:124", RuleLog.StatusSeconds,
+                $"SnapAdjustments.VisibleBoundsOn: returns {visible} for '{prefab}'");
         }
+
+        return visible;
     }
 
     /// <summary>
@@ -248,16 +228,14 @@ internal static class SnapAdjustments
 
         Ensure();
         PrefabAdjust adj;
+        PrefabAdjust cached = prefab != null && _cache.TryGetValue(prefab, out adj) ? adj : null;
+        if (RuleLog.IsOn())
         {
-            PrefabAdjust returnedAt105 = prefab != null && _cache.TryGetValue(prefab, out adj) ? adj : null;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("SnapAdjustments.Get:250", RuleLog.StatusSeconds,
-                    $"SnapAdjustments.Get: returns {returnedAt105}");
-            }
-
-            return returnedAt105;
+            ModLog.Every("SnapAdjustments.Get:250", RuleLog.StatusSeconds,
+                $"SnapAdjustments.Get: returns {cached}");
         }
+
+        return cached;
     }
 
     // ---------------------------------------------------------------- editing (the hub page, the console commands)
@@ -271,32 +249,26 @@ internal static class SnapAdjustments
             ModLog.Verbose($"SnapAdjustments.Add(prefab={prefab})");
         }
 
-        if (!AdjustmentKeys.IsValidName(prefab))
+        bool usable = AdjustmentKeys.IsValidName(prefab);
+        if (!usable)
         {
+            if (RuleLog.IsOn())
             {
-                const bool returnedAt117 = false;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"SnapAdjustments.Add: returns {returnedAt117} - '{prefab}' is not a usable prefab name " +
-                        $"(line 117)");
-                }
-
-                return returnedAt117;
+                ModLog.Verbose($"SnapAdjustments.Add: returns {usable} - '{prefab}' is not a usable prefab name");
             }
+
+            return usable;
         }
 
         ModSettings.AdjustedPrefabs.Value = AdjustmentKeys.AddName(ModSettings.AdjustedPrefabs.Value, prefab);
         Sync();
+        bool added = Bound.ContainsKey(prefab.Trim());
+        if (RuleLog.IsOn())
         {
-            bool returnedAt123 = Bound.ContainsKey(prefab.Trim());
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SnapAdjustments.Add: returns {returnedAt123} for '{prefab.Trim()}'");
-            }
-
-            return returnedAt123;
+            ModLog.Verbose($"SnapAdjustments.Add: returns {added} for '{prefab.Trim()}'");
         }
+
+        return added;
     }
 
     /// <summary>Takes a prefab out of the list and removes its section (the values are lost).</summary>
@@ -311,15 +283,12 @@ internal static class SnapAdjustments
         bool was = prefab != null && Bound.ContainsKey(prefab.Trim());
         ModSettings.AdjustedPrefabs.Value = AdjustmentKeys.RemoveName(ModSettings.AdjustedPrefabs.Value, prefab);
         Sync();
+        if (RuleLog.IsOn())
         {
-            bool returnedAt134 = was;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SnapAdjustments.Remove: returns {returnedAt134} for '{prefab}'");
-            }
-
-            return returnedAt134;
+            ModLog.Verbose($"SnapAdjustments.Remove: returns {was} for '{prefab}'");
         }
+
+        return was;
     }
 
     /// <summary>
@@ -336,15 +305,13 @@ internal static class SnapAdjustments
         if (!Add(prefab))
         {
             ModLog.Warn("SnapAdjustments.Edit: '" + prefab + "' cannot be adjusted (not a usable prefab name).");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"SnapAdjustments.Edit: returns - inputs (prefab={prefab}, change={change})");
-                }
-
-                return;
+                ModLog.Verbose(
+                    $"SnapAdjustments.Edit: returns - inputs (prefab={prefab}, change={change})");
             }
+
+            return;
         }
 
         PrefabAdjust adj = Get(prefab) ?? new PrefabAdjust();
@@ -407,15 +374,13 @@ internal static class SnapAdjustments
         }
 
         float r = (float)Math.Round(f, 4);
+        float cleaned = r == 0f ? 0f : r;
+        if (RuleLog.IsOn())
         {
-            float returnedAt187 = r == 0f ? 0f : r;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SnapAdjustments.Clean: returns {returnedAt187} for {f}");
-            }
-
-            return returnedAt187;
+            ModLog.Verbose($"SnapAdjustments.Clean: returns {cleaned} for {f}");
         }
+
+        return cleaned;
     }
 
     // ---------------------------------------------------------------- the config sections
@@ -444,16 +409,14 @@ internal static class SnapAdjustments
 
         if (_config == null || !_stale)
         {
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapAdjustments.Ensure:447", RuleLog.StatusSeconds,
-                        $"SnapAdjustments.Ensure: returns - config bound {_config != null}, stale {_stale} (line " +
-                        $"447)");
-                }
-
-                return;
+                ModLog.Every("SnapAdjustments.Ensure:447", RuleLog.StatusSeconds,
+                    $"SnapAdjustments.Ensure: returns - config bound {_config != null}, stale {_stale} (line " +
+                    $"447)");
             }
+
+            return;
         }
 
         Sync();
@@ -508,17 +471,15 @@ internal static class SnapAdjustments
         }
 
         _cache = cache;
+        int boundCount = Bound.Count;
+        if (RuleLog.IsOn())
         {
-            int returnedAt242 = Bound.Count;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"SnapAdjustments.Sync: returns {returnedAt242} prefab(s) with a section ({cache.Count} " +
-                    $"adjusted, {gone.Count} section(s) removed) (line 242)");
-            }
-
-            return returnedAt242;
+            ModLog.Verbose(
+                $"SnapAdjustments.Sync: returns {boundCount} prefab(s) with a section ({cache.Count} " +
+                $"adjusted, {gone.Count} section(s) removed) (line 242)");
         }
+
+        return boundCount;
     }
 
     /// <summary>
@@ -531,15 +492,13 @@ internal static class SnapAdjustments
             ModLog.Verbose($"SnapAdjustments.OrderOf(n={n})");
         }
 
+        var order = new ConfigurationManagerAttributes { Order = 1000 - n };
+        if (RuleLog.IsOn())
         {
-            var returnedAt1 = new ConfigurationManagerAttributes { Order = 1000 - n };
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"SnapAdjustments.OrderOf: returns order {returnedAt1.Order} for entry {n}");
-            }
-
-            return returnedAt1;
+            ModLog.Verbose($"SnapAdjustments.OrderOf: returns order {order.Order} for entry {n}");
         }
+
+        return order;
     }
 
     private static Entries BindSection(string prefab)
@@ -592,17 +551,14 @@ internal static class SnapAdjustments
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            Entries returnedAt278 = e;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"SnapAdjustments.BindSection: returns the entries of section '{section}' " +
-                    $"({e.Shift.Length + e.Grow.Length + e.Points.Length} entries) (line 278)");
-            }
-
-            return returnedAt278;
+            ModLog.Verbose(
+                $"SnapAdjustments.BindSection: returns the entries of section '{section}' " +
+                $"({e.Shift.Length + e.Grow.Length + e.Points.Length} entries) (line 278)");
         }
+
+        return e;
     }
 
     private static void UnbindSection(string prefab, Entries e)
@@ -660,17 +616,14 @@ internal static class SnapAdjustments
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            PrefabAdjust returnedAt310 = adj;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"SnapAdjustments.Read: returns shift {SnapAdjustText.Csv(adj.Shift)}, " +
-                    $"grow {SnapAdjustText.Csv(adj.Grow)}, {adj.Points.Count} point offset(s) (line 310)");
-            }
-
-            return returnedAt310;
+            ModLog.Verbose(
+                $"SnapAdjustments.Read: returns shift {SnapAdjustText.Csv(adj.Shift)}, " +
+                $"grow {SnapAdjustText.Csv(adj.Grow)}, {adj.Points.Count} point offset(s) (line 310)");
         }
+
+        return adj;
     }
 
     // ---------------------------------------------------------------- the old one-line text (read once, then moved
@@ -691,17 +644,15 @@ internal static class SnapAdjustments
 
         if (string.IsNullOrWhiteSpace(text))
         {
+            const int NothingToImport = 0;
+            if (RuleLog.IsOn())
             {
-                const int returnedAt327 = 0;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"SnapAdjustments.ImportLegacy: returns {returnedAt327} - the old text entry is empty (line " +
-                        $"327)");
-                }
-
-                return returnedAt327;
+                ModLog.Verbose(
+                    $"SnapAdjustments.ImportLegacy: returns {NothingToImport} - the old text entry is empty " +
+                    $"(text='{text}')");
             }
+
+            return NothingToImport;
         }
 
         Dictionary<string, PrefabAdjust> map = SnapAdjustText.ParseLegacy(text);
@@ -722,17 +673,15 @@ internal static class SnapAdjustments
 
         ModSettings.Adjustments.Value = string.Empty;
         _config.Save();
+        int imported = map.Count;
+        if (RuleLog.IsOn())
         {
-            int returnedAt348 = map.Count;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose(
-                    $"SnapAdjustments.ImportLegacy: returns {returnedAt348} prefab(s) moved into their own sections " +
-                    $"(line 348)");
-            }
-
-            return returnedAt348;
+            ModLog.Verbose(
+                $"SnapAdjustments.ImportLegacy: returns {imported} prefab(s) moved into their own sections " +
+                $"(line 348)");
         }
+
+        return imported;
     }
 
     private sealed class Entries

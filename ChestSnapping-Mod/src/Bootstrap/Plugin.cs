@@ -108,16 +108,14 @@ public class Plugin : BaseUnityPlugin
                     ")");
             }
 
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("Plugin.Update:108", RuleLog.StatusSeconds,
-                        $"Plugin.Update: returns nothing to refresh (queued {_refreshQueued}, api " +
-                        $"changed {apiChanged}) (line 108)");
-                }
-
-                return;
+                ModLog.Every("Plugin.Update:108", RuleLog.StatusSeconds,
+                    $"Plugin.Update: returns nothing to refresh (queued {_refreshQueued}, api " +
+                    $"changed {apiChanged}) (line 108)");
             }
+
+            return;
         }
 
         if (RuleLog.IsOn())

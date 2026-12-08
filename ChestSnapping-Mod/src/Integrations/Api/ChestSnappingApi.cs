@@ -32,15 +32,17 @@ public static class ChestSnappingApi
     /// <returns>True when the prefab is registered afterwards.</returns>
     public static bool RegisterChest(string prefabName)
     {
-        if (string.IsNullOrWhiteSpace(prefabName))
+        bool blank = string.IsNullOrWhiteSpace(prefabName);
+        if (blank)
         {
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"ChestSnappingApi.RegisterChest: returns false - inputs (prefabName={prefabName})");
+                    $"ChestSnappingApi.RegisterChest: returns {!blank} (blank name) - inputs " +
+                    $"(prefabName={prefabName})");
             }
 
-            return false;
+            return !blank;
         }
 
         string name = prefabName.Trim();
@@ -66,15 +68,17 @@ public static class ChestSnappingApi
     /// <returns>True when the prefab is no longer registered through the API.</returns>
     public static bool UnregisterChest(string prefabName)
     {
-        if (string.IsNullOrWhiteSpace(prefabName))
+        bool blank = string.IsNullOrWhiteSpace(prefabName);
+        if (blank)
         {
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"ChestSnappingApi.UnregisterChest: returns true - inputs (prefabName={prefabName})");
+                    $"ChestSnappingApi.UnregisterChest: returns {blank} (a blank name is never registered) - inputs " +
+                    $"(prefabName={prefabName})");
             }
 
-            return true;
+            return blank;
         }
 
         string name = prefabName.Trim();
@@ -105,31 +109,27 @@ public static class ChestSnappingApi
             ModLog.Every("ChestSnappingApi.IsChest", RuleLog.StatusSeconds, $"ChestSnappingApi.IsChest(chest={chest})");
         }
 
+        bool isChest = chest != null && ChestSnapPoints.IsChest(chest);
+        if (RuleLog.IsOn())
         {
-            bool returnedAt69 = chest != null && ChestSnapPoints.IsChest(chest);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ChestSnappingApi.IsChest:69", RuleLog.StatusSeconds,
-                    $"ChestSnappingApi.IsChest: returns {returnedAt69}");
-            }
-
-            return returnedAt69;
+            ModLog.Every("ChestSnappingApi.IsChest:69", RuleLog.StatusSeconds,
+                $"ChestSnappingApi.IsChest: returns {isChest}");
         }
+
+        return isChest;
     }
 
     /// <summary>Is stacking chests on chests on right now ([General] Enable Mod and [Stacking] Enable)?</summary>
     /// <returns>True when stacking is active.</returns>
     public static bool IsStackingOn()
     {
+        bool stackingOn = ModSettings.StackingOn;
+        if (RuleLog.IsOn())
         {
-            bool returnedAt77 = ModSettings.StackingOn;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ChestSnappingApi.IsStackingOn: returns {returnedAt77}");
-            }
-
-            return returnedAt77;
+            ModLog.Verbose($"ChestSnappingApi.IsStackingOn: returns {stackingOn}");
         }
+
+        return stackingOn;
     }
 
     internal static bool Contains(string prefabName)
@@ -142,16 +142,14 @@ public static class ChestSnappingApi
 
         lock (Gate)
         {
+            bool registered = Registered.Contains(prefabName);
+            if (RuleLog.IsOn())
             {
-                bool returnedAt83 = Registered.Contains(prefabName);
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("ChestSnappingApi.Contains:83", RuleLog.StatusSeconds,
-                        $"ChestSnappingApi.Contains: returns {returnedAt83}");
-                }
-
-                return returnedAt83;
+                ModLog.Every("ChestSnappingApi.Contains:83", RuleLog.StatusSeconds,
+                    $"ChestSnappingApi.Contains: returns {registered}");
             }
+
+            return registered;
         }
     }
 
@@ -162,15 +160,12 @@ public static class ChestSnappingApi
     {
         bool pending = _refreshPending;
         _refreshPending = false;
+        if (RuleLog.IsOn())
         {
-            bool returnedAt92 = pending;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ChestSnappingApi.TakeRefreshRequest:92", RuleLog.StatusSeconds,
-                    $"ChestSnappingApi.TakeRefreshRequest: returns {returnedAt92}");
-            }
-
-            return returnedAt92;
+            ModLog.Every("ChestSnappingApi.TakeRefreshRequest:92", RuleLog.StatusSeconds,
+                $"ChestSnappingApi.TakeRefreshRequest: returns {pending}");
         }
+
+        return pending;
     }
 }

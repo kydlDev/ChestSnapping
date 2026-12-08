@@ -32,17 +32,15 @@ internal static class CommandUtil
             ModLog.Every("CommandUtil.TryParseFloat", RuleLog.StatusSeconds, $"CommandUtil.TryParseFloat(s={s})");
         }
 
+        bool parsed = float.TryParse(s.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture,
+            out value);
+        if (RuleLog.IsOn())
         {
-            bool returnedAt25 = float.TryParse(s.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture,
-                out value);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CommandUtil.TryParseFloat:25", RuleLog.StatusSeconds,
-                    $"CommandUtil.TryParseFloat: returns {returnedAt25}");
-            }
-
-            return returnedAt25;
+            ModLog.Every("CommandUtil.TryParseFloat:25", RuleLog.StatusSeconds,
+                $"CommandUtil.TryParseFloat: returns {parsed}");
         }
+
+        return parsed;
     }
 
     /// <summary>Reads three numbers from args[start..start+2].</summary>
@@ -55,41 +53,24 @@ internal static class CommandUtil
         }
 
         v = Vector3.zero;
-        if (args == null || args.Length < start + 3)
+        float x = 0f, y = 0f, z = 0f;
+        bool parsed = args != null && args.Length >= start + 3 &&
+                      TryParseFloat(args[start], out x) &&
+                      TryParseFloat(args[start + 1], out y) &&
+                      TryParseFloat(args[start + 2], out z);
+        if (parsed)
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CommandUtil.TryParseVector:62", RuleLog.StatusSeconds,
-                    $"CommandUtil.TryParseVector: returns false - inputs (args={args}, start={start})");
-            }
-
-            return false;
+            v = new Vector3(x, y, z);
         }
 
-        float x, y, z;
-        if (!TryParseFloat(args[start], out x) ||
-            !TryParseFloat(args[start + 1], out y) ||
-            !TryParseFloat(args[start + 2], out z))
+        if (RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CommandUtil.TryParseVector:76", RuleLog.StatusSeconds,
-                    $"CommandUtil.TryParseVector: returns false - inputs (args={args}, start={start})");
-            }
-
-            return false;
+            ModLog.Every("CommandUtil.TryParseVector:87", RuleLog.StatusSeconds,
+                $"CommandUtil.TryParseVector: returns {parsed}, v={v} - inputs (args={args?.Length ?? 0} word(s), " +
+                $"start={start})");
         }
 
-        v = new Vector3(x, y, z);
-        {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("CommandUtil.TryParseVector:87", RuleLog.StatusSeconds,
-                    $"CommandUtil.TryParseVector: returns true - inputs (args={args}, start={start})");
-            }
-
-            return true;
-        }
+        return parsed;
     }
 
     internal static string Fmt(Vector3 v)
@@ -99,16 +80,14 @@ internal static class CommandUtil
             ModLog.Verbose($"CommandUtil.Fmt(v={v})");
         }
 
+        string text = "(" + SnapAdjustText.Num(v.x) + ", " + SnapAdjustText.Num(v.y) + ", " +
+                      SnapAdjustText.Num(v.z) + ")";
+        if (RuleLog.IsOn())
         {
-            string returnedAt48 = "(" + SnapAdjustText.Num(v.x) + ", " + SnapAdjustText.Num(v.y) + ", " +
-                                  SnapAdjustText.Num(v.z) + ")";
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CommandUtil.Fmt: returns {returnedAt48}");
-            }
-
-            return returnedAt48;
+            ModLog.Verbose($"CommandUtil.Fmt: returns {text}");
         }
+
+        return text;
     }
 
     /// <summary>Returns the prefab's real spelling if it is loaded (names are matched case-insensitively).</summary>
@@ -127,26 +106,23 @@ internal static class CommandUtil
             {
                 if (p != null && string.Equals(p.name, typed, StringComparison.OrdinalIgnoreCase))
                 {
-                    string returnedAt61 = p.name;
+                    string prefabName = p.name;
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Verbose($"CommandUtil.ResolvePrefabName: returns {returnedAt61}");
+                        ModLog.Verbose($"CommandUtil.ResolvePrefabName: returns {prefabName}");
                     }
 
-                    return returnedAt61;
+                    return prefabName;
                 }
             }
         }
 
+        if (RuleLog.IsOn())
         {
-            string returnedAt64 = typed;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"CommandUtil.ResolvePrefabName: returns {returnedAt64}");
-            }
-
-            return returnedAt64;
+            ModLog.Verbose($"CommandUtil.ResolvePrefabName: returns {typed}");
         }
+
+        return typed;
     }
 
     /// <summary>Every buildable container prefab that is currently loaded (for tab completion).</summary>
@@ -154,13 +130,13 @@ internal static class CommandUtil
     {
         if (ZNetScene.instance == null)
         {
-            var returnedAt71 = new List<string>();
+            List<string> empty = new();
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"CommandUtil.ContainerPrefabNames: returns {returnedAt71}");
+                ModLog.Verbose($"CommandUtil.ContainerPrefabNames: returns {empty.Count} names (no scene yet)");
             }
 
-            return returnedAt71;
+            return empty;
         }
 
         return ZNetScene.instance.m_prefabs
@@ -208,14 +184,12 @@ internal static class CommandUtil
                 // the prefab already has snap points: no note
             }
 
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"CommandUtil.NoteIfInactive: returns - inputs (name={name})");
-                }
-
-                return;
+                ModLog.Verbose($"CommandUtil.NoteIfInactive: returns - inputs (name={name})");
             }
+
+            return;
         }
 
         if (!PrefabSets.Included.Contains(name))
@@ -245,14 +219,12 @@ internal class ListContainersCommand : KyCommand
         if (ZNetScene.instance == null)
         {
             CommandUtil.Print("Load into a world first (prefabs are not available in the main menu).");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"ListContainersCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"ListContainersCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         string filter = args != null && args.Length > 0 ? args[0] : null;
@@ -302,15 +274,13 @@ internal class ListContainersCommand : KyCommand
 
     public override List<string> Options()
     {
+        List<string> names = CommandUtil.ContainerPrefabNames();
+        if (RuleLog.IsOn())
         {
-            List<string> returnedAt155 = CommandUtil.ContainerPrefabNames();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ListContainersCommand.CommandOptionList: returns {returnedAt155}");
-            }
-
-            return returnedAt155;
+            ModLog.Verbose($"ListContainersCommand.CommandOptionList: returns {names}");
         }
+
+        return names;
     }
 }
 
@@ -334,14 +304,12 @@ internal class AddPrefabCommand : KyCommand
         if (args == null || args.Length < 1)
         {
             CommandUtil.Print("Usage: chestsnap_add <prefab_name>   (see chestsnap_list)");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"AddPrefabCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"AddPrefabCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         string name = CommandUtil.ResolvePrefabName(args[0]);
@@ -349,14 +317,12 @@ internal class AddPrefabCommand : KyCommand
         if (PrefabSets.Included.Contains(name))
         {
             CommandUtil.Print("'" + name + "' already gets snap points.");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"AddPrefabCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"AddPrefabCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         if (ZNetScene.instance != null && ZNetScene.instance.GetPrefab(name) == null)
@@ -380,15 +346,12 @@ internal class AddPrefabCommand : KyCommand
             ModLog.Verbose($"AddPrefabCommand.CommandOptionList: {options.Count} container prefab(s) not snapped yet");
         }
 
+        if (RuleLog.IsOn())
         {
-            List<string> returnedAt371 = options;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"AddPrefabCommand.Options: returns {returnedAt371}");
-            }
-
-            return returnedAt371;
+            ModLog.Verbose($"AddPrefabCommand.Options: returns {options}");
         }
+
+        return options;
     }
 }
 
@@ -411,14 +374,12 @@ internal class RemovePrefabCommand : KyCommand
         if (args == null || args.Length < 1)
         {
             CommandUtil.Print("Usage: chestsnap_remove <prefab_name>");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"RemovePrefabCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"RemovePrefabCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         string name = CommandUtil.ResolvePrefabName(args[0]);
@@ -435,14 +396,12 @@ internal class RemovePrefabCommand : KyCommand
                 CommandUtil.Print("'" + name + "' is not on the extra list.");
             }
 
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"RemovePrefabCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"RemovePrefabCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         ModSettings.ExtraPrefabs.Value = PrefabNames.Remove(ModSettings.ExtraPrefabs.Value, name);
@@ -462,15 +421,12 @@ internal class RemovePrefabCommand : KyCommand
             ModLog.Verbose($"RemovePrefabCommand.CommandOptionList: {options.Count} extra prefab(s)");
         }
 
+        if (RuleLog.IsOn())
         {
-            List<string> returnedAt445 = options;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"RemovePrefabCommand.Options: returns {returnedAt445}");
-            }
-
-            return returnedAt445;
+            ModLog.Verbose($"RemovePrefabCommand.Options: returns {options}");
         }
+
+        return options;
     }
 }
 
@@ -503,14 +459,12 @@ internal abstract class BoxAdjustCommand : KyCommand
                               " <prefab_name> <x> <y> <z>   (meters in the chest's own axes: +X right, +Y up, +Z " +
                               "front)");
             CommandUtil.Print(Explanation);
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"BoxAdjustCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"BoxAdjustCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         string name = CommandUtil.ResolvePrefabName(args[0]);
@@ -524,15 +478,13 @@ internal abstract class BoxAdjustCommand : KyCommand
 
     public override List<string> Options()
     {
+        List<string> names = CommandUtil.ContainerPrefabNames();
+        if (RuleLog.IsOn())
         {
-            List<string> returnedAt287 = CommandUtil.ContainerPrefabNames();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"BoxAdjustCommand.CommandOptionList: returns {returnedAt287}");
-            }
-
-            return returnedAt287;
+            ModLog.Verbose($"BoxAdjustCommand.CommandOptionList: returns {names}");
         }
+
+        return names;
     }
 }
 
@@ -598,14 +550,12 @@ internal class PointCommand : KyCommand
             CommandUtil.Print("Usage: chestsnap_point <prefab_name> <point> <x> <y> <z>");
             CommandUtil.Print(
                 "<point> is 1-14 (Q/E order) or a name such as top_front_left. See: chestsnap_info <prefab_name>");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"PointCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"PointCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         int index;
@@ -613,28 +563,24 @@ internal class PointCommand : KyCommand
         {
             CommandUtil.Print("Unknown point '" + args[1] +
                               "'. Use 1-14 or a name such as top_front_left (see chestsnap_info).");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"PointCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"PointCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         Vector3 value;
         if (!CommandUtil.TryParseVector(args, 2, out value))
         {
             CommandUtil.Print("Could not read x y z as numbers.");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"PointCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"PointCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         string name = CommandUtil.ResolvePrefabName(args[0]);
@@ -661,15 +607,13 @@ internal class PointCommand : KyCommand
 
     public override List<string> Options()
     {
+        List<string> names = CommandUtil.ContainerPrefabNames();
+        if (RuleLog.IsOn())
         {
-            List<string> returnedAt371 = CommandUtil.ContainerPrefabNames();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"PointCommand.CommandOptionList: returns {returnedAt371}");
-            }
-
-            return returnedAt371;
+            ModLog.Verbose($"PointCommand.CommandOptionList: returns {names}");
         }
+
+        return names;
     }
 }
 
@@ -692,14 +636,12 @@ internal class ResetCommand : KyCommand
         if (args == null || args.Length < 1)
         {
             CommandUtil.Print("Usage: chestsnap_reset <prefab_name> [point]");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"ResetCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"ResetCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         string name = CommandUtil.ResolvePrefabName(args[0]);
@@ -707,14 +649,12 @@ internal class ResetCommand : KyCommand
         if (SnapAdjustments.Get(name) == null)
         {
             CommandUtil.Print("'" + name + "' has no saved adjustments.");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"ResetCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"ResetCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         if (args.Length >= 2)
@@ -723,14 +663,12 @@ internal class ResetCommand : KyCommand
             if (!SnapLayout.TryFindPoint(args[1], out index))
             {
                 CommandUtil.Print("Unknown point '" + args[1] + "'. Use 1-14 or a name such as top_front_left.");
+                if (RuleLog.IsOn())
                 {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"ResetCommand.Run: returns - inputs (args={args})");
-                    }
-
-                    return;
+                    ModLog.Verbose($"ResetCommand.Run: returns - inputs (args={args})");
                 }
+
+                return;
             }
 
             int idx = index;
@@ -752,15 +690,13 @@ internal class ResetCommand : KyCommand
 
     public override List<string> Options()
     {
+        List<string> names = CommandUtil.ContainerPrefabNames();
+        if (RuleLog.IsOn())
         {
-            List<string> returnedAt430 = CommandUtil.ContainerPrefabNames();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ResetCommand.CommandOptionList: returns {returnedAt430}");
-            }
-
-            return returnedAt430;
+            ModLog.Verbose($"ResetCommand.CommandOptionList: returns {names}");
         }
+
+        return names;
     }
 }
 
@@ -785,27 +721,23 @@ internal class InfoCommand : KyCommand
         if (args == null || args.Length < 1)
         {
             CommandUtil.Print("Usage: chestsnap_info <prefab_name>");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         if (ZNetScene.instance == null)
         {
             CommandUtil.Print("Load into a world first (prefabs are not available in the main menu).");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         string typed = CommandUtil.ResolvePrefabName(args[0]);
@@ -813,14 +745,12 @@ internal class InfoCommand : KyCommand
         if (prefab == null)
         {
             CommandUtil.Print("No prefab named '" + typed + "' is loaded. Try chestsnap_list.");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         string name = prefab.name;
@@ -830,14 +760,12 @@ internal class InfoCommand : KyCommand
         if (!ChestSnapPoints.TryGetLocalBounds(prefab.transform, out bounds))
         {
             CommandUtil.Print("  No colliders or meshes found, so no snap points can be placed.");
+            if (RuleLog.IsOn())
             {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
-                }
-
-                return;
+                ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
             }
+
+            return;
         }
 
         PrefabAdjust adj = ChestSnapPoints_Adjust(name);
@@ -870,28 +798,24 @@ internal class InfoCommand : KyCommand
             ModLog.Verbose($"InfoCommand.ChestSnapPoints_Adjust(name={name})");
         }
 
+        PrefabAdjust adjust = SnapAdjustments.Get(name) ?? new PrefabAdjust();
+        if (RuleLog.IsOn())
         {
-            PrefabAdjust returnedAt499 = SnapAdjustments.Get(name) ?? new PrefabAdjust();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"InfoCommand.ChestSnapPoints_Offsets - returns {returnedAt499} (line 499)");
-            }
-
-            return returnedAt499;
+            ModLog.Verbose($"InfoCommand.ChestSnapPoints_Offsets - returns {adjust} (line 499)");
         }
+
+        return adjust;
     }
 
     public override List<string> Options()
     {
+        List<string> names = CommandUtil.ContainerPrefabNames();
+        if (RuleLog.IsOn())
         {
-            List<string> returnedAt505 = CommandUtil.ContainerPrefabNames();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"InfoCommand.CommandOptionList: returns {returnedAt505}");
-            }
-
-            return returnedAt505;
+            ModLog.Verbose($"InfoCommand.CommandOptionList: returns {names}");
         }
+
+        return names;
     }
 }
 
@@ -927,14 +851,12 @@ internal class ShowCommand : KyCommand
             else
             {
                 CommandUtil.Print("Usage: chestsnap_show [on|off]");
+                if (RuleLog.IsOn())
                 {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"ShowCommand.Run: returns - inputs (args={args})");
-                    }
-
-                    return;
+                    ModLog.Verbose($"ShowCommand.Run: returns - inputs (args={args})");
                 }
+
+                return;
             }
         }
 
@@ -944,14 +866,12 @@ internal class ShowCommand : KyCommand
 
     public override List<string> Options()
     {
+        var choices = new List<string> { "on", "off" };
+        if (RuleLog.IsOn())
         {
-            var returnedAt543 = new List<string> { "on", "off" };
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ShowCommand.CommandOptionList: returns {returnedAt543}");
-            }
-
-            return returnedAt543;
+            ModLog.Verbose($"ShowCommand.CommandOptionList: returns {choices}");
         }
+
+        return choices;
     }
 }
