@@ -32,7 +32,7 @@ internal static partial class ModTestHooks
         Player player = Player.m_localPlayer;
         if (player == null)
         {
-            throw new Exception("no local player");
+            throw new HookFailure("no local player");
         }
 
         Piece lower;
@@ -139,12 +139,12 @@ internal static partial class ModTestHooks
         Player player = Player.m_localPlayer;
         if (player == null)
         {
-            throw new Exception("no local player");
+            throw new HookFailure("no local player");
         }
 
         if (GameCamera.instance == null)
         {
-            throw new Exception("no GameCamera");
+            throw new HookFailure("no GameCamera");
         }
 
         Piece target = null;

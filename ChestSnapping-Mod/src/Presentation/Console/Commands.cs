@@ -1,5 +1,6 @@
 // Commands.cs - Shared helpers for the chestsnap_* console commands
 
+#pragma warning disable S4055 // D-030: player-facing English texts of this mod, the mod has no ResourceManager
 using System;
 using System.Collections.Generic;
 using System.Globalization;

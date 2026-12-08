@@ -1,5 +1,6 @@
 // Plugin.cs - Adds vanilla-style "snappoint" children to chests/containers so they take part in ...
 
+#pragma warning disable S4055 // D-030: player-facing English texts of this mod, the mod has no ResourceManager
 using System.IO;
 using System.Reflection;
 using BepInEx;

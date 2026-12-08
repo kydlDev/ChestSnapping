@@ -21,7 +21,7 @@ internal static partial class ModTestHooks
         GameObject p = ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(name) : null;
         if (p == null)
         {
-            throw new Exception("prefab " + name + " not found (no world loaded?)");
+            throw new HookFailure("prefab " + name + " not found (no world loaded?)");
         }
 
         return p;
@@ -108,7 +108,7 @@ internal static partial class ModTestHooks
         Bounds bounds;
         if (!ChestSnapPoints.TryGetLocalBounds(p.transform, out bounds))
         {
-            throw new Exception("no bounds on " + prefab);
+            throw new HookFailure("no bounds on " + prefab);
         }
 
         Vector3[] plain = ChestSnapPoints.ComputePositions(bounds, null);
@@ -180,7 +180,7 @@ internal static partial class ModTestHooks
         if (!ChestSnapPoints.TryGetLocalBounds(t, out now) || !ChestSnapPoints.TryGetLocalBounds(t, out on, true) ||
             !ChestSnapPoints.TryGetLocalBounds(t, out off, false))
         {
-            throw new Exception("no bounds on " + prefab);
+            throw new HookFailure("no bounds on " + prefab);
         }
 
         bool sameAsOn = (now.size - on.size).sqrMagnitude < 1e-6f;
@@ -246,7 +246,7 @@ internal static partial class ModTestHooks
         WearNTear wear = Prefab(prefab).GetComponent<WearNTear>();
         if (wear == null)
         {
-            throw new Exception("no WearNTear on " + prefab);
+            throw new HookFailure("no WearNTear on " + prefab);
         }
 
         return wear.m_supports;
@@ -282,7 +282,7 @@ internal static partial class ModTestHooks
         Player player = Player.m_localPlayer;
         if (player == null)
         {
-            throw new Exception("no local player (no world loaded?)");
+            throw new HookFailure("no local player (no world loaded?)");
         }
 
         GameObject source = Prefab(prefab);
@@ -340,7 +340,7 @@ internal static partial class ModTestHooks
     {
         if (GameCamera.instance == null)
         {
-            throw new Exception("no GameCamera");
+            throw new HookFailure("no GameCamera");
         }
 
         Piece best = null;
@@ -362,13 +362,13 @@ internal static partial class ModTestHooks
 
         if (best == null)
         {
-            throw new Exception("no placed piece " + aim + " near the player");
+            throw new HookFailure("no placed piece " + aim + " near the player");
         }
 
         Bounds bounds;
         if (!ChestSnapPoints.TryGetLocalBounds(best.transform, out bounds))
         {
-            throw new Exception("no bounds on " + aim);
+            throw new HookFailure("no bounds on " + aim);
         }
 
         Vector3 top = best.transform.TransformPoint(new Vector3(bounds.center.x, bounds.max.y, bounds.center.z));
