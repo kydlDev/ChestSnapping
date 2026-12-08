@@ -38,7 +38,7 @@ internal static class CommandUtil
             if (RuleLog.IsOn())
             {
                 ModLog.Every("CommandUtil.TryParseFloat:25", RuleLog.StatusSeconds,
-                    $"CommandUtil.TryParseFloat: returns {returnedAt25} (line 38)");
+                    $"CommandUtil.TryParseFloat: returns {returnedAt25}");
             }
 
             return returnedAt25;
@@ -59,19 +59,11 @@ internal static class CommandUtil
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CommandUtil.TryParseVector:33", RuleLog.StatusSeconds,
-                    $"CommandUtil.TryParseVector: returns false (line 59) - inputs (args={args}, start={start})");
+                ModLog.Every("CommandUtil.TryParseVector:62", RuleLog.StatusSeconds,
+                    $"CommandUtil.TryParseVector: returns false - inputs (args={args}, start={start})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("CommandUtil.TryParseVector:62", RuleLog.StatusSeconds,
-                        $"CommandUtil.TryParseVector: returns false (line 62) - inputs (args={args}, start={start})");
-                }
-
-                return false;
-            }
+            return false;
         }
 
         float x, y, z;
@@ -81,38 +73,22 @@ internal static class CommandUtil
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CommandUtil.TryParseVector:39", RuleLog.StatusSeconds,
-                    $"CommandUtil.TryParseVector: returns false (line 73) - inputs (args={args}, start={start})");
+                ModLog.Every("CommandUtil.TryParseVector:76", RuleLog.StatusSeconds,
+                    $"CommandUtil.TryParseVector: returns false - inputs (args={args}, start={start})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("CommandUtil.TryParseVector:76", RuleLog.StatusSeconds,
-                        $"CommandUtil.TryParseVector: returns false (line 76) - inputs (args={args}, start={start})");
-                }
-
-                return false;
-            }
+            return false;
         }
 
         v = new Vector3(x, y, z);
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CommandUtil.TryParseVector:42", RuleLog.StatusSeconds,
-                    $"CommandUtil.TryParseVector: returns true (line 84) - inputs (args={args}, start={start})");
+                ModLog.Every("CommandUtil.TryParseVector:87", RuleLog.StatusSeconds,
+                    $"CommandUtil.TryParseVector: returns true - inputs (args={args}, start={start})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("CommandUtil.TryParseVector:87", RuleLog.StatusSeconds,
-                        $"CommandUtil.TryParseVector: returns true (line 87) - inputs (args={args}, start={start})");
-                }
-
-                return true;
-            }
+            return true;
         }
     }
 
@@ -128,7 +104,7 @@ internal static class CommandUtil
                                   SnapAdjustText.Num(v.z) + ")";
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"CommandUtil.Fmt: returns {returnedAt48} (line 103)");
+                ModLog.Verbose($"CommandUtil.Fmt: returns {returnedAt48}");
             }
 
             return returnedAt48;
@@ -154,7 +130,7 @@ internal static class CommandUtil
                     string returnedAt61 = p.name;
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Verbose($"CommandUtil.ResolvePrefabName: returns {returnedAt61} (line 129)");
+                        ModLog.Verbose($"CommandUtil.ResolvePrefabName: returns {returnedAt61}");
                     }
 
                     return returnedAt61;
@@ -166,7 +142,7 @@ internal static class CommandUtil
             string returnedAt64 = typed;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"CommandUtil.ResolvePrefabName: returns {returnedAt64} (line 141)");
+                ModLog.Verbose($"CommandUtil.ResolvePrefabName: returns {returnedAt64}");
             }
 
             return returnedAt64;
@@ -181,7 +157,7 @@ internal static class CommandUtil
             var returnedAt71 = new List<string>();
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"CommandUtil.ContainerPrefabNames: returns {returnedAt71} (line 156)");
+                ModLog.Verbose($"CommandUtil.ContainerPrefabNames: returns {returnedAt71}");
             }
 
             return returnedAt71;
@@ -235,17 +211,10 @@ internal static class CommandUtil
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"CommandUtil.NoteIfInactive: returns (line 202) - inputs (name={name})");
+                    ModLog.Verbose($"CommandUtil.NoteIfInactive: returns - inputs (name={name})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"CommandUtil.NoteIfInactive: returns (line 205) - inputs (name={name})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -279,17 +248,10 @@ internal class ListContainersCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"ListContainersCommand.Run: returns (line 239) - inputs (args={args})");
+                    ModLog.Verbose($"ListContainersCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"ListContainersCommand.Run: returns (line 242) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -344,7 +306,7 @@ internal class ListContainersCommand : KyCommand
             List<string> returnedAt155 = CommandUtil.ContainerPrefabNames();
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"ListContainersCommand.CommandOptionList: returns {returnedAt155} (line 297)");
+                ModLog.Verbose($"ListContainersCommand.CommandOptionList: returns {returnedAt155}");
             }
 
             return returnedAt155;
@@ -375,17 +337,10 @@ internal class AddPrefabCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"AddPrefabCommand.Run: returns (line 328) - inputs (args={args})");
+                    ModLog.Verbose($"AddPrefabCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"AddPrefabCommand.Run: returns (line 331) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -397,17 +352,10 @@ internal class AddPrefabCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"AddPrefabCommand.Run: returns (line 343) - inputs (args={args})");
+                    ModLog.Verbose($"AddPrefabCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"AddPrefabCommand.Run: returns (line 346) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -436,7 +384,7 @@ internal class AddPrefabCommand : KyCommand
             List<string> returnedAt371 = options;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"AddPrefabCommand.Options: returns {returnedAt371} (line 371)");
+                ModLog.Verbose($"AddPrefabCommand.Options: returns {returnedAt371}");
             }
 
             return returnedAt371;
@@ -466,17 +414,10 @@ internal class RemovePrefabCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"RemovePrefabCommand.Run: returns (line 397) - inputs (args={args})");
+                    ModLog.Verbose($"RemovePrefabCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"RemovePrefabCommand.Run: returns (line 400) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -497,17 +438,10 @@ internal class RemovePrefabCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"RemovePrefabCommand.Run: returns (line 421) - inputs (args={args})");
+                    ModLog.Verbose($"RemovePrefabCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"RemovePrefabCommand.Run: returns (line 424) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -532,7 +466,7 @@ internal class RemovePrefabCommand : KyCommand
             List<string> returnedAt445 = options;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"RemovePrefabCommand.Options: returns {returnedAt445} (line 445)");
+                ModLog.Verbose($"RemovePrefabCommand.Options: returns {returnedAt445}");
             }
 
             return returnedAt445;
@@ -572,17 +506,10 @@ internal abstract class BoxAdjustCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"BoxAdjustCommand.Run: returns (line 481) - inputs (args={args})");
+                    ModLog.Verbose($"BoxAdjustCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"BoxAdjustCommand.Run: returns (line 484) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -601,7 +528,7 @@ internal abstract class BoxAdjustCommand : KyCommand
             List<string> returnedAt287 = CommandUtil.ContainerPrefabNames();
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"BoxAdjustCommand.CommandOptionList: returns {returnedAt287} (line 503)");
+                ModLog.Verbose($"BoxAdjustCommand.CommandOptionList: returns {returnedAt287}");
             }
 
             return returnedAt287;
@@ -674,17 +601,10 @@ internal class PointCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"PointCommand.Run: returns (line 568) - inputs (args={args})");
+                    ModLog.Verbose($"PointCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"PointCommand.Run: returns (line 571) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -696,17 +616,10 @@ internal class PointCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"PointCommand.Run: returns (line 583) - inputs (args={args})");
+                    ModLog.Verbose($"PointCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"PointCommand.Run: returns (line 586) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -717,17 +630,10 @@ internal class PointCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"PointCommand.Run: returns (line 597) - inputs (args={args})");
+                    ModLog.Verbose($"PointCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"PointCommand.Run: returns (line 600) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -759,7 +665,7 @@ internal class PointCommand : KyCommand
             List<string> returnedAt371 = CommandUtil.ContainerPrefabNames();
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"PointCommand.CommandOptionList: returns {returnedAt371} (line 632)");
+                ModLog.Verbose($"PointCommand.CommandOptionList: returns {returnedAt371}");
             }
 
             return returnedAt371;
@@ -789,17 +695,10 @@ internal class ResetCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"ResetCommand.Run: returns (line 662) - inputs (args={args})");
+                    ModLog.Verbose($"ResetCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"ResetCommand.Run: returns (line 665) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -811,17 +710,10 @@ internal class ResetCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"ResetCommand.Run: returns (line 677) - inputs (args={args})");
+                    ModLog.Verbose($"ResetCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"ResetCommand.Run: returns (line 680) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -834,17 +726,10 @@ internal class ResetCommand : KyCommand
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Verbose($"ResetCommand.Run: returns (line 693) - inputs (args={args})");
+                        ModLog.Verbose($"ResetCommand.Run: returns - inputs (args={args})");
                     }
 
-                    {
-                        if (RuleLog.IsOn())
-                        {
-                            ModLog.Verbose($"ResetCommand.Run: returns (line 696) - inputs (args={args})");
-                        }
-
-                        return;
-                    }
+                    return;
                 }
             }
 
@@ -871,7 +756,7 @@ internal class ResetCommand : KyCommand
             List<string> returnedAt430 = CommandUtil.ContainerPrefabNames();
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"ResetCommand.CommandOptionList: returns {returnedAt430} (line 723)");
+                ModLog.Verbose($"ResetCommand.CommandOptionList: returns {returnedAt430}");
             }
 
             return returnedAt430;
@@ -903,17 +788,10 @@ internal class InfoCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"InfoCommand.Run: returns (line 755) - inputs (args={args})");
+                    ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"InfoCommand.Run: returns (line 758) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -923,17 +801,10 @@ internal class InfoCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"InfoCommand.Run: returns (line 768) - inputs (args={args})");
+                    ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"InfoCommand.Run: returns (line 771) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -945,17 +816,10 @@ internal class InfoCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"InfoCommand.Run: returns (line 783) - inputs (args={args})");
+                    ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"InfoCommand.Run: returns (line 786) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -969,17 +833,10 @@ internal class InfoCommand : KyCommand
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"InfoCommand.Run: returns (line 800) - inputs (args={args})");
+                    ModLog.Verbose($"InfoCommand.Run: returns - inputs (args={args})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose($"InfoCommand.Run: returns (line 803) - inputs (args={args})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -1030,7 +887,7 @@ internal class InfoCommand : KyCommand
             List<string> returnedAt505 = CommandUtil.ContainerPrefabNames();
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"InfoCommand.CommandOptionList: returns {returnedAt505} (line 854)");
+                ModLog.Verbose($"InfoCommand.CommandOptionList: returns {returnedAt505}");
             }
 
             return returnedAt505;
@@ -1073,17 +930,10 @@ internal class ShowCommand : KyCommand
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Verbose($"ShowCommand.Run: returns (line 897) - inputs (args={args})");
+                        ModLog.Verbose($"ShowCommand.Run: returns - inputs (args={args})");
                     }
 
-                    {
-                        if (RuleLog.IsOn())
-                        {
-                            ModLog.Verbose($"ShowCommand.Run: returns (line 900) - inputs (args={args})");
-                        }
-
-                        return;
-                    }
+                    return;
                 }
             }
         }
@@ -1098,7 +948,7 @@ internal class ShowCommand : KyCommand
             var returnedAt543 = new List<string> { "on", "off" };
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"ShowCommand.CommandOptionList: returns {returnedAt543} (line 915)");
+                ModLog.Verbose($"ShowCommand.CommandOptionList: returns {returnedAt543}");
             }
 
             return returnedAt543;

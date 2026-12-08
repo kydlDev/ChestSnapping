@@ -90,7 +90,7 @@ internal static class SnapAdjustments
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapAdjustments.Names:88", RuleLog.StatusSeconds,
-                    $"SnapAdjustments.Names: returns {returnedAt88.Count} prefab(s) (line 90)");
+                    $"SnapAdjustments.Names: returns {returnedAt88.Count} prefab(s)");
             }
 
             return returnedAt88;
@@ -115,7 +115,7 @@ internal static class SnapAdjustments
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"SnapAdjustments.EntryCount: returns {returnedAt104} entries for '{prefab}' (line 115)");
+                    $"SnapAdjustments.EntryCount: returns {returnedAt104} entries for '{prefab}'");
             }
 
             return returnedAt104;
@@ -138,7 +138,7 @@ internal static class SnapAdjustments
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapAdjustments.Active:96", RuleLog.StatusSeconds,
-                    $"SnapAdjustments.Active: returns {returnedAt96} (line 138)");
+                    $"SnapAdjustments.Active: returns {returnedAt96}");
             }
 
             return returnedAt96;
@@ -162,7 +162,7 @@ internal static class SnapAdjustments
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapAdjustments.VisibleBoundsOf:110", RuleLog.StatusSeconds,
-                    $"SnapAdjustments.VisibleBoundsOf: returns {returnedAt110} for '{prefab}' (line 161)");
+                    $"SnapAdjustments.VisibleBoundsOf: returns {returnedAt110} for '{prefab}'");
             }
 
             return returnedAt110;
@@ -202,7 +202,7 @@ internal static class SnapAdjustments
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"SnapAdjustments.SetVisibleBounds: returns {returnedAt125} for '{prefab}' set to {on} (line 201)");
+                    $"SnapAdjustments.SetVisibleBounds: returns {returnedAt125} for '{prefab}' set to {on}");
             }
 
             return returnedAt125;
@@ -228,7 +228,7 @@ internal static class SnapAdjustments
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapAdjustments.VisibleBoundsOn:124", RuleLog.StatusSeconds,
-                    $"SnapAdjustments.VisibleBoundsOn: returns {returnedAt124} for '{prefab}' (line 226)");
+                    $"SnapAdjustments.VisibleBoundsOn: returns {returnedAt124} for '{prefab}'");
             }
 
             return returnedAt124;
@@ -253,7 +253,7 @@ internal static class SnapAdjustments
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapAdjustments.Get:250", RuleLog.StatusSeconds,
-                    $"SnapAdjustments.Get: returns {returnedAt105} (line 250)");
+                    $"SnapAdjustments.Get: returns {returnedAt105}");
             }
 
             return returnedAt105;
@@ -292,7 +292,7 @@ internal static class SnapAdjustments
             bool returnedAt123 = Bound.ContainsKey(prefab.Trim());
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SnapAdjustments.Add: returns {returnedAt123} for '{prefab.Trim()}' (line 289)");
+                ModLog.Verbose($"SnapAdjustments.Add: returns {returnedAt123} for '{prefab.Trim()}'");
             }
 
             return returnedAt123;
@@ -315,7 +315,7 @@ internal static class SnapAdjustments
             bool returnedAt134 = was;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SnapAdjustments.Remove: returns {returnedAt134} for '{prefab}' (line 312)");
+                ModLog.Verbose($"SnapAdjustments.Remove: returns {returnedAt134} for '{prefab}'");
             }
 
             return returnedAt134;
@@ -340,18 +340,10 @@ internal static class SnapAdjustments
                 if (RuleLog.IsOn())
                 {
                     ModLog.Verbose(
-                        $"SnapAdjustments.Edit: returns (line 337) - '{prefab}' is not a usable prefab name");
+                        $"SnapAdjustments.Edit: returns - inputs (prefab={prefab}, change={change})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Verbose(
-                            $"SnapAdjustments.Edit: returns (line 340) - inputs (prefab={prefab}, change={change})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -419,7 +411,7 @@ internal static class SnapAdjustments
             float returnedAt187 = r == 0f ? 0f : r;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SnapAdjustments.Clean: returns {returnedAt187} for {f} (line 408)");
+                ModLog.Verbose($"SnapAdjustments.Clean: returns {returnedAt187} for {f}");
             }
 
             return returnedAt187;
@@ -455,20 +447,12 @@ internal static class SnapAdjustments
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapAdjustments.Ensure:203", RuleLog.StatusSeconds,
-                        $"SnapAdjustments.Ensure: returns - config bound {_config != null}, stale {_stale} (line 444)");
+                    ModLog.Every("SnapAdjustments.Ensure:447", RuleLog.StatusSeconds,
+                        $"SnapAdjustments.Ensure: returns - config bound {_config != null}, stale {_stale} (line " +
+                        $"447)");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Every("SnapAdjustments.Ensure:447", RuleLog.StatusSeconds,
-                            $"SnapAdjustments.Ensure: returns - config bound {_config != null}, stale {_stale} (line " +
-                            $"447)");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -551,7 +535,7 @@ internal static class SnapAdjustments
             var returnedAt1 = new ConfigurationManagerAttributes { Order = 1000 - n };
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SnapAdjustments.OrderOf: returns order {returnedAt1.Order} for entry {n} (line 530)");
+                ModLog.Verbose($"SnapAdjustments.OrderOf: returns order {returnedAt1.Order} for entry {n}");
             }
 
             return returnedAt1;

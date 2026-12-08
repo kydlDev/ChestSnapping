@@ -29,7 +29,7 @@ internal static class StackingPatch
             if (RuleLog.IsOn())
             {
                 ModLog.Every("StackingPatch.Prefix:23", RuleLog.StatusSeconds,
-                    $"StackingPatch.Prefix: returns (line 30) - inputs (___m_placementGhost={___m_placementGhost}, " +
+                    $"StackingPatch.Prefix: returns - inputs (___m_placementGhost={___m_placementGhost}, " +
                     $"___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})");
             }
 
@@ -42,7 +42,7 @@ internal static class StackingPatch
             if (RuleLog.IsOn())
             {
                 ModLog.Every("StackingPatch.Prefix:26", RuleLog.StatusSeconds,
-                    $"StackingPatch.Prefix: returns (line 43) - inputs (___m_placementGhost={___m_placementGhost}, " +
+                    $"StackingPatch.Prefix: returns - inputs (___m_placementGhost={___m_placementGhost}, " +
                     $"___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})");
             }
 
@@ -55,7 +55,7 @@ internal static class StackingPatch
             if (RuleLog.IsOn())
             {
                 ModLog.Every("StackingPatch.Prefix:29", RuleLog.StatusSeconds,
-                    $"StackingPatch.Prefix: returns (line 56) - inputs (___m_placementGhost={___m_placementGhost}, " +
+                    $"StackingPatch.Prefix: returns - inputs (___m_placementGhost={___m_placementGhost}, " +
                     $"___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})");
             }
 
@@ -89,7 +89,7 @@ internal static class StackingPatch
             if (RuleLog.IsOn())
             {
                 ModLog.Every("StackingPatch.Prefix:50", RuleLog.StatusSeconds,
-                    $"StackingPatch.Prefix: returns (line 90) - inputs (___m_placementGhost={___m_placementGhost}, " +
+                    $"StackingPatch.Prefix: returns - inputs (___m_placementGhost={___m_placementGhost}, " +
                     $"___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})");
             }
 
@@ -118,17 +118,10 @@ internal static class StackingPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"StackingPatch.Finalizer: returns (line 119) - inputs (__state={__state})");
+                ModLog.Verbose($"StackingPatch.Finalizer: returns - inputs (__state={__state})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"StackingPatch.Finalizer: returns (line 122) - inputs (__state={__state})");
-                }
-
-                return;
-            }
+            return;
         }
 
         __state.Wear.m_supports = false;
@@ -157,14 +150,14 @@ internal static class StackingPatch
             if (RuleLog.IsOn())
             {
                 ModLog.Every("State.Decide:84", RuleLog.StatusSeconds,
-                    $"State.Decide: returns null (line 151) - inputs (ghost={ghost}, hitPiece={hitPiece})");
+                    $"State.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
                     ModLog.Verbose(
-                        $"StackingPatch.Decide: returns null (line 154) - inputs (ghost={ghost}, hitPiece={hitPiece})");
+                        $"StackingPatch.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
                 }
 
                 return null;
@@ -177,14 +170,14 @@ internal static class StackingPatch
             if (RuleLog.IsOn())
             {
                 ModLog.Every("State.Decide:87", RuleLog.StatusSeconds,
-                    $"State.Decide: returns null (line 163) - inputs (ghost={ghost}, hitPiece={hitPiece})");
+                    $"State.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
                     ModLog.Verbose(
-                        $"StackingPatch.Decide: returns null (line 166) - inputs (ghost={ghost}, hitPiece={hitPiece})");
+                        $"StackingPatch.Decide: returns null - inputs (ghost={ghost}, hitPiece={hitPiece})");
                 }
 
                 return null;
@@ -198,7 +191,7 @@ internal static class StackingPatch
             if (RuleLog.IsOn())
             {
                 ModLog.Every("State.Decide:175", RuleLog.StatusSeconds,
-                    $"State.Decide: returns {returnedAt90} (line 175)");
+                    $"State.Decide: returns {returnedAt90}");
             }
 
             return returnedAt90;

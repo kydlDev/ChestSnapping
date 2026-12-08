@@ -23,40 +23,24 @@ internal static class SnapAlignPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAlignPatch.Postfix:19", RuleLog.StatusSeconds,
-                    $"SnapAlignPatch.Postfix: returns (line 25) - inputs (__result={__result}, ghost={ghost}, b={b})");
+                ModLog.Every("SnapAlignPatch.Postfix:28", RuleLog.StatusSeconds,
+                    $"SnapAlignPatch.Postfix: returns - inputs (__result={__result}, ghost={ghost}, " +
+                    $"b={b})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapAlignPatch.Postfix:28", RuleLog.StatusSeconds,
-                        $"SnapAlignPatch.Postfix: returns (line 28) - inputs (__result={__result}, ghost={ghost}, " +
-                        $"b={b})");
-                }
-
-                return;
-            }
+            return;
         }
 
         if (!ChestSnapPoints.IsChest(ghost.gameObject))
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAlignPatch.Postfix:20", RuleLog.StatusSeconds,
-                    $"SnapAlignPatch.Postfix: returns (line 36) - inputs (__result={__result}, ghost={ghost}, b={b})");
+                ModLog.Every("SnapAlignPatch.Postfix:39", RuleLog.StatusSeconds,
+                    $"SnapAlignPatch.Postfix: returns - inputs (__result={__result}, ghost={ghost}, " +
+                    $"b={b})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapAlignPatch.Postfix:39", RuleLog.StatusSeconds,
-                        $"SnapAlignPatch.Postfix: returns (line 39) - inputs (__result={__result}, ghost={ghost}, " +
-                        $"b={b})");
-                }
-
-                return;
-            }
+            return;
         }
 
         Piece target = b.GetComponentInParent<Piece>();
@@ -64,20 +48,12 @@ internal static class SnapAlignPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAlignPatch.Postfix:23", RuleLog.StatusSeconds,
-                    $"SnapAlignPatch.Postfix: returns (line 48) - inputs (__result={__result}, ghost={ghost}, b={b})");
+                ModLog.Every("SnapAlignPatch.Postfix:51", RuleLog.StatusSeconds,
+                    $"SnapAlignPatch.Postfix: returns - inputs (__result={__result}, ghost={ghost}, " +
+                    $"b={b})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapAlignPatch.Postfix:51", RuleLog.StatusSeconds,
-                        $"SnapAlignPatch.Postfix: returns (line 51) - inputs (__result={__result}, ghost={ghost}, " +
-                        $"b={b})");
-                }
-
-                return;
-            }
+            return;
         }
 
         float before = ghost.eulerAngles.y;
@@ -86,20 +62,12 @@ internal static class SnapAlignPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAlignPatch.Postfix:27", RuleLog.StatusSeconds,
-                    $"SnapAlignPatch.Postfix: returns (line 61) - inputs (__result={__result}, ghost={ghost}, b={b})");
+                ModLog.Every("SnapAlignPatch.Postfix:64", RuleLog.StatusSeconds,
+                    $"SnapAlignPatch.Postfix: returns - inputs (__result={__result}, ghost={ghost}, " +
+                    $"b={b})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapAlignPatch.Postfix:64", RuleLog.StatusSeconds,
-                        $"SnapAlignPatch.Postfix: returns (line 64) - inputs (__result={__result}, ghost={ghost}, " +
-                        $"b={b})");
-                }
-
-                return;
-            }
+            return;
         }
 
         ghost.rotation = Quaternion.Euler(0f, yaw, 0f);

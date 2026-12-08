@@ -30,7 +30,7 @@ internal sealed class StackingFeature : IFeature
             bool returnedAt23 = ModSettings.StackingOn;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"StackingFeature.IsEnabled: returns {returnedAt23} (line 23)");
+                ModLog.Verbose($"StackingFeature.IsEnabled: returns {returnedAt23}");
             }
 
             return returnedAt23;

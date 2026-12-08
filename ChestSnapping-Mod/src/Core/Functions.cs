@@ -24,7 +24,7 @@ internal static class Functions
             bool returnedAt14 = enableAll && own;
             if (RuleLog.IsOn())
             {
-                RuleLog.Verbose($"Functions.IsOn: returns {returnedAt14} (line 25)");
+                RuleLog.Verbose($"Functions.IsOn: returns {returnedAt14}");
             }
 
             return returnedAt14;

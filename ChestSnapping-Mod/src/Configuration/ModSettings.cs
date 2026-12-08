@@ -81,7 +81,7 @@ internal static class ModSettings
                     bool returnedAt61 = b;
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Verbose($"ModSettings.Old: returns {returnedAt61} (line 78)");
+                        ModLog.Verbose($"ModSettings.Old: returns {returnedAt61}");
                     }
 
                     return returnedAt61;
@@ -92,18 +92,11 @@ internal static class ModSettings
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"ModSettings.Old: returns true (line 89) - inputs (c={c})");
+                ModLog.Every("ModSettings.Old:92", RuleLog.StatusSeconds,
+                    $"ModSettings.Old: returns true - inputs (c={c})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("ModSettings.Old:92", RuleLog.StatusSeconds,
-                        $"ModSettings.Old: returns true (line 92) - inputs (c={c})");
-                }
-
-                return true;
-            }
+            return true;
         }
     }
 

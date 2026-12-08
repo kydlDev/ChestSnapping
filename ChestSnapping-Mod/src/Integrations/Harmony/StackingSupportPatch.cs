@@ -64,42 +64,24 @@ internal static class StackingSupportPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("StackingSupportPatch.Supports:50", RuleLog.StatusSeconds,
-                    $"StackingSupportPatch.Supports: returns true (line 66) - inputs (neighbour={neighbour}, " +
+                ModLog.Every("StackingSupportPatch.Supports:70", RuleLog.StatusSeconds,
+                    $"StackingSupportPatch.Supports: returns true - inputs (neighbour={neighbour}, " +
                     $"self={self})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("StackingSupportPatch.Supports:70", RuleLog.StatusSeconds,
-                        $"StackingSupportPatch.Supports: returns true (line 70) - inputs (neighbour={neighbour}, " +
-                        $"self={self})");
-                }
-
-                return true;
-            }
+            return true;
         }
 
         if (!ModSettings.StackingOn || self == null)
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("StackingSupportPatch.Supports:51", RuleLog.StatusSeconds,
-                    $"StackingSupportPatch.Supports: returns false (line 78) - inputs (neighbour={neighbour}, " +
+                ModLog.Every("StackingSupportPatch.Supports:82", RuleLog.StatusSeconds,
+                    $"StackingSupportPatch.Supports: returns false - inputs (neighbour={neighbour}, " +
                     $"self={self})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("StackingSupportPatch.Supports:82", RuleLog.StatusSeconds,
-                        $"StackingSupportPatch.Supports: returns false (line 82) - inputs (neighbour={neighbour}, " +
-                        $"self={self})");
-                }
-
-                return false;
-            }
+            return false;
         }
 
         {
@@ -108,7 +90,7 @@ internal static class StackingSupportPatch
             if (RuleLog.IsOn())
             {
                 ModLog.Every("StackingSupportPatch.Supports:53", RuleLog.StatusSeconds,
-                    $"StackingSupportPatch.Supports: returns {returnedAt53} (line 91)");
+                    $"StackingSupportPatch.Supports: returns {returnedAt53}");
             }
 
             return returnedAt53;

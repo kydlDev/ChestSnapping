@@ -65,7 +65,7 @@ internal static class SnapLayout
             SnapDef[] returnedAt63 = list.ToArray();
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SnapLayout.Build: returns {returnedAt63} (line 66)");
+                ModLog.Verbose($"SnapLayout.Build: returns {returnedAt63}");
             }
 
             return returnedAt63;
@@ -104,7 +104,7 @@ internal static class SnapLayout
                 if (RuleLog.IsOn())
                 {
                     ModLog.Every("SnapLayout.IndexOfObjectName:83", RuleLog.StatusSeconds,
-                        $"SnapLayout.IndexOfObjectName: returns {returnedAt83} (line 104)");
+                        $"SnapLayout.IndexOfObjectName: returns {returnedAt83}");
                 }
 
                 return returnedAt83;
@@ -114,19 +114,11 @@ internal static class SnapLayout
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapLayout.IndexOfObjectName:84", RuleLog.StatusSeconds,
-                    $"SnapLayout.IndexOfObjectName: returns -1 (line 115) - inputs (objectName={objectName})");
+                ModLog.Every("SnapLayout.IndexOfObjectName:118", RuleLog.StatusSeconds,
+                    $"SnapLayout.IndexOfObjectName: returns -1 - inputs (objectName={objectName})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapLayout.IndexOfObjectName:118", RuleLog.StatusSeconds,
-                        $"SnapLayout.IndexOfObjectName: returns -1 (line 118) - inputs (objectName={objectName})");
-                }
-
-                return -1;
-            }
+            return -1;
         }
     }
 
@@ -146,19 +138,11 @@ internal static class SnapLayout
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapLayout.TryFindPoint:95", RuleLog.StatusSeconds,
-                    $"SnapLayout.TryFindPoint: returns false (line 139) - inputs (key={key})");
+                ModLog.Every("SnapLayout.TryFindPoint:142", RuleLog.StatusSeconds,
+                    $"SnapLayout.TryFindPoint: returns false - inputs (key={key})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapLayout.TryFindPoint:142", RuleLog.StatusSeconds,
-                        $"SnapLayout.TryFindPoint: returns false (line 142) - inputs (key={key})");
-                }
-
-                return false;
-            }
+            return false;
         }
 
         string k = key.Trim();
@@ -171,38 +155,22 @@ internal static class SnapLayout
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapLayout.TryFindPoint:103", RuleLog.StatusSeconds,
-                        $"SnapLayout.TryFindPoint: returns false (line 156) - inputs (key={key})");
+                    ModLog.Every("SnapLayout.TryFindPoint:159", RuleLog.StatusSeconds,
+                        $"SnapLayout.TryFindPoint: returns false - inputs (key={key})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Every("SnapLayout.TryFindPoint:159", RuleLog.StatusSeconds,
-                            $"SnapLayout.TryFindPoint: returns false (line 159) - inputs (key={key})");
-                    }
-
-                    return false;
-                }
+                return false;
             }
 
             index = number - 1;
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapLayout.TryFindPoint:105", RuleLog.StatusSeconds,
-                        $"SnapLayout.TryFindPoint: returns true (line 167) - inputs (key={key})");
+                    ModLog.Every("SnapLayout.TryFindPoint:170", RuleLog.StatusSeconds,
+                        $"SnapLayout.TryFindPoint: returns true - inputs (key={key})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Every("SnapLayout.TryFindPoint:170", RuleLog.StatusSeconds,
-                            $"SnapLayout.TryFindPoint: returns true (line 170) - inputs (key={key})");
-                    }
-
-                    return true;
-                }
+                return true;
             }
         }
 
@@ -215,19 +183,11 @@ internal static class SnapLayout
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("SnapLayout.TryFindPoint:114", RuleLog.StatusSeconds,
-                            $"SnapLayout.TryFindPoint: returns true (line 184) - inputs (key={key})");
+                        ModLog.Every("SnapLayout.TryFindPoint:187", RuleLog.StatusSeconds,
+                            $"SnapLayout.TryFindPoint: returns true - inputs (key={key})");
                     }
 
-                    {
-                        if (RuleLog.IsOn())
-                        {
-                            ModLog.Every("SnapLayout.TryFindPoint:187", RuleLog.StatusSeconds,
-                                $"SnapLayout.TryFindPoint: returns true (line 187) - inputs (key={key})");
-                        }
-
-                        return true;
-                    }
+                    return true;
                 }
             }
         }
@@ -235,19 +195,11 @@ internal static class SnapLayout
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapLayout.TryFindPoint:118", RuleLog.StatusSeconds,
-                    $"SnapLayout.TryFindPoint: returns false (line 196) - inputs (key={key})");
+                ModLog.Every("SnapLayout.TryFindPoint:199", RuleLog.StatusSeconds,
+                    $"SnapLayout.TryFindPoint: returns false - inputs (key={key})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapLayout.TryFindPoint:199", RuleLog.StatusSeconds,
-                        $"SnapLayout.TryFindPoint: returns false (line 199) - inputs (key={key})");
-                }
-
-                return false;
-            }
+            return false;
         }
     }
 }

@@ -43,7 +43,7 @@ internal static class AdjustmentKeys
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("AdjustmentKeys.SectionOf:34", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.SectionOf: returns {returnedAt34} (line 43)");
+                    $"AdjustmentKeys.SectionOf: returns {returnedAt34}");
             }
 
             return returnedAt34;
@@ -69,7 +69,7 @@ internal static class AdjustmentKeys
                 if (RuleLog.IsOn())
                 {
                     RuleLog.Every("AdjustmentKeys.PrefabOf:45", RuleLog.StatusSeconds,
-                        $"AdjustmentKeys.PrefabOf: returns null - '{section}' is not an adjustment section (line 68)");
+                        $"AdjustmentKeys.PrefabOf: returns null - '{section}' is not an adjustment section");
                 }
 
                 return returnedAt45;
@@ -81,7 +81,7 @@ internal static class AdjustmentKeys
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("AdjustmentKeys.PrefabOf:48", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.PrefabOf: returns {returnedAt48} (line 80)");
+                    $"AdjustmentKeys.PrefabOf: returns {returnedAt48}");
             }
 
             return returnedAt48;
@@ -105,7 +105,7 @@ internal static class AdjustmentKeys
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("AdjustmentKeys.AxisKey:58", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.AxisKey: returns {returnedAt58} (line 103)");
+                    $"AdjustmentKeys.AxisKey: returns {returnedAt58}");
             }
 
             return returnedAt58;
@@ -131,7 +131,7 @@ internal static class AdjustmentKeys
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("AdjustmentKeys.PointKey:68", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.PointKey: returns {returnedAt68} (line 129)");
+                    $"AdjustmentKeys.PointKey: returns {returnedAt68}");
             }
 
             return returnedAt68;
@@ -200,7 +200,7 @@ internal static class AdjustmentKeys
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("AdjustmentKeys.ParseList:101", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.ParseList: returns {returnedAt101.Count} name(s): {listed} (line 197)");
+                    $"AdjustmentKeys.ParseList: returns {returnedAt101.Count} name(s): {listed}");
             }
 
             return returnedAt101;
@@ -222,7 +222,7 @@ internal static class AdjustmentKeys
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("AdjustmentKeys.JoinList:111", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.JoinList: returns '{returnedAt111}' (line 219)");
+                    $"AdjustmentKeys.JoinList: returns '{returnedAt111}'");
             }
 
             return returnedAt111;
@@ -255,7 +255,7 @@ internal static class AdjustmentKeys
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("AdjustmentKeys.AddName:125", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.AddName: returns '{returnedAt125}' after adding '{n}' (line 251)");
+                    $"AdjustmentKeys.AddName: returns '{returnedAt125}' after adding '{n}'");
             }
 
             return returnedAt125;
@@ -281,7 +281,7 @@ internal static class AdjustmentKeys
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("AdjustmentKeys.RemoveName:138", RuleLog.StatusSeconds,
-                    $"AdjustmentKeys.RemoveName: returns '{returnedAt138}' after removing '{name}' (line 276)");
+                    $"AdjustmentKeys.RemoveName: returns '{returnedAt138}' after removing '{name}'");
             }
 
             return returnedAt138;

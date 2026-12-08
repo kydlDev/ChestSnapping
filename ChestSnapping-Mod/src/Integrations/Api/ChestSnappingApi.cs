@@ -37,18 +37,10 @@ public static class ChestSnappingApi
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"ChestSnappingApi.RegisterChest: returns false (line 38) - inputs (prefabName={prefabName})");
+                    $"ChestSnappingApi.RegisterChest: returns false - inputs (prefabName={prefabName})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"ChestSnappingApi.RegisterChest: returns false (line 41) - inputs (prefabName={prefabName})");
-                }
-
-                return false;
-            }
+            return false;
         }
 
         string name = prefabName.Trim();
@@ -79,18 +71,10 @@ public static class ChestSnappingApi
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"ChestSnappingApi.UnregisterChest: returns true (line 72) - inputs (prefabName={prefabName})");
+                    $"ChestSnappingApi.UnregisterChest: returns true - inputs (prefabName={prefabName})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose(
-                        $"ChestSnappingApi.UnregisterChest: returns true (line 75) - inputs (prefabName={prefabName})");
-                }
-
-                return true;
-            }
+            return true;
         }
 
         string name = prefabName.Trim();
@@ -126,7 +110,7 @@ public static class ChestSnappingApi
             if (RuleLog.IsOn())
             {
                 ModLog.Every("ChestSnappingApi.IsChest:69", RuleLog.StatusSeconds,
-                    $"ChestSnappingApi.IsChest: returns {returnedAt69} (line 111)");
+                    $"ChestSnappingApi.IsChest: returns {returnedAt69}");
             }
 
             return returnedAt69;
@@ -141,7 +125,7 @@ public static class ChestSnappingApi
             bool returnedAt77 = ModSettings.StackingOn;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"ChestSnappingApi.IsStackingOn: returns {returnedAt77} (line 126)");
+                ModLog.Verbose($"ChestSnappingApi.IsStackingOn: returns {returnedAt77}");
             }
 
             return returnedAt77;
@@ -163,7 +147,7 @@ public static class ChestSnappingApi
                 if (RuleLog.IsOn())
                 {
                     ModLog.Every("ChestSnappingApi.Contains:83", RuleLog.StatusSeconds,
-                        $"ChestSnappingApi.Contains: returns {returnedAt83} (line 147)");
+                        $"ChestSnappingApi.Contains: returns {returnedAt83}");
                 }
 
                 return returnedAt83;
@@ -183,7 +167,7 @@ public static class ChestSnappingApi
             if (RuleLog.IsOn())
             {
                 ModLog.Every("ChestSnappingApi.TakeRefreshRequest:92", RuleLog.StatusSeconds,
-                    $"ChestSnappingApi.TakeRefreshRequest: returns {returnedAt92} (line 167)");
+                    $"ChestSnappingApi.TakeRefreshRequest: returns {returnedAt92}");
             }
 
             return returnedAt92;

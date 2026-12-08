@@ -31,7 +31,7 @@ internal static class StackingRules
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("StackingRules.NeedsSupportOverride:20", RuleLog.StatusSeconds,
-                    $"StackingRules.NeedsSupportOverride: returns {returnedAt20} (line 32)");
+                    $"StackingRules.NeedsSupportOverride: returns {returnedAt20}");
             }
 
             return returnedAt20;

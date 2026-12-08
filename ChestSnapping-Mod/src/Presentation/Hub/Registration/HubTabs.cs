@@ -41,7 +41,7 @@ internal static class HubTabs
             bool returnedAt38 = tab != null && adjust;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"HubTabs.RegisterModPage: returns {returnedAt38} (line 38)");
+                ModLog.Verbose($"HubTabs.RegisterModPage: returns {returnedAt38}");
             }
 
             return returnedAt38;
@@ -56,7 +56,7 @@ internal static class HubTabs
             bool returnedAt29 = !KyHub.HasTab(Plugin.ModGuid, SettingsId);
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"HubTabs.UnregisterModPage: returns {returnedAt29} (line 49)");
+                ModLog.Verbose($"HubTabs.UnregisterModPage: returns {returnedAt29}");
             }
 
             return returnedAt29;

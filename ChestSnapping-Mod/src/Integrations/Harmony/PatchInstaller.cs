@@ -40,7 +40,7 @@ internal static class PatchInstaller
                 if (RuleLog.IsOn())
                 {
                     ModLog.Every("PatchInstaller.Apply:37", RuleLog.StatusSeconds,
-                        $"PatchInstaller.Apply: returns false (line 37) - inputs (harmony={harmony}, " +
+                        $"PatchInstaller.Apply: returns false - inputs (harmony={harmony}, " +
                         $"assembly={assembly})");
                 }
 

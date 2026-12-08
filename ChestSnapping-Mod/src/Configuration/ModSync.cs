@@ -43,7 +43,7 @@ internal static class ModSync
             ConfigEntry<T> returnedAt40 = shared;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"ModSync.Share: returns {returnedAt40} (line 40)");
+                ModLog.Verbose($"ModSync.Share: returns {returnedAt40}");
             }
 
             return returnedAt40;

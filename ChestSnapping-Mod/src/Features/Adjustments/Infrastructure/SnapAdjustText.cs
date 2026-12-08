@@ -63,7 +63,7 @@ internal static class SnapAdjustText
             Dictionary<string, PrefabAdjust> returnedAt384 = map;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SnapAdjustText.ParseLegacy: returns {returnedAt384.Count} prefab(s) (line 64)");
+                ModLog.Verbose($"SnapAdjustText.ParseLegacy: returns {returnedAt384.Count} prefab(s)");
             }
 
             return returnedAt384;
@@ -87,20 +87,12 @@ internal static class SnapAdjustText
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapAdjustText.ParseToken:399", RuleLog.StatusSeconds,
-                        $"SnapAdjustText.ParseToken: returns - '{token}' of {prefab} is not key=x,y,z (line 89)");
+                    ModLog.Every("SnapAdjustText.ParseToken:92", RuleLog.StatusSeconds,
+                        $"SnapAdjustText.ParseToken: returns - inputs (prefab={prefab}, token={token}, " +
+                        $"adj={adj})");
                 }
 
-                {
-                    if (RuleLog.IsOn())
-                    {
-                        ModLog.Every("SnapAdjustText.ParseToken:92", RuleLog.StatusSeconds,
-                            $"SnapAdjustText.ParseToken: returns (line 92) - inputs (prefab={prefab}, token={token}, " +
-                            $"adj={adj})");
-                    }
-
-                    return;
-                }
+                return;
             }
         }
 
@@ -145,20 +137,11 @@ internal static class SnapAdjustText
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAdjustText.TryParseVector:430", RuleLog.StatusSeconds,
-                    $"SnapAdjustText.TryParseVector: returns false - '{csv}' has {parts.Length} part(s), not 3 (line " +
-                    $"430)");
+                ModLog.Every("SnapAdjustText.TryParseVector:141", RuleLog.StatusSeconds,
+                    $"SnapAdjustText.TryParseVector: returns false - inputs (csv={csv})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapAdjustText.TryParseVector:141", RuleLog.StatusSeconds,
-                        $"SnapAdjustText.TryParseVector: returns false (line 141) - inputs (csv={csv})");
-                }
-
-                return false;
-            }
+            return false;
         }
 
         float x, y, z;
@@ -168,39 +151,22 @@ internal static class SnapAdjustText
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAdjustText.TryParseVector:436", RuleLog.StatusSeconds,
-                    $"SnapAdjustText.TryParseVector: returns false - '{csv}' holds a part that is not a number (line " +
-                    $"436)");
+                ModLog.Every("SnapAdjustText.TryParseVector:156", RuleLog.StatusSeconds,
+                    $"SnapAdjustText.TryParseVector: returns false - inputs (csv={csv})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapAdjustText.TryParseVector:156", RuleLog.StatusSeconds,
-                        $"SnapAdjustText.TryParseVector: returns false (line 156) - inputs (csv={csv})");
-                }
-
-                return false;
-            }
+            return false;
         }
 
         v = new Vector3(x, y, z);
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAdjustText.TryParseVector:439", RuleLog.StatusSeconds,
-                    $"SnapAdjustText.TryParseVector: returns true for '{csv}' (line 164)");
+                ModLog.Every("SnapAdjustText.TryParseVector:167", RuleLog.StatusSeconds,
+                    $"SnapAdjustText.TryParseVector: returns true - inputs (csv={csv})");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("SnapAdjustText.TryParseVector:167", RuleLog.StatusSeconds,
-                        $"SnapAdjustText.TryParseVector: returns true (line 167) - inputs (csv={csv})");
-                }
-
-                return true;
-            }
+            return true;
         }
     }
 
@@ -216,7 +182,7 @@ internal static class SnapAdjustText
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapAdjustText.TryParseFloat:445", RuleLog.StatusSeconds,
-                    $"SnapAdjustText.TryParseFloat: returns {returnedAt445} for '{s}' (line 183)");
+                    $"SnapAdjustText.TryParseFloat: returns {returnedAt445} for '{s}'");
             }
 
             return returnedAt445;
@@ -234,7 +200,7 @@ internal static class SnapAdjustText
             string returnedAt451 = Num(v.x) + "," + Num(v.y) + "," + Num(v.z);
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SnapAdjustText.Csv: returns {returnedAt451} (line 201)");
+                ModLog.Verbose($"SnapAdjustText.Csv: returns {returnedAt451}");
             }
 
             return returnedAt451;
@@ -258,7 +224,7 @@ internal static class SnapAdjustText
             string returnedAt459 = f.ToString("0.####", CultureInfo.InvariantCulture);
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SnapAdjustText.Num: returns {returnedAt459} (line 225)");
+                ModLog.Verbose($"SnapAdjustText.Num: returns {returnedAt459}");
             }
 
             return returnedAt459;

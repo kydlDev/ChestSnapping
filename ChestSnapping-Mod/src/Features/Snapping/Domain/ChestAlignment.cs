@@ -34,7 +34,7 @@ internal static class ChestAlignment
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("ChestAlignment.AlignedYaw:24", RuleLog.StatusSeconds,
-                    $"ChestAlignment.AlignedYaw: returns {returnedAt24} (line 35)");
+                    $"ChestAlignment.AlignedYaw: returns {returnedAt24}");
             }
 
             return returnedAt24;
@@ -65,7 +65,7 @@ internal static class ChestAlignment
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("ChestAlignment.Delta:65", RuleLog.StatusSeconds,
-                    $"ChestAlignment.Delta: returns {returnedAt34} (line 65)");
+                    $"ChestAlignment.Delta: returns {returnedAt34}");
             }
 
             return returnedAt34;

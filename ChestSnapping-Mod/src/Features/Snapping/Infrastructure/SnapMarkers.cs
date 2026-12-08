@@ -117,7 +117,7 @@ internal static class SnapMarkers
                 if (RuleLog.IsOn())
                 {
                     ModLog.Every("SnapMarkers.EnsureAssets:110", RuleLog.StatusSeconds,
-                        $"SnapMarkers.EnsureAssets: returns - assets made, sphere {_sphere?.name} (line 110)");
+                        $"SnapMarkers.EnsureAssets: returns - assets made, sphere {_sphere?.name}");
                 }
 
                 return;
@@ -157,7 +157,7 @@ internal static class SnapMarkers
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapMarkers.MakeMaterial:105", RuleLog.StatusSeconds,
-                    $"SnapMarkers.MakeMaterial: returns {returnedAt105} (line 146)");
+                    $"SnapMarkers.MakeMaterial: returns {returnedAt105}");
             }
 
             return returnedAt105;

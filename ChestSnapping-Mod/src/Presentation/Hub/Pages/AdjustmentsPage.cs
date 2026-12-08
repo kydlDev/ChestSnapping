@@ -67,7 +67,7 @@ internal static class AdjustmentsPage
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"AdjustmentsPage.Build: returns the page with {root.childCount} child element(s) (line 67)");
+                    $"AdjustmentsPage.Build: returns the page with {root.childCount} child element(s)");
             }
 
             return returnedAt32;
@@ -224,7 +224,7 @@ internal static class AdjustmentsPage
             VisualElement returnedAt146 = block;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"AdjustmentsPage.Block: returns the block of {name} (open {isOpen}) (line 224)");
+                ModLog.Verbose($"AdjustmentsPage.Block: returns the block of {name} (open {isOpen})");
             }
 
             return returnedAt146;
@@ -248,7 +248,7 @@ internal static class AdjustmentsPage
                 const string returnedAt156 = "no changes yet";
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Verbose($"AdjustmentsPage.Summary: returns {returnedAt156} (line 248)");
+                    ModLog.Verbose($"AdjustmentsPage.Summary: returns {returnedAt156}");
                 }
 
                 return returnedAt156;
@@ -277,7 +277,7 @@ internal static class AdjustmentsPage
             string returnedAt164 = string.Join("; ", parts.ToArray());
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"AdjustmentsPage.Summary: returns {returnedAt164} (line 277)");
+                ModLog.Verbose($"AdjustmentsPage.Summary: returns {returnedAt164}");
             }
 
             return returnedAt164;
@@ -302,7 +302,7 @@ internal static class AdjustmentsPage
             VisualElement returnedAt176 = line;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"AdjustmentsPage.Separator: returns the line (height {height}) (line 302)");
+                ModLog.Verbose($"AdjustmentsPage.Separator: returns the line (height {height})");
             }
 
             return returnedAt176;

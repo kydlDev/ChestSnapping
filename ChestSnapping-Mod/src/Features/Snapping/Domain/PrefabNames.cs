@@ -31,7 +31,7 @@ internal static class PrefabNames
                 if (RuleLog.IsOn())
                 {
                     RuleLog.Every("PrefabNames.Parse:31", RuleLog.StatusSeconds,
-                        $"PrefabNames.Parse: returns {returnedAt21} (line 31)");
+                        $"PrefabNames.Parse: returns {returnedAt21}");
                 }
 
                 return returnedAt21;
@@ -52,7 +52,7 @@ internal static class PrefabNames
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("PrefabNames.Parse:51", RuleLog.StatusSeconds,
-                    $"PrefabNames.Parse: returns {returnedAt33} (line 51)");
+                    $"PrefabNames.Parse: returns {returnedAt33}");
             }
 
             return returnedAt33;
@@ -77,7 +77,7 @@ internal static class PrefabNames
                 if (RuleLog.IsOn())
                 {
                     RuleLog.Every("PrefabNames.StripClone:44", RuleLog.StatusSeconds,
-                        $"PrefabNames.StripClone: returns {returnedAt44} (line 75)");
+                        $"PrefabNames.StripClone: returns {returnedAt44}");
                 }
 
                 return returnedAt44;
@@ -104,7 +104,7 @@ internal static class PrefabNames
             string returnedAt59 = string.IsNullOrWhiteSpace(csv) ? name : csv.TrimEnd(',', ' ') + ", " + name;
             if (RuleLog.IsOn())
             {
-                RuleLog.Verbose($"PrefabNames.Append: returns {returnedAt59} (line 102)");
+                RuleLog.Verbose($"PrefabNames.Append: returns {returnedAt59}");
             }
 
             return returnedAt59;
@@ -139,7 +139,7 @@ internal static class PrefabNames
             string returnedAt82 = string.Join(", ", kept.ToArray());
             if (RuleLog.IsOn())
             {
-                RuleLog.Verbose($"PrefabNames.Remove: returns {returnedAt82} (line 137)");
+                RuleLog.Verbose($"PrefabNames.Remove: returns {returnedAt82}");
             }
 
             return returnedAt82;

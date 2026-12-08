@@ -30,7 +30,7 @@ internal sealed class SnappingFeature : IFeature
             bool returnedAt23 = ModSettings.PrefabsOn;
             if (RuleLog.IsOn())
             {
-                ModLog.Verbose($"SnappingFeature.IsEnabled: returns {returnedAt23} (line 23)");
+                ModLog.Verbose($"SnappingFeature.IsEnabled: returns {returnedAt23}");
             }
 
             return returnedAt23;
