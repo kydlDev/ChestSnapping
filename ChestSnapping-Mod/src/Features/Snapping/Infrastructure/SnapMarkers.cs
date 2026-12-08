@@ -71,6 +71,10 @@ internal static class SnapMarkers
             {
                 Object.Destroy(marker.gameObject);
             }
+            else
+            {
+                // marker state already matches the setting
+            }
         }
     }
 

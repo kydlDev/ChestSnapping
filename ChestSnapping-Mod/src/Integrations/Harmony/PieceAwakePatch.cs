@@ -14,7 +14,7 @@ namespace ChestSnapping;
 [HarmonyPatch(typeof(Piece), "Awake")]
 internal static class PieceAwakePatch
 {
-    private static void Postfix(Piece __instance)
+    internal static void Postfix(Piece __instance)
     {
         if (RuleLog.IsOn())
         {

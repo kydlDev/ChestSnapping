@@ -245,7 +245,7 @@ internal static class AdjustmentsPage
         if (adj == null || adj.IsEmpty)
         {
             {
-                string returnedAt156 = "no changes yet";
+                const string returnedAt156 = "no changes yet";
                 if (RuleLog.IsOn())
                 {
                     ModLog.Verbose($"AdjustmentsPage.Summary: returns {returnedAt156} (line 248)");

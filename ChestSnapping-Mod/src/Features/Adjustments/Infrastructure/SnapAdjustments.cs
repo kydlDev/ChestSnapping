@@ -183,7 +183,7 @@ internal static class SnapAdjustments
         if (!Add(prefab))
         {
             {
-                bool returnedAt117 = false;
+                const bool returnedAt117 = false;
                 if (RuleLog.IsOn())
                 {
                     ModLog.Verbose(
@@ -274,7 +274,7 @@ internal static class SnapAdjustments
         if (!AdjustmentKeys.IsValidName(prefab))
         {
             {
-                bool returnedAt117 = false;
+                const bool returnedAt117 = false;
                 if (RuleLog.IsOn())
                 {
                     ModLog.Verbose(
@@ -708,7 +708,7 @@ internal static class SnapAdjustments
         if (string.IsNullOrWhiteSpace(text))
         {
             {
-                int returnedAt327 = 0;
+                const int returnedAt327 = 0;
                 if (RuleLog.IsOn())
                 {
                     ModLog.Verbose(

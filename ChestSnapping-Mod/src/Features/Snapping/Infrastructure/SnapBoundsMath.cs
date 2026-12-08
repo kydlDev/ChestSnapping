@@ -139,6 +139,10 @@ internal static class SnapBoundsMath
             {
                 size = new Vector3(d, h, d);
             }
+            else
+            {
+                // the Z axis (direction 2) keeps the default size
+            }
 
             {
                 if (RuleLog.IsOn())

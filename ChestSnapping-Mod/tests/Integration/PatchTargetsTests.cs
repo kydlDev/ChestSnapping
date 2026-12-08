@@ -129,6 +129,10 @@ public class PatchTargetsTests
             {
                 t.Kind = Convert.ToInt32(arg.Value);
             }
+            else
+            {
+                // other argument types carry no patch target
+            }
         }
 
         if (strings.Count == 1)
@@ -140,6 +144,10 @@ public class PatchTargetsTests
             t.Type = t.Type ?? new TypeReference("", strings[0], null, null);
             t.Method = strings[1];
         } // (string type, string method)
+        else
+        {
+            // fewer than two strings: no target here
+        }
 
         return t;
     }

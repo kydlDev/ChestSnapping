@@ -210,6 +210,10 @@ internal static class CommandUtil
         {
             Print("Note: adjustments are switched off right now ([Offsets] Enable); they are saved but not applied.");
         }
+        else
+        {
+            // both features are on: no note
+        }
 
         if (ZNetScene.instance != null)
         {
@@ -222,6 +226,10 @@ internal static class CommandUtil
             else if (ChestSnapPoints.Source(prefab) == null)
             {
                 Print("Note: '" + name + "' has no snap points yet. Run: chestsnap_add " + name);
+            }
+            else
+            {
+                // the prefab already has snap points: no note
             }
 
             {

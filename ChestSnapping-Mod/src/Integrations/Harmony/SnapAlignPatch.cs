@@ -17,7 +17,7 @@ namespace ChestSnapping;
 [HarmonyPatch(typeof(Player), "FindClosestSnapPoints")]
 internal static class SnapAlignPatch
 {
-    private static void Postfix(bool __result, Transform ghost, Transform b)
+    internal static void Postfix(bool __result, Transform ghost, Transform b)
     {
         if (!__result || !ModSettings.PrefabsOn || !ModSettings.AlignRotation.Value || ghost == null || b == null)
         {

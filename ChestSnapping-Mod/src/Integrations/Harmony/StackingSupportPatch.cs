@@ -25,7 +25,7 @@ internal static class StackingSupportPatch
     private static readonly MethodInfo SupportsMethod =
         AccessTools.Method(typeof(StackingSupportPatch), nameof(Supports));
 
-    private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+    internal static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
         int replaced = 0;
         foreach (CodeInstruction instruction in instructions)

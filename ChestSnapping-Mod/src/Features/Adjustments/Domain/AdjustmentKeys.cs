@@ -65,7 +65,7 @@ internal static class AdjustmentKeys
             section.Length == SectionPrefix.Length)
         {
             {
-                string returnedAt45 = null;
+                const string returnedAt45 = null;
                 if (RuleLog.IsOn())
                 {
                     RuleLog.Every("AdjustmentKeys.PrefabOf:45", RuleLog.StatusSeconds,

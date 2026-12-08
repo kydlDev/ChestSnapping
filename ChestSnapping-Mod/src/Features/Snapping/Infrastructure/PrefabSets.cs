@@ -32,13 +32,13 @@ internal static class PrefabSets
     };
 
     /// <summary>Default + extra prefabs.</summary>
-    internal static HashSet<string> Included = new(DefaultPrefabs, StringComparer.OrdinalIgnoreCase);
+    internal static HashSet<string> Included { get; set; } = new(DefaultPrefabs, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The prefabs of the ExtraPrefabs config entry.</summary>
-    internal static HashSet<string> ExtraSet = new(StringComparer.OrdinalIgnoreCase);
+    internal static HashSet<string> ExtraSet { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The prefabs of the ExcludedPrefabs config entry.</summary>
-    internal static HashSet<string> Excluded = new(StringComparer.OrdinalIgnoreCase);
+    internal static HashSet<string> Excluded { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Re-reads the config text (and the saved adjustments). Call after every config change.</summary>
     internal static void Rebuild()

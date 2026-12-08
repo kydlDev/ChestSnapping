@@ -20,7 +20,7 @@ internal static class StackingPatch
 {
     private const float RayLength = 50f; // same as Player.PieceRayTest
 
-    private static void Prefix(GameObject ___m_placementGhost, int ___m_placeRayMask, int ___m_placeWaterRayMask,
+    internal static void Prefix(GameObject ___m_placementGhost, int ___m_placeRayMask, int ___m_placeWaterRayMask,
         out State __state)
     {
         __state = null;
@@ -107,7 +107,7 @@ internal static class StackingPatch
                        " - counted as a support, side faces allowed, for this placement test");
     }
 
-    private static void Finalizer(State __state)
+    internal static void Finalizer(State __state)
     {
         if (RuleLog.IsOn())
         {

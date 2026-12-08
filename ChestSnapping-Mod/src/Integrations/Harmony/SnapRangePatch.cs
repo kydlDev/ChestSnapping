@@ -16,7 +16,7 @@ namespace ChestSnapping;
 [HarmonyPatch(typeof(Player), "FindClosestSnapPoints")]
 internal static class SnapRangePatch
 {
-    private static void Prefix(Transform ghost, ref float maxSnapDistance)
+    internal static void Prefix(Transform ghost, ref float maxSnapDistance)
     {
         if (!ModSettings.PrefabsOn || ghost == null || !ChestSnapPoints.IsChest(ghost.gameObject))
         {

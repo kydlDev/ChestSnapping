@@ -65,6 +65,10 @@ internal static class ChestSnapPoints
                 RemovePoints(piece.transform);
                 ModLog.Verbose("ChestSnapPoints: removed snap points from " + prefabName);
             }
+            else
+            {
+                // every other state needs no change
+            }
 
             if (want && SnapMarkers.Enabled)
             {
@@ -498,6 +502,10 @@ internal static class ChestSnapPoints
             box.gameObject.SetActive(false); // Destroy() is deferred; inactive at once, so the bounds below ignore it
             Object.Destroy(box.gameObject);
             ResetSupportColliders(root);
+        }
+        else
+        {
+            // no stale box: nothing to remove
         }
 
         if (RuleLog.IsOn())

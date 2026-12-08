@@ -198,6 +198,10 @@ internal static partial class ModTestHooks
         {
             r = "colliders";
         }
+        else
+        {
+            // neither matches: the result stays 'other'
+        }
 
         ModLog.Verbose("ModTestHooks: boundsFollow " + prefab + " -> " + r + " (now " + now.size.ToString("0.000") +
                        ", visible " + on.size.ToString("0.000") + ", colliders " + off.size.ToString("0.000") + ")");
