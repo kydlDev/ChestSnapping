@@ -1,4 +1,4 @@
-// FaqRulesTests.cs - PROJECT_RULES 41 (user, 2026-11-26): every mod ships at least 10 FAQ files in faq\ ...
+// FaqRulesTests.cs - checks that the mod ships at least 10 FAQ files in the Hexium form.
 
 using System.IO;
 using System.Linq;
@@ -9,9 +9,9 @@ namespace ChestSnapping.Tests.Integration;
 /// <summary>
 ///     PROJECT_RULES 41 (user, 2026-11-26): every mod ships at least 10 FAQ files in faq\ (Hexium shows them next to
 ///     the mod page). The README may be trimmed so that how-to / troubleshooting / multiplayer answers move into the
-///     FAQ. Hexium's format: faq\*.md or faq\ <Section>
-///         \*.md, the first line is ONE short question (shown as the title), the answer below it, Windows-safe names,
-///         at most 100 files. The one exception: KydlTools (the user's development mod, never released).
+///     FAQ. Hexium's format: faq\*.md or faq\{Section}\*.md, the first line is ONE short question (shown as the title),
+///     the answer below it, Windows-safe names, at most 100 files. The one exception: KydlTools (the user's development
+///     mod, never released).
 /// </summary>
 [TestFixture]
 public class FaqRulesTests
@@ -29,6 +29,11 @@ public class FaqRulesTests
     [Test]
     public void Faq_HasAtLeastTenFiles()
     {
+        if (TestPaths.IsKydlTools)
+        {
+            Assert.Ignore("KydlTools is never released: no FAQ minimum");
+        }
+
         int n = Files().Length;
         Assert.That(n, Is.GreaterThanOrEqualTo(Minimum),
             "faq\\ holds " + n + " .md file(s), the rule asks for at least " + Minimum +

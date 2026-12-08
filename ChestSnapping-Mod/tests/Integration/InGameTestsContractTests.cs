@@ -1,4 +1,4 @@
-// InGameTestsContractTests.cs - The mod's in-game tests (src/Testing/InGameTests.cs) are found by ...
+// InGameTestsContractTests.cs - checks the in-game tests have the names and signatures GameProbe needs.
 
 using System;
 using System.Linq;

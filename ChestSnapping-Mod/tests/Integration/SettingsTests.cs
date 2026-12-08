@@ -1,4 +1,4 @@
-// SettingsTests.cs - User rule: the player config holds only what a player should change, everything else is a ...
+// SettingsTests.cs - checks the player config layout and the Tunable contract KydlTools reads.
 
 using System;
 using System.Collections.Generic;
@@ -139,13 +139,19 @@ public class SettingsTests
     {
         string src = File.ReadAllText(Path.Combine(TestPaths.Src, "Configuration", "ModSettings.cs"));
 
-        using (Assert.EnterMultipleScope())
+        // The one exception (user, 2026-11-26; KydlTools D-033): KydlTools is the user's development mod, never
+        // released, and KEEPS its F7 menu key.
+        if (TestPaths.IsKydlTools)
         {
-            Assert.That(Regex.IsMatch(src, @"Bind\(\s*""[^""]*""\s*,\s*""MenuKey"""), Is.False,
-                "no mod has its own menu key: the menu is tabs in the KY hub (F6, KydlCore)");
-            Assert.That(Regex.IsMatch(src, @"ConfigEntry<KeyCode>\s+MenuKey"), Is.False,
-                "no MenuKey entry (KydlCore owns the hub key)");
+            Assert.That(Regex.IsMatch(src, @"Bind\(\s*""General""\s*,\s*""MenuKey""\s*,\s*KeyCode\.F7"), Is.True,
+                "KydlTools keeps its F7 menu key ([General] MenuKey = F7)");
+            return;
         }
+
+        Assert.That(Regex.IsMatch(src, @"Bind\(\s*""[^""]*""\s*,\s*""MenuKey"""), Is.False,
+            "no mod has its own menu key: the menu is tabs in the KY hub (F6, KydlCore)");
+        Assert.That(Regex.IsMatch(src, @"ConfigEntry<KeyCode>\s+MenuKey"), Is.False,
+            "no MenuKey entry (KydlCore owns the hub key)");
     }
 
     [Test]

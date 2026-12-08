@@ -1,4 +1,4 @@
-// DiagnosticsRulesTests.cs - Diagnostics from the start (PROJECT_RULES 28, user 2026-11-06), checked on the ...
+// DiagnosticsRulesTests.cs - checks on the sources that per-frame code and features have diagnostics.
 
 using System.Collections.Generic;
 using System.IO;

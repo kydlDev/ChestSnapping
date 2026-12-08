@@ -1,4 +1,4 @@
-// ArchitectureRulesTests.cs - The KydlDev spec / Architecture V2 rules, checked on the sources (MIGRATION_PLAN ...
+// ArchitectureRulesTests.cs - checks the KydlDev spec architecture rules on the sources.
 
 using System.Collections.Generic;
 using System.IO;
@@ -81,23 +81,17 @@ public class ArchitectureRulesTests
     [Test]
     public void PureLayers_ReferenceNoGameOrEngine()
     {
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(PureFiles(), Is.Not.Empty, "src/Features/<F>/{Domain,Application,Execution}");
-            Assert.That(Violations(PureFiles()), Is.Empty,
-                "the domain decides without the game - move game reads into the feature's Infrastructure adapter");
-        }
+        Assert.That(PureFiles(), Is.Not.Empty, "src/Features/<F>/{Domain,Application,Execution}");
+        Assert.That(Violations(PureFiles()), Is.Empty,
+            "the domain decides without the game - move game reads into the feature's Infrastructure adapter");
     }
 
     [Test]
     public void KydlCoreContracts_ArePure()
     {
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(Directory.Exists(SharedCore), Is.True, SharedCore);
-            Assert.That(Violations(Directory.GetFiles(SharedCore, "*.cs", SearchOption.AllDirectories)), Is.Empty,
-                "KydlCore\\KydlCore-Mod\\src\\Shared\\Core must stay pure");
-        }
+        Assert.That(Directory.Exists(SharedCore), Is.True, SharedCore);
+        Assert.That(Violations(Directory.GetFiles(SharedCore, "*.cs", SearchOption.AllDirectories)), Is.Empty,
+            "KydlCore\\KydlCore-Mod\\src\\Shared\\Core must stay pure");
     }
 
     [Test]
@@ -120,8 +114,11 @@ public class ArchitectureRulesTests
             "the shared code lives in KydlCore.dll; the old build switch is gone");
         Assert.That(plugin, Does.Contain("[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid"));
         // KydlCore 1.2.0 (MIGRATION_PLAN part 0): network check through KyNetwork (ServerSync in KydlCore), exact
-        // versions
-        string sync = File.ReadAllText(Path.Combine(Src, "Configuration", "ModSync.cs"));
+        // versions the Rider cleanup wraps a long call over lines: compare the call with its whitespace collapsed
+        string sync =
+            Regex.Replace(
+                Regex.Replace(File.ReadAllText(Path.Combine(Src, "Configuration", "ModSync.cs")), @"\s+", " "), @"\( ",
+                "(");
         Assert.That(plugin, Does.Not.Contain("NetworkCompatibility"), "the network check is ModSync.cs (KyNetwork)");
         Assert.That(sync,
             Does.Match(

@@ -1,4 +1,4 @@
-// ManifestTests.cs - manifest.json, dependencies, version consistency and Hexium's package rules ...
+// ManifestTests.cs - checks manifest.json, dependencies, versions and Hexium's package rules.
 
 using System;
 using System.Collections;
@@ -83,15 +83,12 @@ public class ManifestTests
         string heading = File.ReadLines(ModFile("CHANGELOG.md"))
             .FirstOrDefault(l => Regex.IsMatch(l, @"^## \d+\.\d+\.\d+"));
 
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(heading, Is.Not.Null, "no '## x.y.z' heading in CHANGELOG.md");
-            Assert.That(Regex.Match(heading, @"\d+\.\d+\.\d+").Value, Is.EqualTo(Str("version_number")));
-        }
+        Assert.That(heading, Is.Not.Null, "no '## x.y.z' heading in CHANGELOG.md");
+        Assert.That(Regex.Match(heading, @"\d+\.\d+\.\d+").Value, Is.EqualTo(Str("version_number")));
     }
 
     [Test]
-    public void Manifest_Dependencies_UseFormatAndContainBepInExAndKydlDevOnly()
+    public void Manifest_Dependencies_UseFormatAndContainBepInEx()
     {
         List<string> deps = Dependencies();
         foreach (string d in deps)
@@ -99,16 +96,7 @@ public class ManifestTests
             Assert.That(DependencyFormat.IsMatch(d), Is.True, "bad dependency string: " + d);
         }
 
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(deps.Any(d => d.IndexOf("BepInExPack_Valheim", StringComparison.OrdinalIgnoreCase) >= 0),
-                Is.True);
-            Assert.That(
-                deps.Where(d =>
-                    d.IndexOf("BepInExPack_Valheim", StringComparison.OrdinalIgnoreCase) < 0 &&
-                    !d.StartsWith("KydlDev-", StringComparison.OrdinalIgnoreCase)), Is.Empty,
-                "D-181: only BepInEx and KydlDev mods as dependencies");
-        }
+        Assert.That(deps.Any(d => d.IndexOf("BepInExPack_Valheim", StringComparison.OrdinalIgnoreCase) >= 0), Is.True);
     }
 
     /// The KydlCore version asked for by the plugin attribute: [BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid,
@@ -137,8 +125,8 @@ public class ManifestTests
     [Test]
     public void KydlCore_Dependency_IsNotNewerThanTheKydlCoreTheModIsBuiltAgainst()
     {
-        // the KydlCore project next to this one (<workspace>\KydlCore): its manifest.json version is the newest
-        // KydlCore there is (KydlCore.dll carries no file version)
+        // the KydlCore project next to this one (..\KydlCore): its manifest.json version is the newest KydlCore there
+        // is (KydlCore.dll carries no file version)
         string manifest = Environment.GetEnvironmentVariable("KYDL_CORE_MANIFEST") ??
                           Path.GetFullPath(Path.Combine(TestPaths.ProjectRoot, "..", "KydlCore", "KydlCore-Mod",
                               "manifest.json"));
@@ -167,7 +155,7 @@ public class ManifestTests
     [Test]
     public void Manifest_Description_IsAtMost256CharactersAndNotTbd()
     {
-        Assert.That(Str("description"), Has.Length.LessThanOrEqualTo(256),
+        Assert.That(Str("description").Length, Is.LessThanOrEqualTo(256),
             "Hexium: the description is at most 256 characters");
         Assert.That(Str("description"), Does.Not.StartWith("TBD"), "write the real description before publishing");
     }

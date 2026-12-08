@@ -101,9 +101,8 @@ public class ObjectCreationRulesTests
             }
             else
             {
-                // other characters leave the depth unchanged
+                // any other character leaves the depth as it is
             }
-            // any other character leaves the depth as it is
         }
 
         return "";
