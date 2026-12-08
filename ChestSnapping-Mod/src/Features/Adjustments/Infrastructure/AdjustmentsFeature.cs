@@ -1,3 +1,4 @@
+using ChestSnapping.Core;
 using KydlCore.Common;
 using KydlCore.Core;
 
@@ -11,9 +12,25 @@ internal sealed class AdjustmentsFeature : IFeature
     /// <summary>True between Start and Stop.</summary>
     internal static bool Running { get; private set; }
 
-    public string Id { get { return FeatureId; } }
+    public string Id => FeatureId;
 
-    public bool IsEnabled() { return ModSettings.OffsetsOn; }
+    public bool IsEnabled()
+    {
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"AdjustmentsFeature.IsEnabled(): offsets on {ModSettings.OffsetsOn}");
+        }
+
+        {
+            bool returnedAt20 = ModSettings.OffsetsOn;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"AdjustmentsFeature.IsEnabled: returns {returnedAt20} (line 20)");
+            }
+
+            return returnedAt20;
+        }
+    }
 
     public bool Start()
     {

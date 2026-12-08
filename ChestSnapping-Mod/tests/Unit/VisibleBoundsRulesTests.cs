@@ -1,6 +1,8 @@
 namespace ChestSnapping.Tests.Unit;
 
-/// <summary>Which prefabs measure their visible meshes: Global Visible Bounds, VisibleBounds and the prefab's own entry.</summary>
+/// <summary>
+///     Which prefabs measure their visible meshes: Global Visible Bounds, VisibleBounds and the prefab's own entry.
+/// </summary>
 [TestFixture]
 public class VisibleBoundsRulesTests
 {
@@ -17,7 +19,8 @@ public class VisibleBoundsRulesTests
     [TestCase(false, true, null, true)]
     [TestCase(false, true, true, true)]
     [TestCase(false, true, false, false)]
-    public void Effective_FollowsTheGlobalValueOrThePrefabsOwn(bool global, bool globalValue, bool? prefabValue, bool expected)
+    public void Effective_FollowsTheGlobalValueOrThePrefabsOwn(bool global, bool globalValue, bool? prefabValue,
+        bool expected)
     {
         Assert.That(VisibleBoundsRules.Effective(global, globalValue, prefabValue), Is.EqualTo(expected));
     }
@@ -29,7 +32,8 @@ public class VisibleBoundsRulesTests
         {
             Assert.That(VisibleBoundsRules.Effective(false, false, true), Is.True, "the prefab with its own switch on");
             Assert.That(VisibleBoundsRules.Effective(false, false, null), Is.False, "a prefab without a section");
-            Assert.That(VisibleBoundsRules.Effective(false, false, false), Is.False, "a prefab with its own switch off");
+            Assert.That(VisibleBoundsRules.Effective(false, false, false), Is.False,
+                "a prefab with its own switch off");
         }
     }
 

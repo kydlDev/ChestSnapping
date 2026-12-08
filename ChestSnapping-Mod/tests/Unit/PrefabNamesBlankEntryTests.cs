@@ -1,13 +1,18 @@
+using System.Collections.Generic;
+
 namespace ChestSnapping.Tests.Unit;
 
-/// <summary>Blank list entries ("a, ,b") are dropped by Parse and Remove (found by mutation testing: a ">= 0" length check let an empty name through).</summary>
+/// <summary>
+///     Blank list entries ("a, ,b") are dropped by Parse and Remove (found by mutation testing: a ">= 0" length check
+///     let an empty name through).
+/// </summary>
 [TestFixture]
 public class PrefabNamesBlankEntryTests
 {
     [Test]
     public void Parse_BlankEntryBetweenNames_IsDropped()
     {
-        var set = PrefabNames.Parse("a, ,b");
+        HashSet<string> set = PrefabNames.Parse("a, ,b");
 
         using (Assert.EnterMultipleScope())
         {

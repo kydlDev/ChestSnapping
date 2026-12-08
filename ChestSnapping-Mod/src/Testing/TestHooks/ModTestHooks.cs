@@ -1,44 +1,74 @@
 using System;
-using System.Reflection;
 using ChestSnapping.Bootstrap;
 using HarmonyLib;
 using KydlCore.Common;
+using KydlCore.Features.Hub.Contracts;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace ChestSnapping.Testing;
 
-/// <summary>KydlCore D-084: hooks for DrakesTestLab (tests/TestLab/suites/ChestSnapping). They read the real prefabs of the loaded world.</summary>
+/// <summary>
+///     KydlCore D-084: hooks for DrakesTestLab (tests/TestLab/suites/ChestSnapping). They read the real prefabs of the
+///     loaded world.
+/// </summary>
 internal static partial class ModTestHooks
 {
     private static GameObject Prefab(string name)
     {
         GameObject p = ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(name) : null;
-        if (p == null) throw new Exception("prefab " + name + " not found (no world loaded?)");
+        if (p == null)
+        {
+            throw new Exception("prefab " + name + " not found (no world loaded?)");
+        }
+
         return p;
     }
 
-    /// <summary>Every test starts here (MIGRATION_PLAN C26): the player on the open arena spot 70 m from the lab start, facing +z, god mode on.</summary>
+    /// <summary>
+    ///     Every test starts here (MIGRATION_PLAN C26): the player on the open arena spot 70 m from the lab start,
+    ///     facing +z, god mode on.
+    /// </summary>
     [TestHook("chestsnapping.arena")]
-    private static string Arena() { return TestArena.MovePlayer(); }
+    private static string Arena()
+    {
+        return TestArena.MovePlayer();
+    }
 
-    /// <summary>Is the feature running (FeatureRegistry state after its Enable switches)? ids: snapping, adjustments.</summary>
+    /// <summary>
+    ///     Is the feature running (FeatureRegistry state after its Enable switches)? ids: snapping, adjustments.
+    /// </summary>
     [TestHook("chestsnapping.featureRunning")]
-    private static bool FeatureRunning(string id) { return ModInstaller.Current != null && ModInstaller.Current.Features.IsRunning(id); }
+    private static bool FeatureRunning(string id)
+    {
+        return ModInstaller.Current != null && ModInstaller.Current.Features.IsRunning(id);
+    }
 
     /// <summary>Is this tab (settings) registered in the KY hub right now?</summary>
     [TestHook("chestsnapping.tabRegistered")]
-    private static bool TabRegistered(string id) { return KydlCore.Features.Hub.Contracts.KyHub.HasTab(Plugin.ModGuid, id); }
+    private static bool TabRegistered(string id)
+    {
+        return KyHub.HasTab(Plugin.ModGuid, id);
+    }
 
     [TestHook("chestsnapping.selftest")]
-    private static string SelfTest() { return TestLabSupport.RunInGameTests(typeof(InGameTests)); }
-
-    /// <summary>"default", "extra", "api", "auto" or "none": does this prefab get snap points under the current config?</summary>
-    [TestHook("chestsnapping.source")]
-    private static string Source(string prefab) { return ChestSnapPoints.Source(Prefab(prefab)) ?? "none"; }
+    private static string SelfTest()
+    {
+        return TestLabSupport.RunInGameTests(typeof(InGameTests));
+    }
 
     /// <summary>
-    /// Builds a placement ghost of the prefab (what the player holds while building; Piece.Awake runs) and counts its snap points.
-    /// The ghost is destroyed again; nothing is placed in the world.
+    ///     "default", "extra", "api", "auto" or "none": does this prefab get snap points under the current config?
+    /// </summary>
+    [TestHook("chestsnapping.source")]
+    private static string Source(string prefab)
+    {
+        return ChestSnapPoints.Source(Prefab(prefab)) ?? "none";
+    }
+
+    /// <summary>
+    ///     Builds a placement ghost of the prefab (what the player holds while building; Piece.Awake runs) and counts
+    ///     its snap points. The ghost is destroyed again; nothing is placed in the world.
     /// </summary>
     [TestHook("chestsnapping.ghostPoints")]
     private static int GhostPoints(string prefab)
@@ -46,22 +76,39 @@ internal static partial class ModTestHooks
         GameObject source = Prefab(prefab);
         GameObject ghost;
         ZNetView.m_forceDisableInit = true;
-        try { ghost = UnityEngine.Object.Instantiate(source); }
-        finally { ZNetView.m_forceDisableInit = false; }
-        try { return ChestSnapPoints.CountPoints(ghost.transform); }
-        finally { UnityEngine.Object.Destroy(ghost); }
+        try
+        {
+            ghost = Object.Instantiate(source);
+        }
+        finally
+        {
+            ZNetView.m_forceDisableInit = false;
+        }
+
+        try
+        {
+            return ChestSnapPoints.CountPoints(ghost.transform);
+        }
+        finally
+        {
+            Object.Destroy(ghost);
+        }
     }
 
     /// <summary>
-    /// How far the saved adjustment moves the first snap point on Y (metres, rounded to 3 decimals): applied position minus the
-    /// plain measured one. 0 when there is no adjustment or [Offsets] Enable is off.
+    ///     How far the saved adjustment moves the first snap point on Y (metres, rounded to 3 decimals): applied
+    ///     position minus the plain measured one. 0 when there is no adjustment or [Offsets] Enable is off.
     /// </summary>
     [TestHook("chestsnapping.adjustDeltaY")]
     private static float AdjustDeltaY(string prefab)
     {
         GameObject p = Prefab(prefab);
         Bounds bounds;
-        if (!ChestSnapPoints.TryGetLocalBounds(p.transform, out bounds)) throw new Exception("no bounds on " + prefab);
+        if (!ChestSnapPoints.TryGetLocalBounds(p.transform, out bounds))
+        {
+            throw new Exception("no bounds on " + prefab);
+        }
+
         Vector3[] plain = ChestSnapPoints.ComputePositions(bounds, null);
         Vector3[] applied = ChestSnapPoints.ComputePositions(bounds, SnapAdjustments.Active(prefab));
         return (float)Math.Round(applied[0].y - plain[0].y, 3);
@@ -69,46 +116,96 @@ internal static partial class ModTestHooks
 
     /// <summary>Adds a prefab to the adjusted list, like the F6 tab's Add button. Expected outcome: true.</summary>
     [TestHook("chestsnapping.adjustAdd")]
-    private static bool AdjustAdd(string prefab) { return SnapAdjustments.Add(prefab); }
+    private static bool AdjustAdd(string prefab)
+    {
+        return SnapAdjustments.Add(prefab);
+    }
 
-    /// <summary>Removes a prefab from the adjusted list, like the F6 tab's Remove button. Expected outcome: true when it was listed.</summary>
+    /// <summary>
+    ///     Removes a prefab from the adjusted list, like the F6 tab's Remove button. Expected outcome: true when it was
+    ///     listed.
+    /// </summary>
     [TestHook("chestsnapping.adjustRemove")]
-    private static bool AdjustRemove(string prefab) { return SnapAdjustments.Remove(prefab); }
+    private static bool AdjustRemove(string prefab)
+    {
+        return SnapAdjustments.Remove(prefab);
+    }
 
     /// <summary>The adjusted prefabs, joined with ", " (what the F6 tab shows, one block each).</summary>
     [TestHook("chestsnapping.adjustedList")]
-    private static string AdjustedList() { return AdjustmentKeys.JoinList(SnapAdjustments.Names()); }
+    private static string AdjustedList()
+    {
+        return AdjustmentKeys.JoinList(SnapAdjustments.Names());
+    }
 
-    /// <summary>How many config entries the section "Offsets - prefab" has right now. Expected outcome: 49 for a listed prefab (Visible Bounds 1, Shift 3, Grow 3, 14 points x 3), 0 otherwise.</summary>
+    /// <summary>
+    ///     How many config entries the section "Offsets - prefab" has right now. Expected outcome: 49 for a listed
+    ///     prefab (Visible Bounds 1, Shift 3, Grow 3, 14 points x 3), 0 otherwise.
+    /// </summary>
     [TestHook("chestsnapping.adjustEntries")]
-    private static int AdjustEntries(string prefab) { return SnapAdjustments.EntryCount(prefab); }
+    private static int AdjustEntries(string prefab)
+    {
+        return SnapAdjustments.EntryCount(prefab);
+    }
 
-    /// <summary>Does the prefab's snap box include its visible meshes under the current settings (Global Visible Bounds, VisibleBounds, the prefab's own entry)?</summary>
+    /// <summary>
+    ///     Does the prefab's snap box include its visible meshes under the current settings (Global Visible Bounds,
+    ///     VisibleBounds, the prefab's own entry)?
+    /// </summary>
     [TestHook("chestsnapping.visibleBoundsOn")]
-    private static bool VisibleBoundsOn(string prefab) { return SnapAdjustments.VisibleBoundsOn(prefab); }
+    private static bool VisibleBoundsOn(string prefab)
+    {
+        return SnapAdjustments.VisibleBoundsOn(prefab);
+    }
 
     /// <summary>Sets the prefab's own Visible Bounds entry (the checkbox in its F6 block).</summary>
     [TestHook("chestsnapping.adjustSetVisible")]
-    private static bool AdjustSetVisible(string prefab, bool on) { return SnapAdjustments.SetVisibleBounds(prefab, on); }
+    private static bool AdjustSetVisible(string prefab, bool on)
+    {
+        return SnapAdjustments.SetVisibleBounds(prefab, on);
+    }
 
     /// <summary>
-    /// What the measured snap box of the prefab follows right now: "visible" (it is the same as with the visible meshes forced on and differs from colliders only),
-    /// "colliders", or "same" when the prefab has no visible mesh outside its colliders (then both are equal).
+    ///     What the measured snap box of the prefab follows right now: "visible" (it is the same as with the visible
+    ///     meshes forced on and differs from colliders only), "colliders", or "same" when the prefab has no visible
+    ///     mesh outside its colliders (then both are equal).
     /// </summary>
     [TestHook("chestsnapping.boundsFollow")]
     private static string BoundsFollow(string prefab)
     {
         Transform t = Prefab(prefab).transform;
         Bounds now, on, off;
-        if (!ChestSnapPoints.TryGetLocalBounds(t, out now) || !ChestSnapPoints.TryGetLocalBounds(t, out on, true) || !ChestSnapPoints.TryGetLocalBounds(t, out off, false)) throw new Exception("no bounds on " + prefab);
+        if (!ChestSnapPoints.TryGetLocalBounds(t, out now) || !ChestSnapPoints.TryGetLocalBounds(t, out on, true) ||
+            !ChestSnapPoints.TryGetLocalBounds(t, out off, false))
+        {
+            throw new Exception("no bounds on " + prefab);
+        }
+
         bool sameAsOn = (now.size - on.size).sqrMagnitude < 1e-6f;
         bool sameAsOff = (now.size - off.size).sqrMagnitude < 1e-6f;
-        string r = sameAsOn && sameAsOff ? "same" : sameAsOn ? "visible" : sameAsOff ? "colliders" : "other";
-        ModLog.Verbose("ModTestHooks: boundsFollow " + prefab + " -> " + r + " (now " + now.size.ToString("0.000") + ", visible " + on.size.ToString("0.000") + ", colliders " + off.size.ToString("0.000") + ")");
+        string r = "other";
+        if (sameAsOn && sameAsOff)
+        {
+            r = "same";
+        }
+        else if (sameAsOn)
+        {
+            r = "visible";
+        }
+        else if (sameAsOff)
+        {
+            r = "colliders";
+        }
+
+        ModLog.Verbose("ModTestHooks: boundsFollow " + prefab + " -> " + r + " (now " + now.size.ToString("0.000") +
+                       ", visible " + on.size.ToString("0.000") + ", colliders " + off.size.ToString("0.000") + ")");
         return r;
     }
 
-    /// <summary>Does the spawned chest carry the extra body box that covers its visible meshes (added when they stick out of its colliders)?</summary>
+    /// <summary>
+    ///     Does the spawned chest carry the extra body box that covers its visible meshes (added when they stick out of
+    ///     its colliders)?
+    /// </summary>
     [TestHook("chestsnapping.hasVisibleBox")]
     private static bool HasVisibleBox(GameObject chest)
     {
@@ -116,7 +213,10 @@ internal static partial class ModTestHooks
         return box != null && box.gameObject.activeSelf;
     }
 
-    /// <summary>Sets the shift on Y of a prefab through the same call the console commands use (SnapAdjustments.Edit), which writes the config entries.</summary>
+    /// <summary>
+    ///     Sets the shift on Y of a prefab through the same call the console commands use (SnapAdjustments.Edit), which
+    ///     writes the config entries.
+    /// </summary>
     [TestHook("chestsnapping.adjustSetShiftY")]
     private static bool AdjustSetShiftY(string prefab, float y)
     {
@@ -125,8 +225,8 @@ internal static partial class ModTestHooks
     }
 
     /// <summary>
-    /// "override" when StackingPatch would count the aimed-at piece as a support for a placement test of the ghost piece (chest on chest), else "none".
-    /// Uses the real prefabs and the real decision code; nothing is placed.
+    ///     "override" when StackingPatch would count the aimed-at piece as a support for a placement test of the ghost
+    ///     piece (chest on chest), else "none". Uses the real prefabs and the real decision code; nothing is placed.
     /// </summary>
     [TestHook("chestsnapping.stackDecision")]
     private static string StackDecision(string ghost, string hit)
@@ -142,44 +242,70 @@ internal static partial class ModTestHooks
     private static bool Supports(string prefab)
     {
         WearNTear wear = Prefab(prefab).GetComponent<WearNTear>();
-        if (wear == null) throw new Exception("no WearNTear on " + prefab);
+        if (wear == null)
+        {
+            throw new Exception("no WearNTear on " + prefab);
+        }
+
         return wear.m_supports;
     }
 
-    /// <summary>Calls the public API like another mod would: ChestSnappingApi.RegisterChest. Returns the API's answer.</summary>
+    /// <summary>
+    ///     Calls the public API like another mod would: ChestSnappingApi.RegisterChest. Returns the API's answer.
+    /// </summary>
     [TestHook("chestsnapping.apiRegister")]
-    private static bool ApiRegister(string prefab) { return ChestSnappingApi.RegisterChest(prefab); }
+    private static bool ApiRegister(string prefab)
+    {
+        return ChestSnappingApi.RegisterChest(prefab);
+    }
 
     /// <summary>Calls ChestSnappingApi.UnregisterChest.</summary>
     [TestHook("chestsnapping.apiUnregister")]
-    private static bool ApiUnregister(string prefab) { return ChestSnappingApi.UnregisterChest(prefab); }
+    private static bool ApiUnregister(string prefab)
+    {
+        return ChestSnappingApi.UnregisterChest(prefab);
+    }
 
     /// <summary>
-    /// The REAL placement test: puts a ghost of the prefab into the local player's hands, runs the game's own Player.UpdatePlacementGhost
-    /// at wherever the camera looks (so StackingPatch runs for real) and returns the resulting Player.PlacementStatus ("Valid", "Invalid", ...).
-    /// The camera is pointed at the top of the nearest placed piece of prefab <paramref name="aim"/> for this one call (the game puts it back next frame);
-    /// the player's own ghost and the placement marker are put back; nothing is placed.
+    ///     The REAL placement test: puts a ghost of the prefab into the local player's hands, runs the game's own
+    ///     Player.UpdatePlacementGhost at wherever the camera looks (so StackingPatch runs for real) and returns the
+    ///     resulting Player.PlacementStatus ("Valid", "Invalid", ...). The camera is pointed at the top of the nearest
+    ///     placed piece of prefab <paramref name="aim" /> for this one call
+    ///     (the game puts it back next frame);
+    ///     the player's own ghost and the placement marker are put back; nothing is placed.
     /// </summary>
     [TestHook("chestsnapping.placementStatus")]
     private static string PlacementStatus(string prefab, string aim)
     {
         Player player = Player.m_localPlayer;
-        if (player == null) throw new Exception("no local player (no world loaded?)");
+        if (player == null)
+        {
+            throw new Exception("no local player (no world loaded?)");
+        }
 
         GameObject source = Prefab(prefab);
         GameObject ghost;
         ZNetView.m_forceDisableInit = true;
-        try { ghost = UnityEngine.Object.Instantiate(source); }
-        finally { ZNetView.m_forceDisableInit = false; }
+        try
+        {
+            ghost = Object.Instantiate(source);
+        }
+        finally
+        {
+            ZNetView.m_forceDisableInit = false;
+        }
 
         Transform cam = AimCameraAtPiece(player, aim);
         Vector3 camPos = cam.position;
         Quaternion camRot = cam.rotation;
 
         int ghostLayer = LayerMask.NameToLayer("ghost");
-        foreach (Transform t in ghost.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ghostLayer;
+        foreach (Transform t in ghost.GetComponentsInChildren<Transform>(true))
+        {
+            t.gameObject.layer = ghostLayer;
+        }
 
-        Traverse player_ = Traverse.Create(player);
+        var player_ = Traverse.Create(player);
         GameObject previous = player_.Field("m_placementGhost").GetValue<GameObject>();
         try
         {
@@ -195,29 +321,54 @@ internal static partial class ModTestHooks
             cam.rotation = camRot;
             player_.Field("m_placementGhost").SetValue(previous);
             GameObject marker = player_.Field("m_placementMarkerInstance").GetValue<GameObject>();
-            if (marker != null) marker.SetActive(false);
-            UnityEngine.Object.Destroy(ghost);
+            if (marker != null)
+            {
+                marker.SetActive(false);
+            }
+
+            Object.Destroy(ghost);
         }
     }
 
-    /// <summary>Moves the game camera 1.5 m in front of and 1.2 m above the top of the nearest placed piece named <paramref name="aim"/> and looks at that top.</summary>
+    /// <summary>
+    ///     Moves the game camera 1.5 m in front of and 1.2 m above the top of the nearest placed piece named
+    ///     <paramref name="aim" /> and looks at that top.
+    /// </summary>
     private static Transform AimCameraAtPiece(Player player, string aim)
     {
-        if (GameCamera.instance == null) throw new Exception("no GameCamera");
+        if (GameCamera.instance == null)
+        {
+            throw new Exception("no GameCamera");
+        }
 
         Piece best = null;
         float bestDistance = float.MaxValue;
-        foreach (Piece piece in UnityEngine.Object.FindObjectsByType<Piece>(FindObjectsSortMode.None))
+        foreach (Piece piece in Object.FindObjectsByType<Piece>(FindObjectsSortMode.None))
         {
-            if (piece.GetComponent<ZNetView>() == null || ChestSnapPoints.GetPrefabName(piece.gameObject) != aim) continue;
+            if (piece.GetComponent<ZNetView>() == null || ChestSnapPoints.GetPrefabName(piece.gameObject) != aim)
+            {
+                continue;
+            }
+
             float d = Vector3.Distance(piece.transform.position, player.transform.position);
-            if (d < bestDistance) { best = piece; bestDistance = d; }
+            if (d < bestDistance)
+            {
+                best = piece;
+                bestDistance = d;
+            }
         }
 
-        if (best == null) throw new Exception("no placed piece " + aim + " near the player");
+        if (best == null)
+        {
+            throw new Exception("no placed piece " + aim + " near the player");
+        }
 
         Bounds bounds;
-        if (!ChestSnapPoints.TryGetLocalBounds(best.transform, out bounds)) throw new Exception("no bounds on " + aim);
+        if (!ChestSnapPoints.TryGetLocalBounds(best.transform, out bounds))
+        {
+            throw new Exception("no bounds on " + aim);
+        }
+
         Vector3 top = best.transform.TransformPoint(new Vector3(bounds.center.x, bounds.max.y, bounds.center.z));
         Vector3 toPlayer = player.transform.position - top;
         toPlayer.y = 0f;

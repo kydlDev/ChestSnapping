@@ -1,34 +1,36 @@
 using System.IO;
 using System.Reflection;
 using BepInEx;
+using BepInEx.Bootstrap;
 using ChestSnapping.Bootstrap;
-using HarmonyLib;
-using KydlCore.Common;
 using ChestSnapping.Configuration;
 using ChestSnapping.Core;
+using HarmonyLib;
+using KydlCore.Common;
 
 namespace ChestSnapping;
 
 /// <summary>
-/// Adds vanilla-style "snappoint" children to chests/containers so they take part in Valheim's
-/// built-in snap system. Q/E (TabLeft/TabRight) cycling and the "Snapping: ..." message are
-/// 100% vanilla (Player.UpdatePlacementGhost) - this mod only supplies the snap points.
-/// Order in Awake matters: log first, then the config, then everything that uses them.
+///     Adds vanilla-style "snappoint" children to chests/containers so they take part in Valheim's built-in snap
+///     system. Q/E (TabLeft/TabRight) cycling and the "Snapping: ..." message are 100% vanilla
+///     (Player.UpdatePlacementGhost) - this mod only supplies the snap points. Order in Awake matters: log first, then
+///     the config, then everything that uses them.
 /// </summary>
 [BepInPlugin(ModGuid, ModName, ModVersion)]
-[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.0")]     // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
+[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid,
+    "1.2.0")] // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
 // Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly - MIGRATION_PLAN part 0).
 public class Plugin : BaseUnityPlugin
 {
-    // ModGuid never changes (it is the config file name: BepInEx/config/com.kydldev.ChestSnapping.cfg).
-    // ModVersion = manifest.json version_number = newest CHANGELOG heading (tests check it).
+    // ModGuid never changes (it is the config file name: BepInEx/config/com.kydldev.ChestSnapping.cfg). ModVersion =
+    // manifest.json version_number = newest CHANGELOG heading (tests check it).
     public const string ModGuid = "com.kydldev.ChestSnapping";
     public const string ModName = "ChestSnapping";
     private const string KydlToolsGuid = "com.kydldev.KydlTools";
     public const string ModVersion = "2.1.2";
+    private ConfigReloader _cfgWatcher;
 
     private Harmony _harmony;
-    private ConfigReloader _cfgWatcher;
     private ModInstaller _installer;
 
     // Config events can fire off the main thread; Unity API must only be touched on the main thread.
@@ -37,13 +39,16 @@ public class Plugin : BaseUnityPlugin
     private void Awake()
     {
         ModLog.Init(Logger, ModName, () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value);
-        ModLog.Info(ModName + " " + ModVersion + " loaded (dll built " + File.GetLastWriteTime(Assembly.GetExecutingAssembly().Location).ToString("yyyy-MM-dd HH:mm:ss") + ")");
+        ModLog.Info(ModName + " " + ModVersion + " loaded (dll built " +
+                    File.GetLastWriteTime(Assembly.GetExecutingAssembly().Location).ToString("yyyy-MM-dd HH:mm:ss") +
+                    ")");
 
         ModSettings.Bind(Config);
 
-        int adminShared = ModSync.ShareAdminOnly(Config);     // network check + server-decided settings (KydlCore KyNetwork)
-        ChestSnapping.Core.RuleLog.Sink = ModLog.Verbose;                   // the pure code logs through ModLog (PROJECT_RULES 8, KydlCore D-103)
-        ChestSnapping.Core.RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
+        int adminShared =
+            ModSync.ShareAdminOnly(Config); // network check + server-decided settings (KydlCore KyNetwork)
+        RuleLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (PROJECT_RULES 8, KydlCore D-103)
+        RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
         _cfgWatcher = new ConfigReloader(Config);
         PrefabSets.Rebuild();
         SnapLocalization.Register();
@@ -59,10 +64,11 @@ public class Plugin : BaseUnityPlugin
     }
 
     // user, 2026-11-16 (PROJECT_RULES 33): the console commands exist only while the developer's KydlTools is loaded.
-    // Checked in Start (after every plugin has loaded), NOT with a BepInDependency: KydlTools soft-depends on this mod, so a dependency back is a "Cyclic Dependency" and BepInEx loads nothing.
+    // Checked in Start (after every plugin has loaded), NOT with a BepInDependency: KydlTools soft-depends on this mod,
+    // so a dependency back is a "Cyclic Dependency" and BepInEx loads nothing.
     private void Start()
     {
-        if (BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey(KydlToolsGuid))
+        if (Chainloader.PluginInfos.ContainsKey(KydlToolsGuid))
         {
             KyCommands.Add(new ListContainersCommand());
             KyCommands.Add(new AddPrefabCommand());
@@ -77,28 +83,77 @@ public class Plugin : BaseUnityPlugin
         }
         else
         {
-            ModLog.Verbose("Plugin: KydlTools (" + KydlToolsGuid + ") is not loaded - no console commands (" + BepInEx.Bootstrap.Chainloader.PluginInfos.Count + " plugins loaded)");
+            ModLog.Verbose("Plugin: KydlTools (" + KydlToolsGuid + ") is not loaded - no console commands (" +
+                           Chainloader.PluginInfos.Count + " plugins loaded)");
         }
     }
 
     private void Update()
     {
-        if (_cfgWatcher != null) _cfgWatcher.Tick();
+        if (_cfgWatcher != null)
+        {
+            _cfgWatcher.Tick();
+        }
+
         bool apiChanged = ChestSnappingApi.TakeRefreshRequest();
-        if (!_refreshQueued && !apiChanged) { if (RuleLog.IsOn()) ModLog.Every("Plugin.Update:91", 2d, "Plugin.Update: nothing to refresh (queued " + _refreshQueued + ", api changed " + apiChanged + ")"); return; }
-        if (RuleLog.IsOn()) ModLog.Verbose("Plugin.Update: refreshing the loaded chests (queued " + _refreshQueued + ", api changed " + apiChanged + ")");
+        if (!_refreshQueued && !apiChanged)
+        {
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("Plugin.Update:91", 2d,
+                    "Plugin.Update: nothing to refresh (queued " + _refreshQueued + ", api changed " + apiChanged +
+                    ")");
+            }
+
+            {
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("Plugin.Update:108", 2d,
+                        $"Plugin.Update: returns nothing to refresh (queued {_refreshQueued}, api " +
+                        $"changed {apiChanged}) (line 108)");
+                }
+
+                return;
+            }
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose("Plugin.Update: refreshing the loaded chests (queued " + _refreshQueued + ", api changed " +
+                           apiChanged + ")");
+        }
+
         _refreshQueued = false;
 
-        if (_installer != null) _installer.Refresh();
+        if (_installer != null)
+        {
+            _installer.Refresh();
+        }
+
         PrefabSets.Rebuild();
         ChestSnapPoints.RefreshAll();
     }
 
     private void OnDestroy()
     {
-        if (_cfgWatcher != null) { _cfgWatcher.Dispose(); _cfgWatcher = null; }
-        if (_installer != null) { _installer.Uninstall(); _installer = null; }
-        if (_harmony != null) _harmony.UnpatchSelf();
-        ModLog.Verbose("Plugin: destroyed (patches removed " + (_harmony != null) + ", installer released " + (_installer == null) + ")");
+        if (_cfgWatcher != null)
+        {
+            _cfgWatcher.Dispose();
+            _cfgWatcher = null;
+        }
+
+        if (_installer != null)
+        {
+            _installer.Uninstall();
+            _installer = null;
+        }
+
+        if (_harmony != null)
+        {
+            _harmony.UnpatchSelf();
+        }
+
+        ModLog.Verbose("Plugin: destroyed (patches removed " + (_harmony != null) + ", installer released " +
+                       (_installer == null) + ")");
     }
 }

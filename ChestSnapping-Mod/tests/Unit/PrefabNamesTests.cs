@@ -1,5 +1,5 @@
+using System.Collections.Generic;
 using System.Linq;
-using ChestSnapping;
 
 namespace ChestSnapping.Tests.Unit;
 
@@ -10,7 +10,7 @@ public class PrefabNamesTests
     [Test]
     public void Parse_SplitsOnCommaAndSemicolon_TrimsAndDropsBlanks()
     {
-        var set = PrefabNames.Parse(" a, b ;; c ,");
+        HashSet<string> set = PrefabNames.Parse(" a, b ;; c ,");
         Assert.That(set.OrderBy(x => x).ToArray(), Is.EqualTo(new[] { "a", "b", "c" }));
     }
 
@@ -25,7 +25,8 @@ public class PrefabNamesTests
     [Test]
     public void Parse_IsCaseInsensitive()
     {
-#pragma warning disable NUnit2014 // the set's own comparer is what is tested: Does.Contain would compare case-sensitively
+        // the set's own comparer is what is tested: Does.Contain would compare case-sensitively
+#pragma warning disable NUnit2014
         Assert.That(PrefabNames.Parse("Piece_Chest").Contains("piece_chest"), Is.True);
 #pragma warning restore NUnit2014
     }

@@ -1,15 +1,17 @@
 using System;
-using System.Linq;
 using FsCheck;
 
 namespace ChestSnapping.Tests.Unit;
 
-/// <summary>Property tests (FsCheck): the yaw alignment and the prefab name list hold for any input, not only the hand-picked cases.</summary>
+/// <summary>
+///     Property tests (FsCheck): the yaw alignment and the prefab name list hold for any input, not only the
+///     hand-picked cases.
+/// </summary>
 [TestFixture]
 public class SnappingPropertyTests
 {
-    static readonly Gen<float> Yaw = Props.GameFloat(1000f);
-    static readonly Gen<string> Name = Props.TextFrom("abcdefghij_XYZ019", 12);
+    private static readonly Gen<float> Yaw = Props.GameFloat(1000f);
+    private static readonly Gen<string> Name = Props.TextFrom("abcdefghij_XYZ019", 12);
 
     [Test]
     public void AlignedYaw_IsAlwaysInOneTurn()
@@ -45,7 +47,8 @@ public class SnappingPropertyTests
         {
             float d = ChestAlignment.Delta(a, b);
             float back = ChestAlignment.Delta(b, a);
-            return d >= -180.001f && d <= 180.001f && Math.Abs(d + back) < 0.01f || Math.Abs(Math.Abs(d) - 180f) < 0.01f;
+            return (d >= -180.001f && d <= 180.001f && Math.Abs(d + back) < 0.01f) ||
+                   Math.Abs(Math.Abs(d) - 180f) < 0.01f;
         }));
     }
 
@@ -66,7 +69,11 @@ public class SnappingPropertyTests
     {
         Props.Check(Prop.ForAll(Name.ToArbitrary(), Name.ToArbitrary(), (keep, drop) =>
         {
-            if (string.Equals(keep, drop, StringComparison.OrdinalIgnoreCase)) return true;
+            if (string.Equals(keep, drop, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
             string csv = PrefabNames.Append(PrefabNames.Append("", keep), drop);
             return PrefabNames.Parse(PrefabNames.Remove(csv, drop)).Contains(keep);
         }));
@@ -76,6 +83,7 @@ public class SnappingPropertyTests
     public void StripClone_UndoesTheCloneSuffix_AndIsIdempotentOnPlainNames()
     {
         Props.Check(Prop.ForAll(Name.ToArbitrary(), n =>
-            PrefabNames.StripClone(n + "(Clone)") == n && PrefabNames.StripClone(PrefabNames.StripClone(n)) == PrefabNames.StripClone(n)));
+            PrefabNames.StripClone(n + "(Clone)") == n &&
+            PrefabNames.StripClone(PrefabNames.StripClone(n)) == PrefabNames.StripClone(n)));
     }
 }

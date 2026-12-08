@@ -1,52 +1,99 @@
-﻿using System;
-using System.Collections.Generic;
+using System;
+using ChestSnapping.Core;
 using KydlCore.Common;
 using UnityEngine;
-using ChestSnapping.Core;
 
 namespace ChestSnapping;
 
 /// <summary>
-/// The box arithmetic under ChestSnapPoints (split out of it, release gate G04): the box of one collider and growing a bounds by a
-/// collider or by the visible meshes of a chest.
+///     The box arithmetic under ChestSnapPoints (split out of it, release gate G04): the box of one collider and
+///     growing a bounds by a collider or by the visible meshes of a chest.
 /// </summary>
 internal static class SnapBoundsMath
 {
     /// <summary>
-    /// Adds the meshes you actually see on a closed chest to the box: enabled, active (also every parent up to the root), not the "open" lid and not our debug markers.
-    /// Some chests (the Grausten chest) have a collider far smaller than the visible chest, so chests snapped into each other.
+    ///     Adds the meshes you actually see on a closed chest to the box: enabled, active (also every parent up to the
+    ///     root), not the "open" lid and not our debug markers. Some chests (the Grausten chest) have a collider far
+    ///     smaller than the visible chest, so chests snapped into each other.
     /// </summary>
-    internal static void EncapsulateVisibleMeshes(Transform root, Matrix4x4 worldToRoot, ref Bounds bounds, ref bool found)
+    internal static void EncapsulateVisibleMeshes(Transform root, Matrix4x4 worldToRoot, ref Bounds bounds,
+        ref bool found)
     {
-        if (RuleLog.IsOn()) ModLog.Every("SnapBoundsMath.EncapsulateVisibleMeshes", 2d, $"SnapBoundsMath.EncapsulateVisibleMeshes(root={root}, worldToRoot={worldToRoot}, bounds={bounds}, found={found})");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SnapBoundsMath.EncapsulateVisibleMeshes", 2d,
+                $"SnapBoundsMath.EncapsulateVisibleMeshes(root={root}, worldToRoot={worldToRoot}, bounds={bounds}, " +
+                $"found={found})");
+        }
+
         foreach (MeshRenderer mr in root.GetComponentsInChildren<MeshRenderer>(true))
         {
-            if (mr == null || !mr.enabled) continue;
+            if (mr == null || !mr.enabled)
+            {
+                continue;
+            }
 
             string name = mr.gameObject.name;
-            if (name == SnapMarkers.MarkerName || name.IndexOf("open", StringComparison.OrdinalIgnoreCase) >= 0) continue;
+            if (name == SnapMarkers.MarkerName || name.IndexOf("open", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                continue;
+            }
 
             bool active = true;
             for (Transform t = mr.transform; t != null && t != root.parent; t = t.parent)
-                if (!t.gameObject.activeSelf) { active = false; break; }
-            if (!active) continue;
+            {
+                if (!t.gameObject.activeSelf)
+                {
+                    active = false;
+                    break;
+                }
+            }
+
+            if (!active)
+            {
+                continue;
+            }
 
             MeshFilter mf = mr.GetComponent<MeshFilter>();
-            if (mf == null || mf.sharedMesh == null) continue;
+            if (mf == null || mf.sharedMesh == null)
+            {
+                continue;
+            }
 
-            Encapsulate(ref bounds, ref found, worldToRoot * mf.transform.localToWorldMatrix, mf.sharedMesh.bounds.center, mf.sharedMesh.bounds.size);
+            Encapsulate(ref bounds, ref found, worldToRoot * mf.transform.localToWorldMatrix,
+                mf.sharedMesh.bounds.center, mf.sharedMesh.bounds.size);
         }
     }
 
     internal static bool TryGetColliderBox(Collider col, out Vector3 center, out Vector3 size)
     {
-        if (RuleLog.IsOn()) ModLog.Every("SnapBoundsMath.TryGetColliderBox", 2d, $"SnapBoundsMath.TryGetColliderBox(col={col})");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SnapBoundsMath.TryGetColliderBox", 2d, $"SnapBoundsMath.TryGetColliderBox(col={col})");
+        }
+
         var box = col as BoxCollider;
         if (box != null)
         {
             center = box.center;
             size = box.size;
-            { if (RuleLog.IsOn()) ModLog.Every("SnapBoundsMath.TryGetColliderBox:388", 2d, $"SnapBoundsMath.TryGetColliderBox: returns true (line 388) - inputs (col={col})"); return true; }
+            {
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:388", 2d,
+                        $"SnapBoundsMath.TryGetColliderBox: returns true (line 84) - inputs (col={col})");
+                }
+
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Every("SnapBoundsMath.TryGetColliderBox:87", 2d,
+                            $"SnapBoundsMath.TryGetColliderBox: returns true (line 87) - inputs (col={col})");
+                    }
+
+                    return true;
+                }
+            }
         }
 
         var sphere = col as SphereCollider;
@@ -54,7 +101,23 @@ internal static class SnapBoundsMath
         {
             center = sphere.center;
             size = Vector3.one * (sphere.radius * 2f);
-            { if (RuleLog.IsOn()) ModLog.Every("SnapBoundsMath.TryGetColliderBox:396", 2d, $"SnapBoundsMath.TryGetColliderBox: returns true (line 396) - inputs (col={col})"); return true; }
+            {
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:396", 2d,
+                        $"SnapBoundsMath.TryGetColliderBox: returns true (line 100) - inputs (col={col})");
+                }
+
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Every("SnapBoundsMath.TryGetColliderBox:103", 2d,
+                            $"SnapBoundsMath.TryGetColliderBox: returns true (line 103) - inputs (col={col})");
+                    }
+
+                    return true;
+                }
+            }
         }
 
         var capsule = col as CapsuleCollider;
@@ -63,10 +126,34 @@ internal static class SnapBoundsMath
             float d = capsule.radius * 2f;
             float h = Mathf.Max(capsule.height, d);
             center = capsule.center;
-            size = capsule.direction == 0 ? new Vector3(h, d, d)
-                 : capsule.direction == 1 ? new Vector3(d, h, d)
-                 : new Vector3(d, d, h);
-            { if (RuleLog.IsOn()) ModLog.Every("SnapBoundsMath.TryGetColliderBox:408", 2d, $"SnapBoundsMath.TryGetColliderBox: returns true (line 408) - inputs (col={col})"); return true; }
+            // direction: 0 = X axis, 1 = Y axis, otherwise Z axis
+            size = new Vector3(d, d, h);
+            if (capsule.direction == 0)
+            {
+                size = new Vector3(h, d, d);
+            }
+            else if (capsule.direction == 1)
+            {
+                size = new Vector3(d, h, d);
+            }
+
+            {
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:408", 2d,
+                        $"SnapBoundsMath.TryGetColliderBox: returns true (line 120) - inputs (col={col})");
+                }
+
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Every("SnapBoundsMath.TryGetColliderBox:123", 2d,
+                            $"SnapBoundsMath.TryGetColliderBox: returns true (line 123) - inputs (col={col})");
+                    }
+
+                    return true;
+                }
+            }
         }
 
         var mc = col as MeshCollider;
@@ -74,18 +161,55 @@ internal static class SnapBoundsMath
         {
             center = mc.sharedMesh.bounds.center;
             size = mc.sharedMesh.bounds.size;
-            { if (RuleLog.IsOn()) ModLog.Every("SnapBoundsMath.TryGetColliderBox:416", 2d, $"SnapBoundsMath.TryGetColliderBox: returns true (line 416) - inputs (col={col})"); return true; }
+            {
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:416", 2d,
+                        $"SnapBoundsMath.TryGetColliderBox: returns true (line 136) - inputs (col={col})");
+                }
+
+                {
+                    if (RuleLog.IsOn())
+                    {
+                        ModLog.Every("SnapBoundsMath.TryGetColliderBox:139", 2d,
+                            $"SnapBoundsMath.TryGetColliderBox: returns true (line 139) - inputs (col={col})");
+                    }
+
+                    return true;
+                }
+            }
         }
 
         center = Vector3.zero;
         size = Vector3.zero;
-        { if (RuleLog.IsOn()) ModLog.Every("SnapBoundsMath.TryGetColliderBox:421", 2d, $"SnapBoundsMath.TryGetColliderBox: returns false (line 421) - inputs (col={col})"); return false; }
+        {
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("SnapBoundsMath.TryGetColliderBox:421", 2d,
+                    $"SnapBoundsMath.TryGetColliderBox: returns false (line 149) - inputs (col={col})");
+            }
+
+            {
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:152", 2d,
+                        $"SnapBoundsMath.TryGetColliderBox: returns false (line 152) - inputs (col={col})");
+                }
+
+                return false;
+            }
+        }
     }
 
-    /// <summary>Transforms the 8 corners of a local-space box by <paramref name="m"/> and grows the bounds.</summary>
+    /// <summary>Transforms the 8 corners of a local-space box by <paramref name="m" /> and grows the bounds.</summary>
     internal static void Encapsulate(ref Bounds bounds, ref bool found, Matrix4x4 m, Vector3 center, Vector3 size)
     {
-        if (RuleLog.IsOn()) ModLog.Every("SnapBoundsMath.Encapsulate", 2d, $"SnapBoundsMath.Encapsulate(bounds={bounds}, found={found}, m={m}, center={center}, size={size})");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SnapBoundsMath.Encapsulate", 2d,
+                $"SnapBoundsMath.Encapsulate(bounds={bounds}, found={found}, m={m}, center={center}, size={size})");
+        }
+
         Vector3 h = size * 0.5f;
 
         for (int i = 0; i < 8; i++)

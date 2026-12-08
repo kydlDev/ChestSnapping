@@ -1,5 +1,5 @@
-using System;
 using System.Reflection;
+using ChestSnapping.Core;
 using HarmonyLib;
 using KydlCore.Common;
 
@@ -8,7 +8,10 @@ namespace ChestSnapping;
 /// <summary>Applies the mod's Harmony patches (patching lives in Integrations/Harmony).</summary>
 internal static class PatchInstaller
 {
-    /// <summary>Applies every [HarmonyPatch] class of this assembly. Expected outcome: true when the patching ran without an exception.</summary>
+    /// <summary>
+    ///     Applies every [HarmonyPatch] class of this assembly. Expected outcome: true when the patching ran without an
+    ///     exception.
+    /// </summary>
     /// <param name="harmony">The Harmony instance of this mod.</param>
     /// <param name="assembly">The assembly that holds the patch classes.</param>
     /// <returns>True when patching worked.</returns>
@@ -29,8 +32,18 @@ internal static class PatchInstaller
         }
         catch (HarmonyException e)
         {
-            ModLog.Error("PatchInstaller: Harmony PatchAll failed - chests get no snap points. " + e.GetType().Name + ": " + e.Message);
-            return false;
+            ModLog.Error("PatchInstaller: Harmony PatchAll failed - chests get no snap points. " + e.GetType().Name +
+                         ": " + e.Message);
+            {
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("PatchInstaller.Apply:37", 2d,
+                        $"PatchInstaller.Apply: returns false (line 37) - inputs (harmony={harmony}, " +
+                        $"assembly={assembly})");
+                }
+
+                return false;
+            }
         }
     }
 }

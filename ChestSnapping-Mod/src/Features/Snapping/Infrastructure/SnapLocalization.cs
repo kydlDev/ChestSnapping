@@ -5,8 +5,8 @@ using KydlCore.Common;
 namespace ChestSnapping;
 
 /// <summary>
-/// The snap point GameObjects are named with "$tokens" so the vanilla "$msg_snapping &lt;name&gt;" message translates them.
-/// KydlCore Loc falls back to English for languages without a translation.
+///     The snap point GameObjects are named with "$tokens" so the vanilla "$msg_snapping &lt;name&gt;" message
+///     translates them. KydlCore Loc falls back to English for languages without a translation.
 /// </summary>
 internal static class SnapLocalization
 {
@@ -20,6 +20,9 @@ internal static class SnapLocalization
         }
 
         Loc.Register(english);
-        if (RuleLog.IsOn()) ModLog.Verbose($"SnapLocalization.Register: {english.Count} English snap point name(s) added");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"SnapLocalization.Register: {english.Count} English snap point name(s) added");
+        }
     }
 }

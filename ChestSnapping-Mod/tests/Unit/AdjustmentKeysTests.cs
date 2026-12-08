@@ -2,7 +2,10 @@ using System.Collections.Generic;
 
 namespace ChestSnapping.Tests.Unit;
 
-/// <summary>The naming and list rules of the per-prefab adjustments (config section "Offsets - prefab", entry names, the AdjustedPrefabs list).</summary>
+/// <summary>
+///     The naming and list rules of the per-prefab adjustments (config section "Offsets - prefab", entry names, the
+///     AdjustedPrefabs list).
+/// </summary>
 [TestFixture]
 public class AdjustmentKeysTests
 {
@@ -89,7 +92,8 @@ public class AdjustmentKeysTests
     [Test]
     public void ParseList_KeepsTheOrderAndDropsRepeatsAndBadNames()
     {
-        List<string> names = AdjustmentKeys.ParseList("piece_chest_wood, bad name, MyMod_Crate ,PIECE_CHEST_WOOD;;, other");
+        List<string> names =
+            AdjustmentKeys.ParseList("piece_chest_wood, bad name, MyMod_Crate ,PIECE_CHEST_WOOD;;, other");
 
         Assert.That(names, Is.EqualTo(new[] { "piece_chest_wood", "MyMod_Crate", "other" }));
     }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using ChestSnapping.Core;
 using KydlCore.Common;
@@ -11,32 +11,32 @@ internal static class PrefabSets
     /// <summary>Buildable containers that ship with the base game (prefab names, case-insensitive).</summary>
     internal static readonly string[] DefaultPrefabs =
     {
-        "piece_chest_wood",       // Wood chest
-        "piece_chest",            // Reinforced chest
-        "piece_chest_private",    // Private chest
+        "piece_chest_wood", // Wood chest
+        "piece_chest", // Reinforced chest
+        "piece_chest_private", // Private chest
         "piece_chest_blackmetal", // Blackmetal chest
-        "piece_chest_grausten",   // Grausten chest
-        "piece_chest_warderobe",  // Wardrobe
-        "piece_chest_barrel",     // Barrel
-        "piece_pot1",             // Pot 1 (and its cracked / red variants)
+        "piece_chest_grausten", // Grausten chest
+        "piece_chest_warderobe", // Wardrobe
+        "piece_chest_barrel", // Barrel
+        "piece_pot1", // Pot 1 (and its cracked / red variants)
         "piece_pot1_cracked",
         "piece_pot1_red",
-        "piece_pot2",             // Pot 2
+        "piece_pot2", // Pot 2
         "piece_pot2_cracked",
         "piece_pot2_red",
-        "piece_pot3",             // Pot 3
+        "piece_pot3", // Pot 3
         "piece_pot3_cracked",
-        "piece_pot3_red",
+        "piece_pot3_red"
     };
 
     /// <summary>Default + extra prefabs.</summary>
-    internal static HashSet<string> Included = new HashSet<string>(DefaultPrefabs, StringComparer.OrdinalIgnoreCase);
+    internal static HashSet<string> Included = new(DefaultPrefabs, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The prefabs of the ExtraPrefabs config entry.</summary>
-    internal static HashSet<string> ExtraSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    internal static HashSet<string> ExtraSet = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>The prefabs of the ExcludedPrefabs config entry.</summary>
-    internal static HashSet<string> Excluded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    internal static HashSet<string> Excluded = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Re-reads the config text (and the saved adjustments). Call after every config change.</summary>
     internal static void Rebuild()
@@ -47,7 +47,11 @@ internal static class PrefabSets
         var all = new HashSet<string>(DefaultPrefabs, StringComparer.OrdinalIgnoreCase);
         all.UnionWith(ExtraSet);
         Included = all;
-        if (RuleLog.IsOn()) ModLog.Every("PrefabSets.Rebuild", 2d, $"PrefabSets.Rebuild: {Included.Count} included ({ExtraSet.Count} extra), {Excluded.Count} excluded");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("PrefabSets.Rebuild", 2d,
+                $"PrefabSets.Rebuild: {Included.Count} included ({ExtraSet.Count} extra), {Excluded.Count} excluded");
+        }
 
         SnapAdjustments.Refresh();
     }

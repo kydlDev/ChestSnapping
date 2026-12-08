@@ -1,12 +1,15 @@
 using BepInEx.Configuration;
+using ChestSnapping.Core;
 using ChestSnapping.Presentation.Hub.Registration;
 using KydlCore.Common;
 using KydlCore.Core;
-using ChestSnapping.Core;
 
 namespace ChestSnapping.Bootstrap;
 
-/// <summary>Composition root: the mod's KY hub page (title + settings tab) and its features in the FeatureRegistry (MIGRATION_PLAN A4).</summary>
+/// <summary>
+///     Composition root: the mod's KY hub page (title + settings tab) and its features in the FeatureRegistry
+///     (MIGRATION_PLAN A4).
+/// </summary>
 internal sealed class ModInstaller
 {
     private readonly ConfigFile _config;
@@ -26,7 +29,8 @@ internal sealed class ModInstaller
         Current = this;
         bool page = HubTabs.RegisterModPage(_config);
         bool added = true;
-        foreach (IFeature feature in new IFeature[] { new SnappingFeature(), new AdjustmentsFeature(), new StackingFeature() })
+        foreach (IFeature feature in new IFeature[]
+                     { new SnappingFeature(), new AdjustmentsFeature(), new StackingFeature() })
         {
             OperationResponse<int> add = Features.Add(feature);
             if (!add.IsSuccess)
@@ -36,7 +40,15 @@ internal sealed class ModInstaller
             }
         }
 
-        { var returnedAt39 = page && added && Refresh(); if (RuleLog.IsOn()) ModLog.Verbose($"ModInstaller.Install: returns {returnedAt39} (line 39)"); return returnedAt39; }
+        {
+            bool returnedAt39 = page && added && Refresh();
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"ModInstaller.Install: returns {returnedAt39} (line 47)");
+            }
+
+            return returnedAt39;
+        }
     }
 
     internal bool Refresh()
@@ -51,7 +63,15 @@ internal sealed class ModInstaller
             ModLog.Verbose("ModInstaller: refresh - " + r);
         }
 
-        { var returnedAt54 = r.IsSuccess; if (RuleLog.IsOn()) ModLog.Every("ModInstaller.Refresh:54", 2d, $"ModInstaller.Refresh: returns {returnedAt54} (line 54)"); return returnedAt54; }
+        {
+            bool returnedAt54 = r.IsSuccess;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("ModInstaller.Refresh:70", 2d, $"ModInstaller.Refresh: returns {returnedAt54} (line 70)");
+            }
+
+            return returnedAt54;
+        }
     }
 
     internal bool Uninstall()
@@ -63,6 +83,14 @@ internal sealed class ModInstaller
             Current = null;
         }
 
-        { var returnedAt67 = r.IsSuccess && gone; if (RuleLog.IsOn()) ModLog.Verbose($"ModInstaller.Uninstall: returns {returnedAt67} (line 67)"); return returnedAt67; }
+        {
+            bool returnedAt67 = r.IsSuccess && gone;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"ModInstaller.Uninstall: returns {returnedAt67} (line 90)");
+            }
+
+            return returnedAt67;
+        }
     }
 }
