@@ -6,6 +6,15 @@
 - Needs KydlCore 1.2.3 or newer.
 - Internal clean-up only, no change in how chests snap or stack: long methods and classes are split into smaller ones, every method logs for the debug log, and the code passes the Sonar and class-size checks.
 
+### Testing
+- Unit tests: 113 passed.
+- Integration tests: 96 passed.
+- Coverage of the testable code: 100%. Mutation testing (Stryker): 92.8% of the mutants are caught by the tests.
+- Performance benchmarks (BenchmarkDotNet): 7.
+- Static analysis (SonarQube): no Medium or High issues.
+- TestLab tests (in game with DrakesTestLab): the full suite of 26 tests per run, run 3 times in a row on the release build, all green (the release requirement).
+- Visual tests: 0 (the mod has no icons or 3D views of its own to check).
+
 ## 2.1.2
 
 ### New
