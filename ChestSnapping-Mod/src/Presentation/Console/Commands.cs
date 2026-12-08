@@ -5,11 +5,15 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using ChestSnapping.Configuration;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Adjustments.Infrastructure;
+using ChestSnapping.Features.Snapping.Domain;
+using ChestSnapping.Features.Snapping.Infrastructure;
 using KydlCore.Common;
 using UnityEngine;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Presentation.Console;
 
 /// <summary>Shared helpers for the chestsnap_* console commands.</summary>
 internal static class CommandUtil
@@ -21,7 +25,7 @@ internal static class CommandUtil
             ModLog.Verbose($"CommandUtil.Print(text={text})");
         }
 
-        Console.instance.Print(text);
+        global::Console.instance.Print(text);
     }
 
     /// <summary>Accepts "0.05" and "0,05", whatever the OS language is.</summary>

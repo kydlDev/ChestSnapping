@@ -3,7 +3,7 @@
 using System;
 using ChestSnapping.Core;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Snapping.Domain;
 
 /// <summary>Pure rotation rule for chests that snap to another chest (no game types, unit-tested).</summary>
 internal static class ChestAlignment

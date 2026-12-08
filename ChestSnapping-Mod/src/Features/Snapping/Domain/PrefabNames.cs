@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using ChestSnapping.Core;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Snapping.Domain;
 
 /// <summary>
 ///     Pure helpers for the prefab-name lists of the config (comma separated, case-insensitive). No game types.

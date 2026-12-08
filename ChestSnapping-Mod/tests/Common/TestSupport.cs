@@ -1,10 +1,10 @@
-// TestSupport.cs - Where things are, found by walking up from the test assembly to the folder that holds ...
+// TestSupport.cs - test helpers: repo paths, the built mod assembly and the game DLL resolver.
 
 using System;
 using System.IO;
 using System.Reflection;
 
-namespace ChestSnapping.Tests;
+namespace ChestSnapping.Tests.Common;
 
 /// <summary>
 ///     Where things are, found by walking up from the test assembly to the folder that holds Directory.Build.props.
@@ -13,7 +13,18 @@ internal static class TestPaths
 {
     private static string _testsRoot;
 
-    /// ChestSnapping-Mod\tests
+    /// <summary>
+    ///     The mod's id. A property, not a constant, so a check such as <see cref="IsKydlTools" /> compiles without
+    ///     CS0162.
+    /// </summary>
+    public static string ModId { get; } = "ChestSnapping";
+
+    /// <summary>
+    ///     KydlTools is the user's development mod, never released: a few release rules do not apply to it.
+    /// </summary>
+    public static bool IsKydlTools => string.Equals(ModId, "KydlTools", StringComparison.Ordinal);
+
+    /// {{MOD_DIR}}\tests
     public static string TestsRoot
     {
         get
@@ -39,10 +50,10 @@ internal static class TestPaths
         }
     }
 
-    /// ChestSnapping-Mod: the parent of tests (MIGRATION_PLAN A1).
+    /// {{MOD_DIR}}: the parent of tests (MIGRATION_PLAN A1).
     public static string ModDir => Directory.GetParent(TestsRoot).FullName;
 
-    /// The project root (the repo root): parent of ChestSnapping-Mod.
+    /// The project root (the repo root): parent of {{MOD_DIR}}.
     public static string ProjectRoot => Directory.GetParent(ModDir).FullName;
 
     /// src of the mod.
@@ -51,16 +62,16 @@ internal static class TestPaths
     /// The TestLab suite folder of this mod.
     public static string SuiteDir => Path.Combine(TestsRoot, "TestLab", "suites", "ChestSnapping");
 
-    /// Game / BepInEx DLLs: the central <workspace>
-    ///     \Claude\ref. KYDL_REF_DIR overrides (e.g. the installed game's Managed folder).
+    /// Game / BepInEx DLLs: the central ..\Claude\ref. KYDL_REF_DIR overrides (e.g. the installed game's Managed
+    /// folder).
     public static string RefDir =>
         Env("KYDL_REF_DIR") ?? Path.GetFullPath(Path.Combine(ProjectRoot, "..", "Claude", "ref"));
 
     /// The built mod (the copy in assets\ is the real one, MIGRATION_PLAN A8). KYDL_MOD_DLL overrides.
     public static string ModDll => Env("KYDL_MOD_DLL") ?? Path.Combine(ModDir, "assets", "ChestSnapping.dll");
 
-    /// KydlCore.dll, which every mod requires: the built KydlCore next to this project ( <workspace>
-    ///     \KydlCore). KYDL_CORE_DLL overrides.
+    /// KydlCore.dll, which every mod requires: the built KydlCore next to this project (..\KydlCore). KYDL_CORE_DLL
+    /// overrides.
     public static string CoreDll
     {
         get
@@ -114,15 +125,9 @@ internal static class ModAssembly
                 TestPaths.ModDll);
         }
 
-        // test-quality run (KydlQuality=true, _agent\tools\test-quality.ps1): the mod is a project reference and
-        // Stryker mutates / instruments THAT assembly in the default load context. LoadFrom(path) can hand the tests
-        // another copy, so no mutant would ever be covered or killed.
-        if (Environment.GetEnvironmentVariable("KydlQuality") == "true")
-        {
-            return _asm = Assembly.Load(new AssemblyName(Path.GetFileNameWithoutExtension(TestPaths.ModDll)));
-        }
-
+#pragma warning disable S3885 // false positive: the tests need the DLL Location
         return _asm = Assembly.LoadFrom(TestPaths.ModDll);
+#pragma warning restore S3885
     }
 
     private static Assembly CoreAsm()
@@ -140,7 +145,9 @@ internal static class ModAssembly
             }
         }
 
+#pragma warning disable S3885 // false positive: the tests need the DLL Location
         return _core = Assembly.LoadFrom(TestPaths.CoreDll);
+#pragma warning restore S3885
     }
 
     public static Type Type(string fullName)
@@ -229,8 +236,9 @@ internal static class ModAssembly
 
 /// Makes the test process find game / BepInEx assemblies in the ref folder, and KydlCore.dll in KydlCore's build
 /// folder, when something asks for them.
-[SetUpFixture]
-public sealed class GameAssemblyResolver
+// each test project derives one [SetUpFixture] from this in its own root namespace (NUnit runs a set-up fixture only
+// for the tests in its namespace and below)
+public abstract class GameAssemblyResolver
 {
     [OneTimeSetUp]
     public void Install()

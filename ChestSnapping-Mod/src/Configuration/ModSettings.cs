@@ -4,9 +4,10 @@ using System.Collections;
 using System.Reflection;
 using BepInEx.Configuration;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Adjustments.Infrastructure;
 using KydlCore.Common;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Configuration;
 
 /// <summary>
 ///     Player config (BepInEx entries, bound once from Plugin.Awake). Everything here is something a player may change.

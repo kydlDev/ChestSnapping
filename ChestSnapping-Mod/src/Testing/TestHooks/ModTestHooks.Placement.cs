@@ -5,12 +5,13 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Text;
+using ChestSnapping.Features.Snapping.Infrastructure;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace ChestSnapping.Testing;
+namespace ChestSnapping.Testing.TestHooks;
 
 /// <summary>
 ///     Hooks that place chests for real (stack, side by side, rows) and measure the result. Part of

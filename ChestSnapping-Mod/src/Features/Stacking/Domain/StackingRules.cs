@@ -2,7 +2,7 @@
 
 using ChestSnapping.Core;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Stacking.Domain;
 
 /// <summary>Pure stacking rule (no game types, unit-tested).</summary>
 internal static class StackingRules

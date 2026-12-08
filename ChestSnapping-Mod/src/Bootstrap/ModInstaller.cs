@@ -2,6 +2,9 @@
 
 using BepInEx.Configuration;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Adjustments.Infrastructure;
+using ChestSnapping.Features.Snapping.Infrastructure;
+using ChestSnapping.Features.Stacking.Infrastructure;
 using ChestSnapping.Presentation.Hub.Registration;
 using KydlCore.Common;
 using KydlCore.Core;

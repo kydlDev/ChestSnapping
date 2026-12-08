@@ -3,11 +3,13 @@
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using ChestSnapping.Configuration;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Snapping.Infrastructure;
 using HarmonyLib;
 using KydlCore.Common;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Integrations.Harmony;
 
 /// <summary>
 ///     Keeps a stacked chest alive. WearNTear.UpdateSupport skips every neighbour whose m_supports is false, so a chest

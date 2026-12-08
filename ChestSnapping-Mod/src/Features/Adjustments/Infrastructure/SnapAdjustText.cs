@@ -4,10 +4,11 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Snapping.Infrastructure;
 using KydlCore.Common;
 using UnityEngine;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Adjustments.Infrastructure;
 
 /// <summary>
 ///     The text side of the saved adjustments (split out of SnapAdjustments, release gate G04): reads the old

@@ -1,5 +1,7 @@
 // FunctionsTests.cs - Which functionalities are on: the pure rule in Functions
 
+using ChestSnapping.Core;
+
 namespace ChestSnapping.Tests.Unit;
 
 /// <summary>Which functionalities are on: the pure rule in Functions.</summary>

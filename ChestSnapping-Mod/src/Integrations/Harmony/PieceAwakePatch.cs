@@ -1,10 +1,11 @@
 // PieceAwakePatch.cs - Piece.Awake runs for placed pieces AND for the placement ghost, so both the ...
 
 using ChestSnapping.Core;
+using ChestSnapping.Features.Snapping.Infrastructure;
 using HarmonyLib;
 using KydlCore.Common;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Integrations.Harmony;
 
 /// <summary>
 ///     Piece.Awake runs for placed pieces AND for the placement ghost, so both the thing you are holding and the things

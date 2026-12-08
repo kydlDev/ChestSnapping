@@ -1,12 +1,14 @@
-// ChestSnappingApi.cs - Public API for other mods: make their storage chests known to ChestSnapping, ...
+// ChestRegistry.cs - Public API for other mods: make their storage chests known to ChestSnapping, ...
 
 using System;
 using System.Collections.Generic;
+using ChestSnapping.Configuration;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Snapping.Infrastructure;
 using KydlCore.Common;
 using UnityEngine;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Integrations.Api;
 
 /// <summary>
 ///     Public API for other mods: make their storage chests known to ChestSnapping, so they get snap points ([Prefabs]
@@ -18,7 +20,7 @@ namespace ChestSnapping;
 ///     Registering before ChestSnapping has loaded is fine (the names are kept). Call from the main thread (Awake /
 ///     game start).
 /// </summary>
-public static class ChestSnappingApi
+public static class ChestRegistry
 {
     /// <summary>Increases when a method is added or changes meaning, so a caller can check what it talks to.</summary>
     public const int ApiVersion = 1;
@@ -38,7 +40,7 @@ public static class ChestSnappingApi
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"ChestSnappingApi.RegisterChest: returns {!blank} (blank name) - inputs " +
+                    $"ChestRegistry.RegisterChest: returns {!blank} (blank name) - inputs " +
                     $"(prefabName={prefabName})");
             }
 
@@ -57,7 +59,7 @@ public static class ChestSnappingApi
             registered = Registered.Contains(name);
         }
 
-        ModLog.Verbose("ChestSnappingApi: RegisterChest " + name + " -> " + registered);
+        ModLog.Verbose("ChestRegistry: RegisterChest " + name + " -> " + registered);
         return registered;
     }
 
@@ -74,7 +76,7 @@ public static class ChestSnappingApi
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"ChestSnappingApi.UnregisterChest: returns {blank} (a blank name is never registered) - inputs " +
+                    $"ChestRegistry.UnregisterChest: returns {blank} (a blank name is never registered) - inputs " +
                     $"(prefabName={prefabName})");
             }
 
@@ -93,7 +95,7 @@ public static class ChestSnappingApi
             gone = !Registered.Contains(name);
         }
 
-        ModLog.Verbose("ChestSnappingApi: UnregisterChest " + name + " -> " + gone);
+        ModLog.Verbose("ChestRegistry: UnregisterChest " + name + " -> " + gone);
         return gone;
     }
 
@@ -106,14 +108,14 @@ public static class ChestSnappingApi
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnappingApi.IsChest", RuleLog.StatusSeconds, $"ChestSnappingApi.IsChest(chest={chest})");
+            ModLog.Every("ChestRegistry.IsChest", RuleLog.StatusSeconds, $"ChestRegistry.IsChest(chest={chest})");
         }
 
         bool isChest = chest != null && ChestSnapPoints.IsChest(chest);
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnappingApi.IsChest:69", RuleLog.StatusSeconds,
-                $"ChestSnappingApi.IsChest: returns {isChest}");
+            ModLog.Every("ChestRegistry.IsChest:69", RuleLog.StatusSeconds,
+                $"ChestRegistry.IsChest: returns {isChest}");
         }
 
         return isChest;
@@ -126,7 +128,7 @@ public static class ChestSnappingApi
         bool stackingOn = ModSettings.StackingOn;
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"ChestSnappingApi.IsStackingOn: returns {stackingOn}");
+            ModLog.Verbose($"ChestRegistry.IsStackingOn: returns {stackingOn}");
         }
 
         return stackingOn;
@@ -136,8 +138,8 @@ public static class ChestSnappingApi
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnappingApi.Contains", RuleLog.StatusSeconds,
-                $"ChestSnappingApi.Contains(prefabName={prefabName})");
+            ModLog.Every("ChestRegistry.Contains", RuleLog.StatusSeconds,
+                $"ChestRegistry.Contains(prefabName={prefabName})");
         }
 
         lock (Gate)
@@ -145,8 +147,8 @@ public static class ChestSnappingApi
             bool registered = Registered.Contains(prefabName);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnappingApi.Contains:83", RuleLog.StatusSeconds,
-                    $"ChestSnappingApi.Contains: returns {registered}");
+                ModLog.Every("ChestRegistry.Contains:83", RuleLog.StatusSeconds,
+                    $"ChestRegistry.Contains: returns {registered}");
             }
 
             return registered;
@@ -162,8 +164,8 @@ public static class ChestSnappingApi
         _refreshPending = false;
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnappingApi.TakeRefreshRequest:92", RuleLog.StatusSeconds,
-                $"ChestSnappingApi.TakeRefreshRequest: returns {pending}");
+            ModLog.Every("ChestRegistry.TakeRefreshRequest:92", RuleLog.StatusSeconds,
+                $"ChestRegistry.TakeRefreshRequest: returns {pending}");
         }
 
         return pending;

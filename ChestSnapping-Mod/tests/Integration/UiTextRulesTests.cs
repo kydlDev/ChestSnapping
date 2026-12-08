@@ -3,6 +3,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
+using ChestSnapping.Tests.Common;
 
 namespace ChestSnapping.Tests.Integration;
 

@@ -1,7 +1,9 @@
 // HubTabs.cs - What ChestSnapping declares to the KY hub (F6, MIGRATION_PLAN B11): its title, its ...
 
 using BepInEx.Configuration;
+using ChestSnapping.Bootstrap;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Adjustments.Domain;
 using ChestSnapping.Presentation.Hub.Pages;
 using KydlCore.Common;
 using KydlCore.Features.Hub.Contracts;

@@ -7,6 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
+using ChestSnapping.Tests.Common;
 
 namespace ChestSnapping.Tests.Integration;
 

@@ -1,12 +1,14 @@
 // SnapRangePatch.cs - Player.FindClosestSnapPoints(ghost, maxSnapDistance, ...) is called with a fixed ...
 
 using System.Collections.Generic;
+using ChestSnapping.Configuration;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Snapping.Infrastructure;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Integrations.Harmony;
 
 /// <summary>
 ///     Player.FindClosestSnapPoints(ghost, maxSnapDistance, ...) is called with a fixed 0.5 m. For a chest ghost the

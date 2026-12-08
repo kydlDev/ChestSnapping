@@ -3,11 +3,15 @@
 using System;
 using System.Collections.Generic;
 using BepInEx.Configuration;
+using ChestSnapping.Configuration;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Adjustments.Domain;
+using ChestSnapping.Features.Snapping.Domain;
+using ChestSnapping.Features.Snapping.Infrastructure;
 using KydlCore.Common;
 using UnityEngine;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Adjustments.Infrastructure;
 
 /// <summary>
 ///     Per-prefab tweaks applied on top of the automatically computed snap point positions. All values are in meters,

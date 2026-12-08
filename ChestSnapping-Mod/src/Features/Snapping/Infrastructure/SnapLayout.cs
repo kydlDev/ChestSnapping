@@ -7,7 +7,7 @@ using ChestSnapping.Core;
 using KydlCore.Common;
 using UnityEngine;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Snapping.Infrastructure;
 
 internal struct SnapDef
 {

@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using ChestSnapping.Tests.Common;
 
 namespace ChestSnapping.Tests.Integration;
 
@@ -21,7 +22,7 @@ public class SettingsTests
     private static List<object> Tunables()
     {
         var list = new List<object>();
-        foreach (FieldInfo f in ModAssembly.Type("ChestSnapping.ModSettings").GetFields(Static))
+        foreach (FieldInfo f in ModAssembly.Type("ChestSnapping.Configuration.ModSettings").GetFields(Static))
         {
             if (f.FieldType.IsGenericType && f.FieldType.GetGenericTypeDefinition().Name == "Tunable`1")
             {

@@ -3,6 +3,7 @@
 using System;
 using System.Linq;
 using System.Reflection;
+using ChestSnapping.Tests.Common;
 
 namespace ChestSnapping.Tests.Integration;
 

@@ -1,11 +1,14 @@
 // StackingPatch.cs - Lets a chest be placed on another chest. Vanilla refuses it only because the ...
 
+using ChestSnapping.Configuration;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Snapping.Infrastructure;
+using ChestSnapping.Features.Stacking.Domain;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Integrations.Harmony;
 
 /// <summary>
 ///     Lets a chest be placed on another chest. Vanilla refuses it only because the chest you aim at has

@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using ChestSnapping.Core;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Adjustments.Domain;
 
 /// <summary>
 ///     Pure naming rules of the per-prefab adjustments: which config section and which entry names hold which value,

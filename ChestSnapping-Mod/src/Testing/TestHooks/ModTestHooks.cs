@@ -2,13 +2,17 @@
 
 using System;
 using ChestSnapping.Bootstrap;
+using ChestSnapping.Features.Adjustments.Domain;
+using ChestSnapping.Features.Adjustments.Infrastructure;
+using ChestSnapping.Features.Snapping.Infrastructure;
+using ChestSnapping.Integrations.Harmony;
 using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Features.Hub.Contracts;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace ChestSnapping.Testing;
+namespace ChestSnapping.Testing.TestHooks;
 
 /// <summary>
 ///     KydlCore D-084: hooks for DrakesTestLab (tests/TestLab/suites/ChestSnapping). They read the real prefabs of the

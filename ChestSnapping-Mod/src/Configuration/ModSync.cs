@@ -1,6 +1,7 @@
 // ModSync.cs - Network compatibility and the server's say over its settings, through KydlCore 1.2.0's ...
 
 using BepInEx.Configuration;
+using ChestSnapping.Bootstrap;
 using ChestSnapping.Core;
 using KydlCore.Common;
 using KydlCore.ServerSync;

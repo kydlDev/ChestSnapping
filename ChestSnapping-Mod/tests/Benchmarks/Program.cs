@@ -2,7 +2,7 @@
 
 using BenchmarkDotNet.Running;
 
-namespace ChestSnapping.Benchmarks;
+namespace ChestSnapping.Tests.Benchmarks;
 
 /// Entry point. Pass the arguments on (filter, job): without them BenchmarkDotNet ignores the command line.
 public static class Program

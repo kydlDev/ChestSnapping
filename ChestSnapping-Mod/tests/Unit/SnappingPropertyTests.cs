@@ -1,6 +1,8 @@
 // SnappingPropertyTests.cs - Property tests (FsCheck): the yaw alignment and the prefab name list hold for any ...
 
 using System;
+using ChestSnapping.Features.Snapping.Domain;
+using ChestSnapping.Tests.Common;
 using FsCheck;
 
 namespace ChestSnapping.Tests.Unit;

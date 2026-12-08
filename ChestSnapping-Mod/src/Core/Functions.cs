@@ -1,8 +1,6 @@
 // Functions.cs - Pure rules that need no game types (unit-tested)
 
-using ChestSnapping.Core;
-
-namespace ChestSnapping;
+namespace ChestSnapping.Core;
 
 /// <summary>Pure rules that need no game types (unit-tested).</summary>
 internal static class Functions

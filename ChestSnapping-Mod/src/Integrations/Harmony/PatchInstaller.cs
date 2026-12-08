@@ -5,7 +5,7 @@ using ChestSnapping.Core;
 using HarmonyLib;
 using KydlCore.Common;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Integrations.Harmony;
 
 /// <summary>Applies the mod's Harmony patches (patching lives in Integrations/Harmony).</summary>
 internal static class PatchInstaller
@@ -17,7 +17,7 @@ internal static class PatchInstaller
     /// <param name="harmony">The Harmony instance of this mod.</param>
     /// <param name="assembly">The assembly that holds the patch classes.</param>
     /// <returns>True when patching worked.</returns>
-    internal static bool Apply(Harmony harmony, Assembly assembly)
+    internal static bool Apply(HarmonyLib.Harmony harmony, Assembly assembly)
     {
         int count = 0;
         bool patched = false;

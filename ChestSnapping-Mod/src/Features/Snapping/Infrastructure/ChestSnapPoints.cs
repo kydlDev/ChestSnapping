@@ -2,13 +2,17 @@
 
 using System;
 using System.Collections.Generic;
+using ChestSnapping.Configuration;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Adjustments.Infrastructure;
+using ChestSnapping.Features.Snapping.Domain;
+using ChestSnapping.Integrations.Api;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Snapping.Infrastructure;
 
 internal static class ChestSnapPoints
 {
@@ -192,7 +196,7 @@ internal static class ChestSnapPoints
             return "default";
         }
 
-        if (ChestSnappingApi.Contains(name))
+        if (ChestRegistry.Contains(name))
         {
             if (RuleLog.IsOn())
             {

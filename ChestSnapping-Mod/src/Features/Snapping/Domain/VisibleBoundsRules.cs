@@ -2,7 +2,7 @@
 
 using ChestSnapping.Core;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Snapping.Domain;
 
 /// <summary>
 ///     Pure rule: does a chest's snap box include its visible meshes (not only its colliders)? Three settings decide:

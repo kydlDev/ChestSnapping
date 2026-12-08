@@ -1,6 +1,7 @@
 // PrefabNamesBlankEntryTests.cs - Blank list entries ("a, ,b") are dropped by Parse and Remove (found by ...
 
 using System.Collections.Generic;
+using ChestSnapping.Features.Snapping.Domain;
 
 namespace ChestSnapping.Tests.Unit;
 

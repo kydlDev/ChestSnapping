@@ -2,7 +2,7 @@
 
 using System;
 
-namespace ChestSnapping.Testing;
+namespace ChestSnapping.Testing.TestHooks;
 
 /// <summary>
 ///     A test hook could not do its job (prefab missing, no bounds, no chest): DrakesTestLab shows the message as the

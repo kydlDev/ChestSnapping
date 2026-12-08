@@ -5,7 +5,7 @@ using KydlCore.Common;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Snapping.Infrastructure;
 
 /// <summary>
 ///     Optional debug view (console: chestsnap_show). Draws a small sphere on every snap point of every chest that has

@@ -1,6 +1,7 @@
 // AdjustmentKeysTests.cs - The naming and list rules of the per-prefab adjustments (config section "Offsets - ...
 
 using System.Collections.Generic;
+using ChestSnapping.Features.Adjustments.Domain;
 
 namespace ChestSnapping.Tests.Unit;
 

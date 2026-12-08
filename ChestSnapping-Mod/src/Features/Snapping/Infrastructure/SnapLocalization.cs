@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using ChestSnapping.Core;
 using KydlCore.Common;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Snapping.Infrastructure;
 
 /// <summary>
 ///     The snap point GameObjects are named with "$tokens" so the vanilla "$msg_snapping &lt;name&gt;" message

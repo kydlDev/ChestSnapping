@@ -5,13 +5,16 @@ using System.IO;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Bootstrap;
-using ChestSnapping.Bootstrap;
 using ChestSnapping.Configuration;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Snapping.Infrastructure;
+using ChestSnapping.Integrations.Api;
+using ChestSnapping.Integrations.Harmony;
+using ChestSnapping.Presentation.Console;
 using HarmonyLib;
 using KydlCore.Common;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Bootstrap;
 
 /// <summary>
 ///     Adds vanilla-style "snappoint" children to chests/containers so they take part in Valheim's built-in snap
@@ -98,7 +101,7 @@ public class Plugin : BaseUnityPlugin
             _cfgWatcher.Tick();
         }
 
-        bool apiChanged = ChestSnappingApi.TakeRefreshRequest();
+        bool apiChanged = ChestRegistry.TakeRefreshRequest();
         if (!_refreshQueued && !apiChanged)
         {
             if (RuleLog.IsOn())

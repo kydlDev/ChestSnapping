@@ -5,7 +5,7 @@ using ChestSnapping.Core;
 using KydlCore.Common;
 using UnityEngine;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Snapping.Infrastructure;
 
 /// <summary>
 ///     The box arithmetic under ChestSnapPoints (split out of it, release gate G04): the box of one collider and

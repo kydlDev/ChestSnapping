@@ -2,10 +2,13 @@
 
 using System;
 using System.Collections.Generic;
+using ChestSnapping.Configuration;
 using ChestSnapping.Core;
+using ChestSnapping.Features.Adjustments.Infrastructure;
+using ChestSnapping.Features.Snapping.Domain;
 using KydlCore.Common;
 
-namespace ChestSnapping;
+namespace ChestSnapping.Features.Snapping.Infrastructure;
 
 /// <summary>The parsed prefab lists of the config: built-in chests, extra chests, excluded chests.</summary>
 internal static class PrefabSets

@@ -1,8 +1,10 @@
 // SnappingBenchmarks.cs - Snap rules: the yaw alignment runs every frame while a chest ghost is held near ...
 
 using BenchmarkDotNet.Attributes;
+using ChestSnapping.Features.Snapping.Domain;
+using ChestSnapping.Features.Stacking.Domain;
 
-namespace ChestSnapping.Benchmarks;
+namespace ChestSnapping.Tests.Benchmarks;
 
 /// <summary>
 ///     Snap rules: the yaw alignment runs every frame while a chest ghost is held near another chest; the name list

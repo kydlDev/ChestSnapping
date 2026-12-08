@@ -1,9 +1,12 @@
-// Props.cs - Property-based tests (Claude\testing\TEST_QUALITY.md). A property is a rule that must hold for ...
+// Props.cs - the FsCheck runner of the property-based tests (runs, shrinking, seed).
 
 using System;
 using FsCheck;
+// an alias, not a plain "Configuration": the mod has a namespace called Configuration, and the Rider cleanup removes a
+// qualifier it thinks is redundant
+using CheckConfig = FsCheck.Configuration;
 
-namespace ChestSnapping.Tests;
+namespace ChestSnapping.Tests.Common;
 
 /// <summary>
 ///     Property-based tests (Claude\testing\TEST_QUALITY.md). A property is a rule that must hold for EVERY input;
@@ -19,9 +22,7 @@ internal static class Props
 
     public static void Check(Property property, int runs = DefaultRuns)
     {
-        Configuration
-            config = Configuration
-                .QuickThrowOnFailure; // qualified: a mod namespace called Configuration would shadow it
+        CheckConfig config = CheckConfig.QuickThrowOnFailure;
         config.MaxNbOfTest = runs;
         config.QuietOnSuccess = true;
         property.Check(config);
