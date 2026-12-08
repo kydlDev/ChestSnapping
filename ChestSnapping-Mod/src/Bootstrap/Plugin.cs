@@ -24,7 +24,7 @@ namespace ChestSnapping.Bootstrap;
 /// </summary>
 [BepInPlugin(ModGuid, ModName, ModVersion)]
 [BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid,
-    "1.2.0")] // the KY hub (manifest: KydlDev-KydlCore-1.1.3, same version)
+    "1.2.3")] // the KY hub (manifest: KydlDev-KydlCore-1.2.3, same version)
 // Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly - MIGRATION_PLAN part 0).
 public sealed class Plugin : BaseUnityPlugin, IDisposable
 {
