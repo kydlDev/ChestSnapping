@@ -1,3 +1,5 @@
+// ModSettings.cs - Player config (BepInEx entries, bound once from Plugin.Awake). Everything here is ...
+
 using System.Collections;
 using System.Reflection;
 using BepInEx.Configuration;
@@ -92,7 +94,8 @@ internal static class ModSettings
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ModSettings.Old:92", 2d, $"ModSettings.Old: returns true (line 92) - inputs (c={c})");
+                    ModLog.Every("ModSettings.Old:92", RuleLog.StatusSeconds,
+                        $"ModSettings.Old: returns true (line 92) - inputs (c={c})");
                 }
 
                 return true;

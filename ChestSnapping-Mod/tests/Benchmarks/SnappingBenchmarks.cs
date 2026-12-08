@@ -1,3 +1,5 @@
+// SnappingBenchmarks.cs - Snap rules: the yaw alignment runs every frame while a chest ghost is held near ...
+
 using BenchmarkDotNet.Attributes;
 
 namespace ChestSnapping.Benchmarks;

@@ -1,3 +1,5 @@
+// SnapBoundsMath.cs - The box arithmetic under ChestSnapPoints (split out of it, release gate G04): ...
+
 using System;
 using ChestSnapping.Core;
 using KydlCore.Common;
@@ -21,7 +23,7 @@ internal static class SnapBoundsMath
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapBoundsMath.EncapsulateVisibleMeshes", 2d,
+            ModLog.Every("SnapBoundsMath.EncapsulateVisibleMeshes", RuleLog.StatusSeconds,
                 $"SnapBoundsMath.EncapsulateVisibleMeshes(root={root}, worldToRoot={worldToRoot}, bounds={bounds}, " +
                 $"found={found})");
         }
@@ -69,7 +71,8 @@ internal static class SnapBoundsMath
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapBoundsMath.TryGetColliderBox", 2d, $"SnapBoundsMath.TryGetColliderBox(col={col})");
+            ModLog.Every("SnapBoundsMath.TryGetColliderBox", RuleLog.StatusSeconds,
+                $"SnapBoundsMath.TryGetColliderBox(col={col})");
         }
 
         var box = col as BoxCollider;
@@ -80,14 +83,14 @@ internal static class SnapBoundsMath
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:388", 2d,
+                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:388", RuleLog.StatusSeconds,
                         $"SnapBoundsMath.TryGetColliderBox: returns true (line 84) - inputs (col={col})");
                 }
 
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("SnapBoundsMath.TryGetColliderBox:87", 2d,
+                        ModLog.Every("SnapBoundsMath.TryGetColliderBox:87", RuleLog.StatusSeconds,
                             $"SnapBoundsMath.TryGetColliderBox: returns true (line 87) - inputs (col={col})");
                     }
 
@@ -104,14 +107,14 @@ internal static class SnapBoundsMath
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:396", 2d,
+                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:396", RuleLog.StatusSeconds,
                         $"SnapBoundsMath.TryGetColliderBox: returns true (line 100) - inputs (col={col})");
                 }
 
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("SnapBoundsMath.TryGetColliderBox:103", 2d,
+                        ModLog.Every("SnapBoundsMath.TryGetColliderBox:103", RuleLog.StatusSeconds,
                             $"SnapBoundsMath.TryGetColliderBox: returns true (line 103) - inputs (col={col})");
                     }
 
@@ -140,14 +143,14 @@ internal static class SnapBoundsMath
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:408", 2d,
+                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:408", RuleLog.StatusSeconds,
                         $"SnapBoundsMath.TryGetColliderBox: returns true (line 120) - inputs (col={col})");
                 }
 
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("SnapBoundsMath.TryGetColliderBox:123", 2d,
+                        ModLog.Every("SnapBoundsMath.TryGetColliderBox:123", RuleLog.StatusSeconds,
                             $"SnapBoundsMath.TryGetColliderBox: returns true (line 123) - inputs (col={col})");
                     }
 
@@ -164,14 +167,14 @@ internal static class SnapBoundsMath
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:416", 2d,
+                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:416", RuleLog.StatusSeconds,
                         $"SnapBoundsMath.TryGetColliderBox: returns true (line 136) - inputs (col={col})");
                 }
 
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("SnapBoundsMath.TryGetColliderBox:139", 2d,
+                        ModLog.Every("SnapBoundsMath.TryGetColliderBox:139", RuleLog.StatusSeconds,
                             $"SnapBoundsMath.TryGetColliderBox: returns true (line 139) - inputs (col={col})");
                     }
 
@@ -185,14 +188,14 @@ internal static class SnapBoundsMath
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapBoundsMath.TryGetColliderBox:421", 2d,
+                ModLog.Every("SnapBoundsMath.TryGetColliderBox:421", RuleLog.StatusSeconds,
                     $"SnapBoundsMath.TryGetColliderBox: returns false (line 149) - inputs (col={col})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:152", 2d,
+                    ModLog.Every("SnapBoundsMath.TryGetColliderBox:152", RuleLog.StatusSeconds,
                         $"SnapBoundsMath.TryGetColliderBox: returns false (line 152) - inputs (col={col})");
                 }
 
@@ -206,7 +209,7 @@ internal static class SnapBoundsMath
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapBoundsMath.Encapsulate", 2d,
+            ModLog.Every("SnapBoundsMath.Encapsulate", RuleLog.StatusSeconds,
                 $"SnapBoundsMath.Encapsulate(bounds={bounds}, found={found}, m={m}, center={center}, size={size})");
         }
 

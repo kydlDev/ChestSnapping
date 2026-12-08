@@ -1,3 +1,5 @@
+// PieceAwakePatch.cs - Piece.Awake runs for placed pieces AND for the placement ghost, so both the ...
+
 using ChestSnapping.Core;
 using HarmonyLib;
 using KydlCore.Common;
@@ -16,7 +18,8 @@ internal static class PieceAwakePatch
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("PieceAwakePatch.Postfix", 2d, $"PieceAwakePatch.Postfix(__instance={__instance})");
+            ModLog.Every("PieceAwakePatch.Postfix", RuleLog.StatusSeconds,
+                $"PieceAwakePatch.Postfix(__instance={__instance})");
         }
 
         ChestSnapPoints.Apply(__instance);

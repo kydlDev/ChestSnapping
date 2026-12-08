@@ -1,3 +1,5 @@
+// Program.cs - Program
+
 using BenchmarkDotNet.Running;
 
 namespace ChestSnapping.Benchmarks;

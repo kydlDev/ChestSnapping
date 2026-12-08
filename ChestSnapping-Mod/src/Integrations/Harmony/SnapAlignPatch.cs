@@ -1,3 +1,5 @@
+// SnapAlignPatch.cs - A chest that snaps to another chest takes over the other chest's rotation (plus ...
+
 using ChestSnapping.Core;
 using HarmonyLib;
 using KydlCore.Common;
@@ -21,14 +23,14 @@ internal static class SnapAlignPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAlignPatch.Postfix:19", 2d,
+                ModLog.Every("SnapAlignPatch.Postfix:19", RuleLog.StatusSeconds,
                     $"SnapAlignPatch.Postfix: returns (line 25) - inputs (__result={__result}, ghost={ghost}, b={b})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapAlignPatch.Postfix:28", 2d,
+                    ModLog.Every("SnapAlignPatch.Postfix:28", RuleLog.StatusSeconds,
                         $"SnapAlignPatch.Postfix: returns (line 28) - inputs (__result={__result}, ghost={ghost}, " +
                         $"b={b})");
                 }
@@ -41,14 +43,14 @@ internal static class SnapAlignPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAlignPatch.Postfix:20", 2d,
+                ModLog.Every("SnapAlignPatch.Postfix:20", RuleLog.StatusSeconds,
                     $"SnapAlignPatch.Postfix: returns (line 36) - inputs (__result={__result}, ghost={ghost}, b={b})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapAlignPatch.Postfix:39", 2d,
+                    ModLog.Every("SnapAlignPatch.Postfix:39", RuleLog.StatusSeconds,
                         $"SnapAlignPatch.Postfix: returns (line 39) - inputs (__result={__result}, ghost={ghost}, " +
                         $"b={b})");
                 }
@@ -62,14 +64,14 @@ internal static class SnapAlignPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAlignPatch.Postfix:23", 2d,
+                ModLog.Every("SnapAlignPatch.Postfix:23", RuleLog.StatusSeconds,
                     $"SnapAlignPatch.Postfix: returns (line 48) - inputs (__result={__result}, ghost={ghost}, b={b})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapAlignPatch.Postfix:51", 2d,
+                    ModLog.Every("SnapAlignPatch.Postfix:51", RuleLog.StatusSeconds,
                         $"SnapAlignPatch.Postfix: returns (line 51) - inputs (__result={__result}, ghost={ghost}, " +
                         $"b={b})");
                 }
@@ -84,14 +86,14 @@ internal static class SnapAlignPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAlignPatch.Postfix:27", 2d,
+                ModLog.Every("SnapAlignPatch.Postfix:27", RuleLog.StatusSeconds,
                     $"SnapAlignPatch.Postfix: returns (line 61) - inputs (__result={__result}, ghost={ghost}, b={b})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapAlignPatch.Postfix:64", 2d,
+                    ModLog.Every("SnapAlignPatch.Postfix:64", RuleLog.StatusSeconds,
                         $"SnapAlignPatch.Postfix: returns (line 64) - inputs (__result={__result}, ghost={ghost}, " +
                         $"b={b})");
                 }

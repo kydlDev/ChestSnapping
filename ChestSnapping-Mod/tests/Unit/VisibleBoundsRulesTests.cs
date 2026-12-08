@@ -1,3 +1,5 @@
+// VisibleBoundsRulesTests.cs - Which prefabs measure their visible meshes: Global Visible Bounds, ...
+
 namespace ChestSnapping.Tests.Unit;
 
 /// <summary>

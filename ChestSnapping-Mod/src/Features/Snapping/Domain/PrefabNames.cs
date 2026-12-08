@@ -1,3 +1,5 @@
+// PrefabNames.cs - Pure helpers for the prefab-name lists of the config (comma separated, ...
+
 using System;
 using System.Collections.Generic;
 using ChestSnapping.Core;
@@ -18,7 +20,7 @@ internal static class PrefabNames
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("PrefabNames.Parse", 2d, $"PrefabNames.Parse(csv={csv})");
+            RuleLog.Every("PrefabNames.Parse", RuleLog.StatusSeconds, $"PrefabNames.Parse(csv={csv})");
         }
 
         var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -28,7 +30,8 @@ internal static class PrefabNames
                 HashSet<string> returnedAt21 = set;
                 if (RuleLog.IsOn())
                 {
-                    RuleLog.Every("PrefabNames.Parse:31", 2d, $"PrefabNames.Parse: returns {returnedAt21} (line 31)");
+                    RuleLog.Every("PrefabNames.Parse:31", RuleLog.StatusSeconds,
+                        $"PrefabNames.Parse: returns {returnedAt21} (line 31)");
                 }
 
                 return returnedAt21;
@@ -48,7 +51,8 @@ internal static class PrefabNames
             HashSet<string> returnedAt33 = set;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("PrefabNames.Parse:51", 2d, $"PrefabNames.Parse: returns {returnedAt33} (line 51)");
+                RuleLog.Every("PrefabNames.Parse:51", RuleLog.StatusSeconds,
+                    $"PrefabNames.Parse: returns {returnedAt33} (line 51)");
             }
 
             return returnedAt33;
@@ -62,7 +66,8 @@ internal static class PrefabNames
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("PrefabNames.StripClone", 2d, $"PrefabNames.StripClone(objectName={objectName})");
+            RuleLog.Every("PrefabNames.StripClone", RuleLog.StatusSeconds,
+                $"PrefabNames.StripClone(objectName={objectName})");
         }
 
         if (objectName == null)
@@ -71,7 +76,7 @@ internal static class PrefabNames
                 string returnedAt44 = string.Empty;
                 if (RuleLog.IsOn())
                 {
-                    RuleLog.Every("PrefabNames.StripClone:44", 2d,
+                    RuleLog.Every("PrefabNames.StripClone:44", RuleLog.StatusSeconds,
                         $"PrefabNames.StripClone: returns {returnedAt44} (line 75)");
                 }
 

@@ -1,3 +1,5 @@
+// Plugin.cs - Adds vanilla-style "snappoint" children to chests/containers so they take part in ...
+
 using System.IO;
 using System.Reflection;
 using BepInEx;
@@ -100,7 +102,7 @@ public class Plugin : BaseUnityPlugin
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("Plugin.Update:91", 2d,
+                ModLog.Every("Plugin.Update:91", RuleLog.StatusSeconds,
                     "Plugin.Update: nothing to refresh (queued " + _refreshQueued + ", api changed " + apiChanged +
                     ")");
             }
@@ -108,7 +110,7 @@ public class Plugin : BaseUnityPlugin
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("Plugin.Update:108", 2d,
+                    ModLog.Every("Plugin.Update:108", RuleLog.StatusSeconds,
                         $"Plugin.Update: returns nothing to refresh (queued {_refreshQueued}, api " +
                         $"changed {apiChanged}) (line 108)");
                 }

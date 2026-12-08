@@ -1,3 +1,5 @@
+// SnapMarkers.cs - Optional debug view (console: chestsnap_show). Draws a small sphere on every snap ...
+
 using ChestSnapping.Core;
 using KydlCore.Common;
 using UnityEngine;
@@ -47,7 +49,7 @@ internal static class SnapMarkers
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapMarkers.Sync", 2d, $"SnapMarkers.Sync(chest={chest})");
+            ModLog.Every("SnapMarkers.Sync", RuleLog.StatusSeconds, $"SnapMarkers.Sync(chest={chest})");
         }
 
         for (int i = 0; i < chest.childCount; i++)
@@ -76,7 +78,7 @@ internal static class SnapMarkers
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapMarkers.CreateMarker", 2d,
+            ModLog.Every("SnapMarkers.CreateMarker", RuleLog.StatusSeconds,
                 $"SnapMarkers.CreateMarker(point={point}, isCorner={isCorner})");
         }
 
@@ -103,14 +105,14 @@ internal static class SnapMarkers
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapMarkers.EnsureAssets:83", 2d,
+                ModLog.Every("SnapMarkers.EnsureAssets:83", RuleLog.StatusSeconds,
                     $"SnapMarkers.EnsureAssets: already made (sphere {_sphere.name})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapMarkers.EnsureAssets:110", 2d,
+                    ModLog.Every("SnapMarkers.EnsureAssets:110", RuleLog.StatusSeconds,
                         $"SnapMarkers.EnsureAssets: returns - assets made, sphere {_sphere?.name} (line 110)");
                 }
 
@@ -132,7 +134,7 @@ internal static class SnapMarkers
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapMarkers.MakeMaterial", 2d,
+            ModLog.Every("SnapMarkers.MakeMaterial", RuleLog.StatusSeconds,
                 $"SnapMarkers.MakeMaterial(color={color}, fallback={fallback})");
         }
 
@@ -150,7 +152,7 @@ internal static class SnapMarkers
             Material returnedAt105 = material;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapMarkers.MakeMaterial:105", 2d,
+                ModLog.Every("SnapMarkers.MakeMaterial:105", RuleLog.StatusSeconds,
                     $"SnapMarkers.MakeMaterial: returns {returnedAt105} (line 146)");
             }
 

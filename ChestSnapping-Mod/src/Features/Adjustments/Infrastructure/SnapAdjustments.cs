@@ -1,3 +1,5 @@
+// SnapAdjustments.cs - Per-prefab tweaks applied on top of the automatically computed snap point ...
+
 using System;
 using System.Collections.Generic;
 using BepInEx.Configuration;
@@ -78,7 +80,8 @@ internal static class SnapAdjustments
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapAdjustments.Names", 2d, $"SnapAdjustments.Names(): stale {_stale}, {Bound.Count} bound");
+            ModLog.Every("SnapAdjustments.Names", RuleLog.StatusSeconds,
+                $"SnapAdjustments.Names(): stale {_stale}, {Bound.Count} bound");
         }
 
         Ensure();
@@ -86,7 +89,7 @@ internal static class SnapAdjustments
             List<string> returnedAt88 = AdjustmentKeys.ParseList(ModSettings.AdjustedPrefabs.Value);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAdjustments.Names:88", 2d,
+                ModLog.Every("SnapAdjustments.Names:88", RuleLog.StatusSeconds,
                     $"SnapAdjustments.Names: returns {returnedAt88.Count} prefab(s) (line 90)");
             }
 
@@ -127,14 +130,14 @@ internal static class SnapAdjustments
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapAdjustments.Active", 2d, $"SnapAdjustments.Active(prefab={prefab})");
+            ModLog.Every("SnapAdjustments.Active", RuleLog.StatusSeconds, $"SnapAdjustments.Active(prefab={prefab})");
         }
 
         {
             PrefabAdjust returnedAt96 = ModSettings.OffsetsOn ? Get(prefab) : null;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAdjustments.Active:96", 2d,
+                ModLog.Every("SnapAdjustments.Active:96", RuleLog.StatusSeconds,
                     $"SnapAdjustments.Active: returns {returnedAt96} (line 138)");
             }
 
@@ -147,7 +150,8 @@ internal static class SnapAdjustments
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapAdjustments.VisibleBoundsOf", 2d, $"SnapAdjustments.VisibleBoundsOf(prefab={prefab})");
+            ModLog.Every("SnapAdjustments.VisibleBoundsOf", RuleLog.StatusSeconds,
+                $"SnapAdjustments.VisibleBoundsOf(prefab={prefab})");
         }
 
         Ensure();
@@ -157,7 +161,7 @@ internal static class SnapAdjustments
             bool? returnedAt110 = own;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAdjustments.VisibleBoundsOf:110", 2d,
+                ModLog.Every("SnapAdjustments.VisibleBoundsOf:110", RuleLog.StatusSeconds,
                     $"SnapAdjustments.VisibleBoundsOf: returns {returnedAt110} for '{prefab}' (line 161)");
             }
 
@@ -213,7 +217,8 @@ internal static class SnapAdjustments
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapAdjustments.VisibleBoundsOn", 2d, $"SnapAdjustments.VisibleBoundsOn(prefab={prefab})");
+            ModLog.Every("SnapAdjustments.VisibleBoundsOn", RuleLog.StatusSeconds,
+                $"SnapAdjustments.VisibleBoundsOn(prefab={prefab})");
         }
 
         bool global = ModSettings.GlobalVisibleBounds == null || ModSettings.GlobalVisibleBounds.Value;
@@ -222,7 +227,7 @@ internal static class SnapAdjustments
             bool returnedAt124 = VisibleBoundsRules.Effective(global, globalValue, VisibleBoundsOf(prefab));
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAdjustments.VisibleBoundsOn:124", 2d,
+                ModLog.Every("SnapAdjustments.VisibleBoundsOn:124", RuleLog.StatusSeconds,
                     $"SnapAdjustments.VisibleBoundsOn: returns {returnedAt124} for '{prefab}' (line 226)");
             }
 
@@ -238,7 +243,7 @@ internal static class SnapAdjustments
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapAdjustments.Get", 2d, $"SnapAdjustments.Get(prefab={prefab})");
+            ModLog.Every("SnapAdjustments.Get", RuleLog.StatusSeconds, $"SnapAdjustments.Get(prefab={prefab})");
         }
 
         Ensure();
@@ -247,7 +252,8 @@ internal static class SnapAdjustments
             PrefabAdjust returnedAt105 = prefab != null && _cache.TryGetValue(prefab, out adj) ? adj : null;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAdjustments.Get:250", 2d, $"SnapAdjustments.Get: returns {returnedAt105} (line 250)");
+                ModLog.Every("SnapAdjustments.Get:250", RuleLog.StatusSeconds,
+                    $"SnapAdjustments.Get: returns {returnedAt105} (line 250)");
             }
 
             return returnedAt105;
@@ -429,7 +435,8 @@ internal static class SnapAdjustments
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapAdjustments.Refresh", 2d, $"SnapAdjustments.Refresh(): stale {_stale}");
+            ModLog.Every("SnapAdjustments.Refresh", RuleLog.StatusSeconds,
+                $"SnapAdjustments.Refresh(): stale {_stale}");
         }
 
         Ensure();
@@ -439,7 +446,7 @@ internal static class SnapAdjustments
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapAdjustments.Ensure", 2d,
+            ModLog.Every("SnapAdjustments.Ensure", RuleLog.StatusSeconds,
                 $"SnapAdjustments.Ensure(): config bound {_config != null}, stale {_stale}");
         }
 
@@ -448,14 +455,14 @@ internal static class SnapAdjustments
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapAdjustments.Ensure:203", 2d,
+                    ModLog.Every("SnapAdjustments.Ensure:203", RuleLog.StatusSeconds,
                         $"SnapAdjustments.Ensure: returns - config bound {_config != null}, stale {_stale} (line 444)");
                 }
 
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("SnapAdjustments.Ensure:447", 2d,
+                        ModLog.Every("SnapAdjustments.Ensure:447", RuleLog.StatusSeconds,
                             $"SnapAdjustments.Ensure: returns - config bound {_config != null}, stale {_stale} (line " +
                             $"447)");
                     }

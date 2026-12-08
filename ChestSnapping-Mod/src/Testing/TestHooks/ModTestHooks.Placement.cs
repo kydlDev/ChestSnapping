@@ -1,3 +1,5 @@
+// ModTestHooks.Placement.cs - Hooks that place chests for real (stack, side by side, rows) and measure ...
+
 using System;
 using System.Collections;
 using System.Collections.Generic;

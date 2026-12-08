@@ -1,3 +1,5 @@
+// AdjustmentsPage.cs - The F6 "Adjustments" tab (user, 2026-11-27): the prefabs whose snap points are ...
+
 using System;
 using System.Collections.Generic;
 using BepInEx.Configuration;

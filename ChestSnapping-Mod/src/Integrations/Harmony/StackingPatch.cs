@@ -1,3 +1,5 @@
+// StackingPatch.cs - Lets a chest be placed on another chest. Vanilla refuses it only because the ...
+
 using ChestSnapping.Core;
 using HarmonyLib;
 using KydlCore.Common;
@@ -26,7 +28,7 @@ internal static class StackingPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("StackingPatch.Prefix:23", 2d,
+                ModLog.Every("StackingPatch.Prefix:23", RuleLog.StatusSeconds,
                     $"StackingPatch.Prefix: returns (line 30) - inputs (___m_placementGhost={___m_placementGhost}, " +
                     $"___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})");
             }
@@ -39,7 +41,7 @@ internal static class StackingPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("StackingPatch.Prefix:26", 2d,
+                ModLog.Every("StackingPatch.Prefix:26", RuleLog.StatusSeconds,
                     $"StackingPatch.Prefix: returns (line 43) - inputs (___m_placementGhost={___m_placementGhost}, " +
                     $"___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})");
             }
@@ -52,7 +54,7 @@ internal static class StackingPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("StackingPatch.Prefix:29", 2d,
+                ModLog.Every("StackingPatch.Prefix:29", RuleLog.StatusSeconds,
                     $"StackingPatch.Prefix: returns (line 56) - inputs (___m_placementGhost={___m_placementGhost}, " +
                     $"___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})");
             }
@@ -86,7 +88,7 @@ internal static class StackingPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("StackingPatch.Prefix:50", 2d,
+                ModLog.Every("StackingPatch.Prefix:50", RuleLog.StatusSeconds,
                     $"StackingPatch.Prefix: returns (line 90) - inputs (___m_placementGhost={___m_placementGhost}, " +
                     $"___m_placeRayMask={___m_placeRayMask}, ___m_placeWaterRayMask={___m_placeWaterRayMask})");
             }
@@ -147,14 +149,14 @@ internal static class StackingPatch
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("State.Decide", 2d, $"State.Decide(ghost={ghost}, hitPiece={hitPiece})");
+            ModLog.Every("State.Decide", RuleLog.StatusSeconds, $"State.Decide(ghost={ghost}, hitPiece={hitPiece})");
         }
 
         if (!ModSettings.StackingOn || ghost == null || hitPiece == null)
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("State.Decide:84", 2d,
+                ModLog.Every("State.Decide:84", RuleLog.StatusSeconds,
                     $"State.Decide: returns null (line 151) - inputs (ghost={ghost}, hitPiece={hitPiece})");
             }
 
@@ -174,7 +176,7 @@ internal static class StackingPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("State.Decide:87", 2d,
+                ModLog.Every("State.Decide:87", RuleLog.StatusSeconds,
                     $"State.Decide: returns null (line 163) - inputs (ghost={ghost}, hitPiece={hitPiece})");
             }
 
@@ -195,7 +197,8 @@ internal static class StackingPatch
             WearNTear returnedAt90 = needed ? wear : null;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("State.Decide:175", 2d, $"State.Decide: returns {returnedAt90} (line 175)");
+                ModLog.Every("State.Decide:175", RuleLog.StatusSeconds,
+                    $"State.Decide: returns {returnedAt90} (line 175)");
             }
 
             return returnedAt90;

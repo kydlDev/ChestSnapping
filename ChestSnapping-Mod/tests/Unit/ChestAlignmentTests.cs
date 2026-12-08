@@ -1,3 +1,5 @@
+// ChestAlignmentTests.cs - The yaw a chest ghost takes when it snaps to a chest: the pure rule in ChestAlignment
+
 namespace ChestSnapping.Tests.Unit;
 
 /// <summary>The yaw a chest ghost takes when it snaps to a chest: the pure rule in ChestAlignment.</summary>

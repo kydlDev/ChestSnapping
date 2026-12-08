@@ -1,3 +1,5 @@
+// ModTestHooks.cs - KydlCore D-084: hooks for DrakesTestLab (tests/TestLab/suites/ChestSnapping). They ...
+
 using System;
 using ChestSnapping.Bootstrap;
 using HarmonyLib;

@@ -1,3 +1,5 @@
+// SnapAdjustText.cs - The text side of the saved adjustments (split out of SnapAdjustments, release ...
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -85,14 +87,14 @@ internal static class SnapAdjustText
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapAdjustText.ParseToken:399", 2d,
+                    ModLog.Every("SnapAdjustText.ParseToken:399", RuleLog.StatusSeconds,
                         $"SnapAdjustText.ParseToken: returns - '{token}' of {prefab} is not key=x,y,z (line 89)");
                 }
 
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("SnapAdjustText.ParseToken:92", 2d,
+                        ModLog.Every("SnapAdjustText.ParseToken:92", RuleLog.StatusSeconds,
                             $"SnapAdjustText.ParseToken: returns (line 92) - inputs (prefab={prefab}, token={token}, " +
                             $"adj={adj})");
                     }
@@ -132,7 +134,8 @@ internal static class SnapAdjustText
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapAdjustText.TryParseVector", 2d, $"SnapAdjustText.TryParseVector(csv={csv})");
+            ModLog.Every("SnapAdjustText.TryParseVector", RuleLog.StatusSeconds,
+                $"SnapAdjustText.TryParseVector(csv={csv})");
         }
 
         v = Vector3.zero;
@@ -142,7 +145,7 @@ internal static class SnapAdjustText
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAdjustText.TryParseVector:430", 2d,
+                ModLog.Every("SnapAdjustText.TryParseVector:430", RuleLog.StatusSeconds,
                     $"SnapAdjustText.TryParseVector: returns false - '{csv}' has {parts.Length} part(s), not 3 (line " +
                     $"430)");
             }
@@ -150,7 +153,7 @@ internal static class SnapAdjustText
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapAdjustText.TryParseVector:141", 2d,
+                    ModLog.Every("SnapAdjustText.TryParseVector:141", RuleLog.StatusSeconds,
                         $"SnapAdjustText.TryParseVector: returns false (line 141) - inputs (csv={csv})");
                 }
 
@@ -165,7 +168,7 @@ internal static class SnapAdjustText
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAdjustText.TryParseVector:436", 2d,
+                ModLog.Every("SnapAdjustText.TryParseVector:436", RuleLog.StatusSeconds,
                     $"SnapAdjustText.TryParseVector: returns false - '{csv}' holds a part that is not a number (line " +
                     $"436)");
             }
@@ -173,7 +176,7 @@ internal static class SnapAdjustText
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapAdjustText.TryParseVector:156", 2d,
+                    ModLog.Every("SnapAdjustText.TryParseVector:156", RuleLog.StatusSeconds,
                         $"SnapAdjustText.TryParseVector: returns false (line 156) - inputs (csv={csv})");
                 }
 
@@ -185,14 +188,14 @@ internal static class SnapAdjustText
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAdjustText.TryParseVector:439", 2d,
+                ModLog.Every("SnapAdjustText.TryParseVector:439", RuleLog.StatusSeconds,
                     $"SnapAdjustText.TryParseVector: returns true for '{csv}' (line 164)");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapAdjustText.TryParseVector:167", 2d,
+                    ModLog.Every("SnapAdjustText.TryParseVector:167", RuleLog.StatusSeconds,
                         $"SnapAdjustText.TryParseVector: returns true (line 167) - inputs (csv={csv})");
                 }
 
@@ -205,14 +208,14 @@ internal static class SnapAdjustText
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapAdjustText.TryParseFloat", 2d, $"SnapAdjustText.TryParseFloat(s={s})");
+            ModLog.Every("SnapAdjustText.TryParseFloat", RuleLog.StatusSeconds, $"SnapAdjustText.TryParseFloat(s={s})");
         }
 
         {
             bool returnedAt445 = float.TryParse(s.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapAdjustText.TryParseFloat:445", 2d,
+                ModLog.Every("SnapAdjustText.TryParseFloat:445", RuleLog.StatusSeconds,
                     $"SnapAdjustText.TryParseFloat: returns {returnedAt445} for '{s}' (line 183)");
             }
 

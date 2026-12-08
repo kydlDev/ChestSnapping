@@ -1,3 +1,5 @@
+// Architecture.cs - Marks this build as the KydlDev spec layout (MIGRATION_PLAN A1); ...
+
 namespace ChestSnapping.Core;
 
 /// <summary>

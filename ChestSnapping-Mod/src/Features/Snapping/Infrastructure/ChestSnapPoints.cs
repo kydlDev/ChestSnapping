@@ -1,3 +1,5 @@
+// ChestSnapPoints.cs - Adds or removes snap points on this piece depending on the current config. With
+
 using System;
 using System.Collections.Generic;
 using ChestSnapping.Core;
@@ -28,14 +30,14 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.Apply:25", 2d,
+                ModLog.Every("ChestSnapPoints.Apply:25", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.Apply: returns (line 32) - inputs (piece={piece}, refresh={refresh})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.Apply:35", 2d,
+                    ModLog.Every("ChestSnapPoints.Apply:35", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.Apply: returns (line 35) - inputs (piece={piece}, refresh={refresh})");
                 }
 
@@ -81,7 +83,7 @@ internal static class ChestSnapPoints
         Piece[] pieces = Object.FindObjectsByType<Piece>(FindObjectsSortMode.None);
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.RefreshAll", 2d,
+            ModLog.Every("ChestSnapPoints.RefreshAll", RuleLog.StatusSeconds,
                 $"ChestSnapPoints.RefreshAll: {pieces.Length} loaded piece(s) checked");
         }
 
@@ -96,14 +98,14 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.Wants", 2d, $"ChestSnapPoints.Wants(go={go})");
+            ModLog.Every("ChestSnapPoints.Wants", RuleLog.StatusSeconds, $"ChestSnapPoints.Wants(go={go})");
         }
 
         {
             bool returnedAt68 = Source(go) != null;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.Wants:68", 2d,
+                ModLog.Every("ChestSnapPoints.Wants:68", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.Wants: returns {returnedAt68} (line 99)");
             }
 
@@ -116,14 +118,14 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.Source", 2d, $"ChestSnapPoints.Source(go={go})");
+            ModLog.Every("ChestSnapPoints.Source", RuleLog.StatusSeconds, $"ChestSnapPoints.Source(go={go})");
         }
 
         {
             string returnedAt75 = ModSettings.PrefabsOn ? Kind(go) : null;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.Source:75", 2d,
+                ModLog.Every("ChestSnapPoints.Source:75", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.Source: returns {returnedAt75} (line 119)");
             }
 
@@ -139,14 +141,14 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.IsChest", 2d, $"ChestSnapPoints.IsChest(go={go})");
+            ModLog.Every("ChestSnapPoints.IsChest", RuleLog.StatusSeconds, $"ChestSnapPoints.IsChest(go={go})");
         }
 
         {
             bool returnedAt82 = Kind(go) != null;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.IsChest:82", 2d,
+                ModLog.Every("ChestSnapPoints.IsChest:82", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.IsChest: returns {returnedAt82} (line 142)");
             }
 
@@ -162,7 +164,7 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.Kind", 2d, $"ChestSnapPoints.Kind(go={go})");
+            ModLog.Every("ChestSnapPoints.Kind", RuleLog.StatusSeconds, $"ChestSnapPoints.Kind(go={go})");
         }
 
         string name = GetPrefabName(go);
@@ -171,14 +173,14 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.Kind:91", 2d,
+                ModLog.Every("ChestSnapPoints.Kind:91", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.Kind: returns null (line 167) - inputs (go={go})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.Kind:170", 2d,
+                    ModLog.Every("ChestSnapPoints.Kind:170", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.Kind: returns null (line 170) - inputs (go={go})");
                 }
 
@@ -190,14 +192,14 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.Kind:93", 2d,
+                ModLog.Every("ChestSnapPoints.Kind:93", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.Kind: returns \"extra\" (line 178) - inputs (go={go})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.Kind:181", 2d,
+                    ModLog.Every("ChestSnapPoints.Kind:181", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.Kind: returns \"extra\" (line 181) - inputs (go={go})");
                 }
 
@@ -209,14 +211,14 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.Kind:94", 2d,
+                ModLog.Every("ChestSnapPoints.Kind:94", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.Kind: returns \"default\" (line 189) - inputs (go={go})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.Kind:192", 2d,
+                    ModLog.Every("ChestSnapPoints.Kind:192", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.Kind: returns \"default\" (line 192) - inputs (go={go})");
                 }
 
@@ -228,14 +230,14 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.Kind:95", 2d,
+                ModLog.Every("ChestSnapPoints.Kind:95", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.Kind: returns \"api\" (line 200) - inputs (go={go})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.Kind:203", 2d,
+                    ModLog.Every("ChestSnapPoints.Kind:203", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.Kind: returns \"api\" (line 203) - inputs (go={go})");
                 }
 
@@ -247,14 +249,14 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.Kind:97", 2d,
+                ModLog.Every("ChestSnapPoints.Kind:97", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.Kind: returns \"auto\" (line 211) - inputs (go={go})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.Kind:214", 2d,
+                    ModLog.Every("ChestSnapPoints.Kind:214", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.Kind: returns \"auto\" (line 214) - inputs (go={go})");
                 }
 
@@ -265,14 +267,14 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.Kind:99", 2d,
+                ModLog.Every("ChestSnapPoints.Kind:99", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.Kind: returns null (line 221) - inputs (go={go})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.Kind:224", 2d,
+                    ModLog.Every("ChestSnapPoints.Kind:224", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.Kind: returns null (line 224) - inputs (go={go})");
                 }
 
@@ -286,7 +288,8 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.IsPlainContainer", 2d, $"ChestSnapPoints.IsPlainContainer(go={go})");
+            ModLog.Every("ChestSnapPoints.IsPlainContainer", RuleLog.StatusSeconds,
+                $"ChestSnapPoints.IsPlainContainer(go={go})");
         }
 
         return go.GetComponent<Container>() != null
@@ -298,14 +301,15 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.GetPrefabName", 2d, $"ChestSnapPoints.GetPrefabName(go={go})");
+            ModLog.Every("ChestSnapPoints.GetPrefabName", RuleLog.StatusSeconds,
+                $"ChestSnapPoints.GetPrefabName(go={go})");
         }
 
         {
             string returnedAt114 = PrefabNames.StripClone(go.name);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.GetPrefabName:114", 2d,
+                ModLog.Every("ChestSnapPoints.GetPrefabName:114", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.GetPrefabName: returns {returnedAt114} (line 253)");
             }
 
@@ -319,14 +323,14 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.HasPoints", 2d, $"ChestSnapPoints.HasPoints(root={root})");
+            ModLog.Every("ChestSnapPoints.HasPoints", RuleLog.StatusSeconds, $"ChestSnapPoints.HasPoints(root={root})");
         }
 
         {
             bool returnedAt122 = CountPoints(root) > 0;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.HasPoints:122", 2d,
+                ModLog.Every("ChestSnapPoints.HasPoints:122", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.HasPoints: returns {returnedAt122} (line 274)");
             }
 
@@ -339,7 +343,8 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.CountPoints", 2d, $"ChestSnapPoints.CountPoints(root={root})");
+            ModLog.Every("ChestSnapPoints.CountPoints", RuleLog.StatusSeconds,
+                $"ChestSnapPoints.CountPoints(root={root})");
         }
 
         int n = 0;
@@ -355,7 +360,7 @@ internal static class ChestSnapPoints
             int returnedAt132 = n;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.CountPoints:132", 2d,
+                ModLog.Every("ChestSnapPoints.CountPoints:132", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.CountPoints: returns {returnedAt132} (line 303)");
             }
 
@@ -370,7 +375,7 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.PointIndex", 2d, $"ChestSnapPoints.PointIndex(t={t})");
+            ModLog.Every("ChestSnapPoints.PointIndex", RuleLog.StatusSeconds, $"ChestSnapPoints.PointIndex(t={t})");
         }
 
         return t.name.StartsWith(NamePrefix, StringComparison.Ordinal)
@@ -382,7 +387,7 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.AddPoints", 2d,
+            ModLog.Every("ChestSnapPoints.AddPoints", RuleLog.StatusSeconds,
                 $"ChestSnapPoints.AddPoints(root={root}, prefabName={prefabName})");
         }
 
@@ -393,14 +398,14 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.AddPoints:150", 2d,
+                ModLog.Every("ChestSnapPoints.AddPoints:150", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.AddPoints: returns (line 341) - inputs (root={root}, prefabName={prefabName})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.AddPoints:344", 2d,
+                    ModLog.Every("ChestSnapPoints.AddPoints:344", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.AddPoints: returns (line 344) - inputs (root={root}, " +
                         $"prefabName={prefabName})");
                 }
@@ -427,7 +432,7 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.Reposition", 2d,
+            ModLog.Every("ChestSnapPoints.Reposition", RuleLog.StatusSeconds,
                 $"ChestSnapPoints.Reposition(root={root}, prefabName={prefabName})");
         }
 
@@ -437,14 +442,14 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.Reposition:170", 2d,
+                ModLog.Every("ChestSnapPoints.Reposition:170", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.Reposition: returns (line 376) - inputs (root={root}, prefabName={prefabName})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.Reposition:379", 2d,
+                    ModLog.Every("ChestSnapPoints.Reposition:379", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.Reposition: returns (line 379) - inputs (root={root}, " +
                         $"prefabName={prefabName})");
                 }
@@ -472,7 +477,7 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.SyncVisibleBox", 2d,
+            ModLog.Every("ChestSnapPoints.SyncVisibleBox", RuleLog.StatusSeconds,
                 $"ChestSnapPoints.SyncVisibleBox(root={root}, prefabName={prefabName})");
         }
 
@@ -497,7 +502,7 @@ internal static class ChestSnapPoints
 
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.SyncVisibleBox:done", 2d,
+            ModLog.Every("ChestSnapPoints.SyncVisibleBox:done", RuleLog.StatusSeconds,
                 $"ChestSnapPoints.SyncVisibleBox: {prefabName} wants the visible box {wanted}, box " +
                 $"present {box != null}");
         }
@@ -507,7 +512,8 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.RemovePoints", 2d, $"ChestSnapPoints.RemovePoints(root={root})");
+            ModLog.Every("ChestSnapPoints.RemovePoints", RuleLog.StatusSeconds,
+                $"ChestSnapPoints.RemovePoints(root={root})");
         }
 
         for (int i = root.childCount - 1; i >= 0; i--)
@@ -549,7 +555,7 @@ internal static class ChestSnapPoints
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.TryComputePositions:475", 2d,
+                    ModLog.Every("ChestSnapPoints.TryComputePositions:475", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.TryComputePositions: returns false (line 475) - inputs (root={root}, " +
                         $"prefabName={prefabName})");
                 }
@@ -562,7 +568,7 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.TryComputePositions:216", 2d,
+                ModLog.Every("ChestSnapPoints.TryComputePositions:216", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.TryComputePositions: returns true (line 483) - inputs (root={root}, " +
                     $"prefabName={prefabName})");
             }
@@ -570,7 +576,7 @@ internal static class ChestSnapPoints
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.TryComputePositions:487", 2d,
+                    ModLog.Every("ChestSnapPoints.TryComputePositions:487", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.TryComputePositions: returns true (line 487) - inputs (root={root}, " +
                         $"prefabName={prefabName})");
                 }
@@ -588,7 +594,7 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.ComputePositions", 2d,
+            ModLog.Every("ChestSnapPoints.ComputePositions", RuleLog.StatusSeconds,
                 $"ChestSnapPoints.ComputePositions(bounds={bounds}, adj={adj})");
         }
 
@@ -619,7 +625,7 @@ internal static class ChestSnapPoints
             Vector3[] returnedAt246 = result;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.ComputePositions:246", 2d,
+                ModLog.Every("ChestSnapPoints.ComputePositions:246", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.ComputePositions: returns {returnedAt246} (line 531)");
             }
 
@@ -638,7 +644,7 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.TryGetLocalBounds.settings", 2d,
+            ModLog.Every("ChestSnapPoints.TryGetLocalBounds.settings", RuleLog.StatusSeconds,
                 $"ChestSnapPoints.TryGetLocalBounds(root={root}): measuring with the visible-mesh setting of the " +
                 $"prefab");
         }
@@ -647,7 +653,7 @@ internal static class ChestSnapPoints
             bool returnedAt257 = TryGetLocalBounds(root, out bounds, null);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.TryGetLocalBounds.settings:257", 2d,
+                ModLog.Every("ChestSnapPoints.TryGetLocalBounds.settings:257", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.TryGetLocalBounds: returns {returnedAt257} for {root} (line 559)");
             }
 
@@ -663,7 +669,7 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.TryGetLocalBounds", 2d,
+            ModLog.Every("ChestSnapPoints.TryGetLocalBounds", RuleLog.StatusSeconds,
                 $"ChestSnapPoints.TryGetLocalBounds(root={root}, forceVisible={forceVisible})");
         }
 
@@ -703,14 +709,14 @@ internal static class ChestSnapPoints
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.TryGetLocalBounds:276", 2d,
+                    ModLog.Every("ChestSnapPoints.TryGetLocalBounds:276", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.TryGetLocalBounds: returns true (line 615) - inputs (root={root})");
                 }
 
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("ChestSnapPoints.TryGetLocalBounds:618", 2d,
+                        ModLog.Every("ChestSnapPoints.TryGetLocalBounds:618", RuleLog.StatusSeconds,
                             $"ChestSnapPoints.TryGetLocalBounds: returns true (line 618) - inputs (root={root}, " +
                             $"forceVisible={forceVisible})");
                     }
@@ -741,7 +747,7 @@ internal static class ChestSnapPoints
             bool returnedAt290 = found;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.TryGetLocalBounds:290", 2d,
+                ModLog.Every("ChestSnapPoints.TryGetLocalBounds:290", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.TryGetLocalBounds: returns {returnedAt290} (line 644)");
             }
 
@@ -762,7 +768,7 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.EnsureVisibleBox:328", 2d,
+                ModLog.Every("ChestSnapPoints.EnsureVisibleBox:328", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.EnsureVisibleBox: returns (line 665) - inputs (root={root}, " +
                     $"prefabName={prefabName})");
             }
@@ -770,7 +776,7 @@ internal static class ChestSnapPoints
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.EnsureVisibleBox:669", 2d,
+                    ModLog.Every("ChestSnapPoints.EnsureVisibleBox:669", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.EnsureVisibleBox: returns (line 669) - inputs (root={root}, " +
                         $"prefabName={prefabName})");
                 }
@@ -783,7 +789,7 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.EnsureVisibleBox:329", 2d,
+                ModLog.Every("ChestSnapPoints.EnsureVisibleBox:329", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.EnsureVisibleBox: returns (line 677) - inputs (root={root}, " +
                     $"prefabName={prefabName})");
             }
@@ -791,7 +797,7 @@ internal static class ChestSnapPoints
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.EnsureVisibleBox:681", 2d,
+                    ModLog.Every("ChestSnapPoints.EnsureVisibleBox:681", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.EnsureVisibleBox: returns (line 681) - inputs (root={root}, " +
                         $"prefabName={prefabName})");
                 }
@@ -837,7 +843,7 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.EnsureVisibleBox:347", 2d,
+                ModLog.Every("ChestSnapPoints.EnsureVisibleBox:347", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.EnsureVisibleBox: returns (line 722) - inputs (root={root}, " +
                     $"prefabName={prefabName})");
             }
@@ -845,7 +851,7 @@ internal static class ChestSnapPoints
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.EnsureVisibleBox:726", 2d,
+                    ModLog.Every("ChestSnapPoints.EnsureVisibleBox:726", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.EnsureVisibleBox: returns (line 726) - inputs (root={root}, " +
                         $"prefabName={prefabName})");
                 }
@@ -867,7 +873,7 @@ internal static class ChestSnapPoints
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnapPoints.EnsureVisibleBox:356", 2d,
+                ModLog.Every("ChestSnapPoints.EnsureVisibleBox:356", RuleLog.StatusSeconds,
                     $"ChestSnapPoints.EnsureVisibleBox: returns (line 743) - inputs (root={root}, " +
                     $"prefabName={prefabName})");
             }
@@ -875,7 +881,7 @@ internal static class ChestSnapPoints
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnapPoints.EnsureVisibleBox:747", 2d,
+                    ModLog.Every("ChestSnapPoints.EnsureVisibleBox:747", RuleLog.StatusSeconds,
                         $"ChestSnapPoints.EnsureVisibleBox: returns (line 747) - inputs (root={root}, " +
                         $"prefabName={prefabName})");
                 }
@@ -912,7 +918,7 @@ internal static class ChestSnapPoints
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.ResetSupportColliders", 2d,
+            ModLog.Every("ChestSnapPoints.ResetSupportColliders", RuleLog.StatusSeconds,
                 $"ChestSnapPoints.ResetSupportColliders(root={root})");
         }
 

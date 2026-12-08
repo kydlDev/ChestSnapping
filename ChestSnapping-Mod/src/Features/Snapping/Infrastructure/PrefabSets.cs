@@ -1,3 +1,5 @@
+// PrefabSets.cs - The parsed prefab lists of the config: built-in chests, extra chests, excluded chests
+
 using System;
 using System.Collections.Generic;
 using ChestSnapping.Core;
@@ -49,7 +51,7 @@ internal static class PrefabSets
         Included = all;
         if (RuleLog.IsOn())
         {
-            ModLog.Every("PrefabSets.Rebuild", 2d,
+            ModLog.Every("PrefabSets.Rebuild", RuleLog.StatusSeconds,
                 $"PrefabSets.Rebuild: {Included.Count} included ({ExtraSet.Count} extra), {Excluded.Count} excluded");
         }
 

@@ -1,3 +1,5 @@
+// SnapLayout.cs - Localization key without the leading '$'
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -90,7 +92,8 @@ internal static class SnapLayout
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapLayout.IndexOfObjectName", 2d, $"SnapLayout.IndexOfObjectName(objectName={objectName})");
+            ModLog.Every("SnapLayout.IndexOfObjectName", RuleLog.StatusSeconds,
+                $"SnapLayout.IndexOfObjectName(objectName={objectName})");
         }
 
         for (int i = 0; i < Points.Length; i++)
@@ -100,7 +103,7 @@ internal static class SnapLayout
                 int returnedAt83 = i;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapLayout.IndexOfObjectName:83", 2d,
+                    ModLog.Every("SnapLayout.IndexOfObjectName:83", RuleLog.StatusSeconds,
                         $"SnapLayout.IndexOfObjectName: returns {returnedAt83} (line 104)");
                 }
 
@@ -111,14 +114,14 @@ internal static class SnapLayout
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapLayout.IndexOfObjectName:84", 2d,
+                ModLog.Every("SnapLayout.IndexOfObjectName:84", RuleLog.StatusSeconds,
                     $"SnapLayout.IndexOfObjectName: returns -1 (line 115) - inputs (objectName={objectName})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapLayout.IndexOfObjectName:118", 2d,
+                    ModLog.Every("SnapLayout.IndexOfObjectName:118", RuleLog.StatusSeconds,
                         $"SnapLayout.IndexOfObjectName: returns -1 (line 118) - inputs (objectName={objectName})");
                 }
 
@@ -135,7 +138,7 @@ internal static class SnapLayout
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapLayout.TryFindPoint", 2d, $"SnapLayout.TryFindPoint(key={key})");
+            ModLog.Every("SnapLayout.TryFindPoint", RuleLog.StatusSeconds, $"SnapLayout.TryFindPoint(key={key})");
         }
 
         index = -1;
@@ -143,14 +146,14 @@ internal static class SnapLayout
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapLayout.TryFindPoint:95", 2d,
+                ModLog.Every("SnapLayout.TryFindPoint:95", RuleLog.StatusSeconds,
                     $"SnapLayout.TryFindPoint: returns false (line 139) - inputs (key={key})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapLayout.TryFindPoint:142", 2d,
+                    ModLog.Every("SnapLayout.TryFindPoint:142", RuleLog.StatusSeconds,
                         $"SnapLayout.TryFindPoint: returns false (line 142) - inputs (key={key})");
                 }
 
@@ -168,14 +171,14 @@ internal static class SnapLayout
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapLayout.TryFindPoint:103", 2d,
+                    ModLog.Every("SnapLayout.TryFindPoint:103", RuleLog.StatusSeconds,
                         $"SnapLayout.TryFindPoint: returns false (line 156) - inputs (key={key})");
                 }
 
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("SnapLayout.TryFindPoint:159", 2d,
+                        ModLog.Every("SnapLayout.TryFindPoint:159", RuleLog.StatusSeconds,
                             $"SnapLayout.TryFindPoint: returns false (line 159) - inputs (key={key})");
                     }
 
@@ -187,14 +190,14 @@ internal static class SnapLayout
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapLayout.TryFindPoint:105", 2d,
+                    ModLog.Every("SnapLayout.TryFindPoint:105", RuleLog.StatusSeconds,
                         $"SnapLayout.TryFindPoint: returns true (line 167) - inputs (key={key})");
                 }
 
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("SnapLayout.TryFindPoint:170", 2d,
+                        ModLog.Every("SnapLayout.TryFindPoint:170", RuleLog.StatusSeconds,
                             $"SnapLayout.TryFindPoint: returns true (line 170) - inputs (key={key})");
                     }
 
@@ -212,14 +215,14 @@ internal static class SnapLayout
                 {
                     if (RuleLog.IsOn())
                     {
-                        ModLog.Every("SnapLayout.TryFindPoint:114", 2d,
+                        ModLog.Every("SnapLayout.TryFindPoint:114", RuleLog.StatusSeconds,
                             $"SnapLayout.TryFindPoint: returns true (line 184) - inputs (key={key})");
                     }
 
                     {
                         if (RuleLog.IsOn())
                         {
-                            ModLog.Every("SnapLayout.TryFindPoint:187", 2d,
+                            ModLog.Every("SnapLayout.TryFindPoint:187", RuleLog.StatusSeconds,
                                 $"SnapLayout.TryFindPoint: returns true (line 187) - inputs (key={key})");
                         }
 
@@ -232,14 +235,14 @@ internal static class SnapLayout
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapLayout.TryFindPoint:118", 2d,
+                ModLog.Every("SnapLayout.TryFindPoint:118", RuleLog.StatusSeconds,
                     $"SnapLayout.TryFindPoint: returns false (line 196) - inputs (key={key})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapLayout.TryFindPoint:199", 2d,
+                    ModLog.Every("SnapLayout.TryFindPoint:199", RuleLog.StatusSeconds,
                         $"SnapLayout.TryFindPoint: returns false (line 199) - inputs (key={key})");
                 }
 

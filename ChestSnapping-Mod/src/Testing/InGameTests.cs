@@ -1,3 +1,5 @@
+// InGameTests.cs - In-game tests run by the user's Kydl.GameProbe (dev tool, never a dependency: it ...
+
 using System.Linq;
 using KydlCore.Common;
 using UnityEngine;

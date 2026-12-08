@@ -1,3 +1,5 @@
+// VisibleBoundsRules.cs - Pure rule: does a chest's snap box include its visible meshes (not only its ...
+
 using ChestSnapping.Core;
 
 namespace ChestSnapping;
@@ -23,7 +25,7 @@ internal static class VisibleBoundsRules
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("VisibleBoundsRules.Effective", 2d,
+            RuleLog.Every("VisibleBoundsRules.Effective", RuleLog.StatusSeconds,
                 $"VisibleBoundsRules.Effective(global={global}, globalValue={globalValue}, prefabValue={prefabValue})");
         }
 
@@ -32,7 +34,7 @@ internal static class VisibleBoundsRules
             bool returnedAt24 = on;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("VisibleBoundsRules.Effective:24", 2d,
+                RuleLog.Every("VisibleBoundsRules.Effective:24", RuleLog.StatusSeconds,
                     $"VisibleBoundsRules.Effective: returns {returnedAt24} (global switch {global}, global " +
                     $"value {globalValue}, prefab value {prefabValue}) (line 24)");
             }

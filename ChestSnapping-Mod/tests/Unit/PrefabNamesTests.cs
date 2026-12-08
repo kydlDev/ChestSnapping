@@ -1,3 +1,5 @@
+// PrefabNamesTests.cs - The prefab-name lists of the config (comma separated, case-insensitive)
+
 using System.Collections.Generic;
 using System.Linq;
 

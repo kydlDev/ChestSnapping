@@ -1,3 +1,5 @@
+// SnappingPropertyTests.cs - Property tests (FsCheck): the yaw alignment and the prefab name list hold for any ...
+
 using System;
 using FsCheck;
 

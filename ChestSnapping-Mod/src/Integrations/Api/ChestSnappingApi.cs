@@ -1,3 +1,5 @@
+// ChestSnappingApi.cs - Public API for other mods: make their storage chests known to ChestSnapping, ...
+
 using System;
 using System.Collections.Generic;
 using ChestSnapping.Core;
@@ -116,14 +118,14 @@ public static class ChestSnappingApi
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnappingApi.IsChest", 2d, $"ChestSnappingApi.IsChest(chest={chest})");
+            ModLog.Every("ChestSnappingApi.IsChest", RuleLog.StatusSeconds, $"ChestSnappingApi.IsChest(chest={chest})");
         }
 
         {
             bool returnedAt69 = chest != null && ChestSnapPoints.IsChest(chest);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnappingApi.IsChest:69", 2d,
+                ModLog.Every("ChestSnappingApi.IsChest:69", RuleLog.StatusSeconds,
                     $"ChestSnappingApi.IsChest: returns {returnedAt69} (line 111)");
             }
 
@@ -150,7 +152,8 @@ public static class ChestSnappingApi
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnappingApi.Contains", 2d, $"ChestSnappingApi.Contains(prefabName={prefabName})");
+            ModLog.Every("ChestSnappingApi.Contains", RuleLog.StatusSeconds,
+                $"ChestSnappingApi.Contains(prefabName={prefabName})");
         }
 
         lock (Gate)
@@ -159,7 +162,7 @@ public static class ChestSnappingApi
                 bool returnedAt83 = Registered.Contains(prefabName);
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("ChestSnappingApi.Contains:83", 2d,
+                    ModLog.Every("ChestSnappingApi.Contains:83", RuleLog.StatusSeconds,
                         $"ChestSnappingApi.Contains: returns {returnedAt83} (line 147)");
                 }
 
@@ -179,7 +182,7 @@ public static class ChestSnappingApi
             bool returnedAt92 = pending;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ChestSnappingApi.TakeRefreshRequest:92", 2d,
+                ModLog.Every("ChestSnappingApi.TakeRefreshRequest:92", RuleLog.StatusSeconds,
                     $"ChestSnappingApi.TakeRefreshRequest: returns {returnedAt92} (line 167)");
             }
 

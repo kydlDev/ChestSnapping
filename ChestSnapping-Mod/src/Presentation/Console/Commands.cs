@@ -1,3 +1,5 @@
+// Commands.cs - Shared helpers for the chestsnap_* console commands
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -26,7 +28,7 @@ internal static class CommandUtil
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CommandUtil.TryParseFloat", 2d, $"CommandUtil.TryParseFloat(s={s})");
+            ModLog.Every("CommandUtil.TryParseFloat", RuleLog.StatusSeconds, $"CommandUtil.TryParseFloat(s={s})");
         }
 
         {
@@ -34,7 +36,7 @@ internal static class CommandUtil
                 out value);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CommandUtil.TryParseFloat:25", 2d,
+                ModLog.Every("CommandUtil.TryParseFloat:25", RuleLog.StatusSeconds,
                     $"CommandUtil.TryParseFloat: returns {returnedAt25} (line 38)");
             }
 
@@ -47,7 +49,8 @@ internal static class CommandUtil
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("CommandUtil.TryParseVector", 2d, $"CommandUtil.TryParseVector(args={args}, start={start})");
+            ModLog.Every("CommandUtil.TryParseVector", RuleLog.StatusSeconds,
+                $"CommandUtil.TryParseVector(args={args}, start={start})");
         }
 
         v = Vector3.zero;
@@ -55,14 +58,14 @@ internal static class CommandUtil
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CommandUtil.TryParseVector:33", 2d,
+                ModLog.Every("CommandUtil.TryParseVector:33", RuleLog.StatusSeconds,
                     $"CommandUtil.TryParseVector: returns false (line 59) - inputs (args={args}, start={start})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("CommandUtil.TryParseVector:62", 2d,
+                    ModLog.Every("CommandUtil.TryParseVector:62", RuleLog.StatusSeconds,
                         $"CommandUtil.TryParseVector: returns false (line 62) - inputs (args={args}, start={start})");
                 }
 
@@ -77,14 +80,14 @@ internal static class CommandUtil
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CommandUtil.TryParseVector:39", 2d,
+                ModLog.Every("CommandUtil.TryParseVector:39", RuleLog.StatusSeconds,
                     $"CommandUtil.TryParseVector: returns false (line 73) - inputs (args={args}, start={start})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("CommandUtil.TryParseVector:76", 2d,
+                    ModLog.Every("CommandUtil.TryParseVector:76", RuleLog.StatusSeconds,
                         $"CommandUtil.TryParseVector: returns false (line 76) - inputs (args={args}, start={start})");
                 }
 
@@ -96,14 +99,14 @@ internal static class CommandUtil
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("CommandUtil.TryParseVector:42", 2d,
+                ModLog.Every("CommandUtil.TryParseVector:42", RuleLog.StatusSeconds,
                     $"CommandUtil.TryParseVector: returns true (line 84) - inputs (args={args}, start={start})");
             }
 
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("CommandUtil.TryParseVector:87", 2d,
+                    ModLog.Every("CommandUtil.TryParseVector:87", RuleLog.StatusSeconds,
                         $"CommandUtil.TryParseVector: returns true (line 87) - inputs (args={args}, start={start})");
                 }
 

@@ -1,3 +1,5 @@
+// StackingSupportPatch.cs - Keeps a stacked chest alive. WearNTear.UpdateSupport skips every neighbour ...
+
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
@@ -54,7 +56,7 @@ internal static class StackingSupportPatch
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("StackingSupportPatch.Supports", 2d,
+            ModLog.Every("StackingSupportPatch.Supports", RuleLog.StatusSeconds,
                 $"StackingSupportPatch.Supports(neighbour={neighbour}, self={self})");
         }
 
@@ -62,7 +64,7 @@ internal static class StackingSupportPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("StackingSupportPatch.Supports:50", 2d,
+                ModLog.Every("StackingSupportPatch.Supports:50", RuleLog.StatusSeconds,
                     $"StackingSupportPatch.Supports: returns true (line 66) - inputs (neighbour={neighbour}, " +
                     $"self={self})");
             }
@@ -70,7 +72,7 @@ internal static class StackingSupportPatch
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("StackingSupportPatch.Supports:70", 2d,
+                    ModLog.Every("StackingSupportPatch.Supports:70", RuleLog.StatusSeconds,
                         $"StackingSupportPatch.Supports: returns true (line 70) - inputs (neighbour={neighbour}, " +
                         $"self={self})");
                 }
@@ -83,7 +85,7 @@ internal static class StackingSupportPatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("StackingSupportPatch.Supports:51", 2d,
+                ModLog.Every("StackingSupportPatch.Supports:51", RuleLog.StatusSeconds,
                     $"StackingSupportPatch.Supports: returns false (line 78) - inputs (neighbour={neighbour}, " +
                     $"self={self})");
             }
@@ -91,7 +93,7 @@ internal static class StackingSupportPatch
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("StackingSupportPatch.Supports:82", 2d,
+                    ModLog.Every("StackingSupportPatch.Supports:82", RuleLog.StatusSeconds,
                         $"StackingSupportPatch.Supports: returns false (line 82) - inputs (neighbour={neighbour}, " +
                         $"self={self})");
                 }
@@ -105,7 +107,7 @@ internal static class StackingSupportPatch
                                 ChestSnapPoints.IsChest(neighbour.gameObject);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("StackingSupportPatch.Supports:53", 2d,
+                ModLog.Every("StackingSupportPatch.Supports:53", RuleLog.StatusSeconds,
                     $"StackingSupportPatch.Supports: returns {returnedAt53} (line 91)");
             }
 

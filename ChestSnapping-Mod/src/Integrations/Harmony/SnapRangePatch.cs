@@ -1,3 +1,5 @@
+// SnapRangePatch.cs - Player.FindClosestSnapPoints(ghost, maxSnapDistance, ...) is called with a fixed ...
+
 using System.Collections.Generic;
 using ChestSnapping.Core;
 using HarmonyLib;
@@ -20,7 +22,7 @@ internal static class SnapRangePatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapRangePatch.Prefix:17", 2d,
+                ModLog.Every("SnapRangePatch.Prefix:17", RuleLog.StatusSeconds,
                     $"SnapRangePatch.Prefix: returns (line 24) - inputs (ghost={ghost}, " +
                     $"maxSnapDistance={maxSnapDistance})");
             }
@@ -28,7 +30,7 @@ internal static class SnapRangePatch
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapRangePatch.Prefix:28", 2d,
+                    ModLog.Every("SnapRangePatch.Prefix:28", RuleLog.StatusSeconds,
                         $"SnapRangePatch.Prefix: returns (line 28) - inputs (ghost={ghost}, " +
                         $"maxSnapDistance={maxSnapDistance})");
                 }
@@ -46,7 +48,7 @@ internal static class SnapRangePatch
         {
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapRangePatch.Prefix:22", 2d,
+                ModLog.Every("SnapRangePatch.Prefix:22", RuleLog.StatusSeconds,
                     $"SnapRangePatch.Prefix: returns (line 41) - inputs (ghost={ghost}, " +
                     $"maxSnapDistance={maxSnapDistance})");
             }
@@ -54,7 +56,7 @@ internal static class SnapRangePatch
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("SnapRangePatch.Prefix:45", 2d,
+                    ModLog.Every("SnapRangePatch.Prefix:45", RuleLog.StatusSeconds,
                         $"SnapRangePatch.Prefix: returns (line 45) - inputs (ghost={ghost}, " +
                         $"maxSnapDistance={maxSnapDistance})");
                 }
@@ -78,7 +80,7 @@ internal static class SnapSize
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("SnapSize.Of", 2d, $"SnapSize.Of(go={go})");
+            ModLog.Every("SnapSize.Of", RuleLog.StatusSeconds, $"SnapSize.Of(go={go})");
         }
 
         string name = ChestSnapPoints.GetPrefabName(go);
@@ -88,7 +90,7 @@ internal static class SnapSize
             float returnedAt39 = size;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapSize.Of:73", 2d, $"SnapSize.Of: returns {returnedAt39} (line 73)");
+                ModLog.Every("SnapSize.Of:73", RuleLog.StatusSeconds, $"SnapSize.Of: returns {returnedAt39} (line 73)");
             }
 
             return returnedAt39;
@@ -103,7 +105,7 @@ internal static class SnapSize
             float returnedAt44 = size;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("SnapSize.Of:88", 2d, $"SnapSize.Of: returns {returnedAt44} (line 88)");
+                ModLog.Every("SnapSize.Of:88", RuleLog.StatusSeconds, $"SnapSize.Of: returns {returnedAt44} (line 88)");
             }
 
             return returnedAt44;

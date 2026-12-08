@@ -1,3 +1,5 @@
+// ChestAlignment.cs - Pure rotation rule for chests that snap to another chest (no game types, unit-tested)
+
 using System;
 using ChestSnapping.Core;
 
@@ -20,7 +22,7 @@ internal static class ChestAlignment
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("ChestAlignment.AlignedYaw", 2d,
+            RuleLog.Every("ChestAlignment.AlignedYaw", RuleLog.StatusSeconds,
                 $"ChestAlignment.AlignedYaw(ghostYaw={ghostYaw}, targetYaw={targetYaw})");
         }
 
@@ -31,7 +33,7 @@ internal static class ChestAlignment
             float returnedAt24 = yaw < 0f ? yaw + 360f : yaw;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("ChestAlignment.AlignedYaw:24", 2d,
+                RuleLog.Every("ChestAlignment.AlignedYaw:24", RuleLog.StatusSeconds,
                     $"ChestAlignment.AlignedYaw: returns {returnedAt24} (line 35)");
             }
 
@@ -44,7 +46,7 @@ internal static class ChestAlignment
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("ChestAlignment.Delta", 2d, $"ChestAlignment.Delta(a={a}, b={b})");
+            RuleLog.Every("ChestAlignment.Delta", RuleLog.StatusSeconds, $"ChestAlignment.Delta(a={a}, b={b})");
         }
 
         float d = (a - b) % 360f;
@@ -62,7 +64,8 @@ internal static class ChestAlignment
             float returnedAt34 = d;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("ChestAlignment.Delta:65", 2d, $"ChestAlignment.Delta: returns {returnedAt34} (line 65)");
+                RuleLog.Every("ChestAlignment.Delta:65", RuleLog.StatusSeconds,
+                    $"ChestAlignment.Delta: returns {returnedAt34} (line 65)");
             }
 
             return returnedAt34;

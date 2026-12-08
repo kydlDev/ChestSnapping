@@ -1,3 +1,5 @@
+// StackingRulesTests.cs - When an aimed-at chest has to count as a building support: the pure rule in ...
+
 namespace ChestSnapping.Tests.Unit;
 
 /// <summary>When an aimed-at chest has to count as a building support: the pure rule in StackingRules.</summary>

@@ -1,3 +1,5 @@
+// PatchInstaller.cs - Applies the mod's Harmony patches (patching lives in Integrations/Harmony)
+
 using System.Reflection;
 using ChestSnapping.Core;
 using HarmonyLib;
@@ -37,7 +39,7 @@ internal static class PatchInstaller
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("PatchInstaller.Apply:37", 2d,
+                    ModLog.Every("PatchInstaller.Apply:37", RuleLog.StatusSeconds,
                         $"PatchInstaller.Apply: returns false (line 37) - inputs (harmony={harmony}, " +
                         $"assembly={assembly})");
                 }

@@ -1,3 +1,5 @@
+// StackingRules.cs - Pure stacking rule (no game types, unit-tested)
+
 using ChestSnapping.Core;
 
 namespace ChestSnapping;
@@ -18,7 +20,7 @@ internal static class StackingRules
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("StackingRules.NeedsSupportOverride", 2d,
+            RuleLog.Every("StackingRules.NeedsSupportOverride", RuleLog.StatusSeconds,
                 $"StackingRules.NeedsSupportOverride(ghostIsChest={ghostIsChest}, hitIsChest={hitIsChest}, " +
                 $"hitSupports={hitSupports})");
         }
@@ -28,7 +30,7 @@ internal static class StackingRules
             bool returnedAt20 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("StackingRules.NeedsSupportOverride:20", 2d,
+                RuleLog.Every("StackingRules.NeedsSupportOverride:20", RuleLog.StatusSeconds,
                     $"StackingRules.NeedsSupportOverride: returns {returnedAt20} (line 32)");
             }
 

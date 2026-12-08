@@ -1,3 +1,5 @@
+// ModInstaller.cs - Composition root: the mod's KY hub page (title + settings tab) and its features in ...
+
 using BepInEx.Configuration;
 using ChestSnapping.Core;
 using ChestSnapping.Presentation.Hub.Registration;
@@ -67,7 +69,8 @@ internal sealed class ModInstaller
             bool returnedAt54 = r.IsSuccess;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("ModInstaller.Refresh:70", 2d, $"ModInstaller.Refresh: returns {returnedAt54} (line 70)");
+                ModLog.Every("ModInstaller.Refresh:70", RuleLog.StatusSeconds,
+                    $"ModInstaller.Refresh: returns {returnedAt54} (line 70)");
             }
 
             return returnedAt54;
