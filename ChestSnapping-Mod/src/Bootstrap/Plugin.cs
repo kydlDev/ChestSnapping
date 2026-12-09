@@ -3,8 +3,10 @@
 #pragma warning disable S4055 // D-030: player-facing English texts of this mod, the mod has no ResourceManager
 using System;
 using System.IO;
+using System.Reflection;
 using BepInEx;
 using BepInEx.Bootstrap;
+using ChestSnapping.Bootstrap;
 using ChestSnapping.Configuration;
 using ChestSnapping.Core;
 using ChestSnapping.Features.Snapping.Infrastructure;
@@ -13,6 +15,10 @@ using ChestSnapping.Integrations.Harmony;
 using ChestSnapping.Presentation.Console;
 using HarmonyLib;
 using KydlCore.Common;
+
+// Sonar S3904: the assembly carries a version (the shared build turns the generated assembly info off); same number as
+// ModVersion
+[assembly: AssemblyVersion(Plugin.ModVersion + ".0")]
 
 namespace ChestSnapping.Bootstrap;
 
