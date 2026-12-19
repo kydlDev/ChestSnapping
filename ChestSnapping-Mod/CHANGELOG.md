@@ -7,6 +7,13 @@
 - The settings page (F6) shows every section name, setting name, description and the tab title in your language too: they are in `English.json` next to the other texts, and the `.cfg` file itself stays English.
 - The texts of the Adjustments tab (explanation, "Add prefab", "Remove", "No prefab is adjusted yet.") are in the translation table now instead of the code.
 - No key was added or changed, so nothing needed a new controller path.
+### Testing
+- Unit tests: 113 passed.
+- Integration tests: 105 passed.
+- Mutation testing (Stryker): 92.8% of the mutants are caught by the tests.
+- Static analysis (SonarQube): no Medium or High issues.
+- TestLab tests (in game with DrakesTestLab): the full suite of 28 tests per run, run 3 times in a row on the release build, all green (the release requirement).
+- Visual tests: 4 (every tab of the F6 page photographed and looked at).
 
 ## 2.1.3
 
