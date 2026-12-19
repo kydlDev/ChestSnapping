@@ -62,6 +62,7 @@ internal static class ConfigTextTestHooks
 
     private static bool IsHidden(ConfigEntryBase entry)
     {
+        bool hidden = false;
         object[] tags = entry.Description?.Tags ?? new object[0];
         foreach (object tag in tags)
         {
@@ -69,11 +70,12 @@ internal static class ConfigTextTestHooks
                 ?.GetValue(tag);
             if (browsable is bool shown && !shown)
             {
-                return true;
+                hidden = true;
             }
         }
 
-        return false;
+        ModLog.Verbose($"ConfigTextTestHooks.IsHidden: {entry.Definition.Key} returns {hidden}");
+        return hidden;
     }
 
     /// <summary>

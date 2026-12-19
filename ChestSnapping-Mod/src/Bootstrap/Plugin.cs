@@ -37,7 +37,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
     internal const string ModGuid = "com.kydldev.ChestSnapping";
     internal const string ModName = "ChestSnapping";
     private const string KydlToolsGuid = "com.kydldev.KydlTools";
-    internal const string ModVersion = "2.1.3";
+    internal const string ModVersion = "2.1.4";
     private ConfigReloader _cfgWatcher;
 
     private Harmony _harmony;

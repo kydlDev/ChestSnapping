@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.4
+
+### Changed
+- Needs KydlCore 1.3.0 or newer. KydlCore writes `config/ChestSnapping/translation/English.json` when the game starts; to translate the mod, copy it to `German.json`, `French.json` and so on and translate the right-hand side of each line (see KydlCore's FAQ).
+- The settings page (F6) shows every section name, setting name, description and the tab title in your language too: they are in `English.json` next to the other texts, and the `.cfg` file itself stays English.
+- The texts of the Adjustments tab (explanation, "Add prefab", "Remove", "No prefab is adjusted yet.") are in the translation table now instead of the code.
+- No key was added or changed, so nothing needed a new controller path.
+
 ## 2.1.3
 
 ### Changed
