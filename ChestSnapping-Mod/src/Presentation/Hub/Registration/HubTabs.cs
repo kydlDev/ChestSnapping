@@ -33,6 +33,7 @@ internal static class HubTabs
     internal static bool RegisterModPage(ConfigFile config)
     {
         KyHub.SetModTitle(Plugin.ModGuid, "Chest Snapping");
+        KyConfigText.RegisterTabs("Settings"); // the tab title is translatable through English.json (1.3.0)
         KyTab tab = KyHub.AddTab(Plugin.ModGuid, SettingsId, "Settings",
             () => KyHub.ConfigEntries(config, SettingsSections));
         bool adjust = KyHub.SetGroupPanel(Plugin.ModGuid, OffsetsGroup, () => AdjustmentsPage.Build(config),

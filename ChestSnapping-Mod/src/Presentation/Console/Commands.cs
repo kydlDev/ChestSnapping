@@ -1,6 +1,5 @@
 // Commands.cs - Shared helpers for the chestsnap_* console commands
 
-#pragma warning disable S4055 // D-030: player-facing English texts of this mod, the mod has no ResourceManager
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -299,7 +298,7 @@ internal class ListContainersCommand : KyCommand
         return result;
     }
 
-    public override List<string> Options()
+    public override IList<string> Options()
     {
         List<string> names = CommandUtil.ContainerPrefabNames();
         if (RuleLog.IsOn())
@@ -365,7 +364,7 @@ internal class AddPrefabCommand : KyCommand
             "Tune where the points sit with chestsnap_show on / chestsnap_grow / chestsnap_shift / chestsnap_point.");
     }
 
-    public override List<string> Options()
+    public override IList<string> Options()
     {
         var options = CommandUtil.ContainerPrefabNames().Where(n => !PrefabSets.Included.Contains(n)).ToList();
         if (RuleLog.IsOn())
@@ -440,7 +439,7 @@ internal class RemovePrefabCommand : KyCommand
         }
     }
 
-    public override List<string> Options()
+    public override IList<string> Options()
     {
         var options = PrefabSets.ExtraSet.OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList();
         if (RuleLog.IsOn())
@@ -503,7 +502,7 @@ internal abstract class BoxAdjustCommand : KyCommand
         CommandUtil.NoteIfInactive(name);
     }
 
-    public override List<string> Options()
+    public override IList<string> Options()
     {
         List<string> names = CommandUtil.ContainerPrefabNames();
         if (RuleLog.IsOn())
@@ -647,7 +646,7 @@ internal class PointCommand : KyCommand
         return ok;
     }
 
-    public override List<string> Options()
+    public override IList<string> Options()
     {
         List<string> names = CommandUtil.ContainerPrefabNames();
         if (RuleLog.IsOn())
@@ -752,7 +751,7 @@ internal class ResetCommand : KyCommand
         return ok;
     }
 
-    public override List<string> Options()
+    public override IList<string> Options()
     {
         List<string> names = CommandUtil.ContainerPrefabNames();
         if (RuleLog.IsOn())
@@ -896,7 +895,7 @@ internal class InfoCommand : KyCommand
         return adjust;
     }
 
-    public override List<string> Options()
+    public override IList<string> Options()
     {
         List<string> names = CommandUtil.ContainerPrefabNames();
         if (RuleLog.IsOn())
@@ -988,7 +987,7 @@ internal class ShowCommand : KyCommand
         return result;
     }
 
-    public override List<string> Options()
+    public override IList<string> Options()
     {
         var choices = new List<string> { "on", "off" };
         if (RuleLog.IsOn())

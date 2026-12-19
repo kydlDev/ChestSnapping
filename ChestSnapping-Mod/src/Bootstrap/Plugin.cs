@@ -1,6 +1,5 @@
 // Plugin.cs - Adds vanilla-style "snappoint" children to chests/containers so they take part in ...
 
-#pragma warning disable S4055 // D-030: player-facing English texts of this mod, the mod has no ResourceManager
 using System;
 using System.IO;
 using System.Reflection;
@@ -29,8 +28,7 @@ namespace ChestSnapping.Bootstrap;
 ///     the config, then everything that uses them.
 /// </summary>
 [BepInPlugin(ModGuid, ModName, ModVersion)]
-[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid,
-    "1.2.3")] // the KY hub (manifest: KydlDev-KydlCore-1.2.3, same version)
+[BepInDependency("com.kydldev.KydlCore", "1.3.0")] // the KY hub (manifest: KydlDev-KydlCore-1.2.3, same version)
 // Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly - MIGRATION_PLAN part 0).
 public sealed class Plugin : BaseUnityPlugin, IDisposable
 {
@@ -59,6 +57,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
 
         int adminShared =
             ModSync.ShareAdminOnly(Config); // network check + server-decided settings (KydlCore KyNetwork)
+        KyConfigText.Register(Config); // the F6 page shows every setting text in the player's language
         RuleLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (PROJECT_RULES 8, KydlCore D-103)
         RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
         _cfgWatcher = new ConfigReloader(Config);
