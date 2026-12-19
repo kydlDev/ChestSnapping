@@ -1,3 +1,5 @@
+// ReturnNameRulesTests.cs - the name of a returned value says what it holds (template rule, PROJECT_RULES 8)
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -17,14 +17,14 @@ namespace ChestSnapping.Presentation.Console;
 /// <summary>Shared helpers for the chestsnap_* console commands.</summary>
 internal static class CommandUtil
 {
-    internal static void Print(string text)
+    internal static void Print(string entry)
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"CommandUtil.Print(text={text})");
+            ModLog.Verbose($"CommandUtil.Print(entry={entry})");
         }
 
-        global::Console.instance.Print(text);
+        global::Console.instance.Print(entry);
     }
 
     /// <summary>Accepts "0.05" and "0,05", whatever the OS language is.</summary>

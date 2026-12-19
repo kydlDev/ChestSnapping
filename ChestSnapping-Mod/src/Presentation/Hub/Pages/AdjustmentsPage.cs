@@ -87,17 +87,13 @@ internal static class AdjustmentsPage
 
         root.Clear();
         root.Add(UiControls.Note(
-            "Fine-tune where the snap points of a chest sit. Add a prefab, open its block and type the numbers " +
-            "(metres along the chest's own axes: X right, Y up, Z front). " +
-            "Shift moves all 14 points together, Grow makes the snap box bigger (+) or smaller (-) on that axis, and " +
-            "each point has its own X / Y / Z offset. The Visible Bounds checkbox of a prefab counts only while " +
-            "Global Visible Bounds is off (Prefabs tab)."));
+            Loc.T("chestsnap_adjust_intro")));
         root.Add(AddRow(root, config, open, typed));
 
         List<string> names = SnapAdjustments.Names();
         if (names.Count == 0)
         {
-            root.Add(UiControls.Note("No prefab is adjusted yet."));
+            root.Add(UiControls.Note(Loc.T("chestsnap_adjust_none")));
         }
 
         foreach (string name in names)
@@ -158,7 +154,7 @@ internal static class AdjustmentsPage
         VisualElement row = UiControls.Line(
             pick,
             field,
-            UiControls.Button("Add prefab", () => add(text), true));
+            UiControls.Button(Loc.T("chestsnap_adjust_add"), () => add(text), true));
         if (RuleLog.IsOn())
         {
             ModLog.Verbose(
@@ -214,7 +210,7 @@ internal static class AdjustmentsPage
         block.Add(UiControls.Line(
             toggle,
             UiControls.Note(Summary(SnapAdjustments.Get(name))),
-            UiControls.Button("Remove", () =>
+            UiControls.Button(Loc.T("chestsnap_adjust_remove"), () =>
             {
                 SnapAdjustments.Remove(name);
                 open.Remove(name);
