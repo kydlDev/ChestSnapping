@@ -101,6 +101,7 @@
   "tests": [
     "selftest",
     "hub-page",
+    "config-text",
     "feature-toggle",
     "snap-points",
     "excluded-prefab",
