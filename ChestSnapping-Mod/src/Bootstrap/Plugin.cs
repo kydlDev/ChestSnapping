@@ -37,7 +37,6 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
     internal const string ModName = "ChestSnapping";
     private const string KydlToolsGuid = "com.kydldev.KydlTools";
     internal const string ModVersion = "2.1.4";
-    private ConfigReloader _cfgWatcher;
 
     private Harmony _harmony;
     private ModInstaller _installer;
@@ -60,7 +59,6 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         KyConfigText.Register(Config); // the F6 page shows every setting text in the player's language
         RuleLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (PROJECT_RULES 8, KydlCore D-103)
         RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
-        _cfgWatcher = new ConfigReloader(Config);
         PrefabSets.Rebuild();
         SnapLocalization.Register();
 
@@ -101,11 +99,6 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
 
     private void Update()
     {
-        if (_cfgWatcher != null)
-        {
-            _cfgWatcher.Tick();
-        }
-
         bool apiChanged = ChestRegistry.TakeRefreshRequest();
         if (!_refreshQueued && !apiChanged)
         {
@@ -149,12 +142,6 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
     /// <summary>Releases the config watcher, the installer and the Harmony patches (Unity calls OnDestroy).</summary>
     public void Dispose()
     {
-        if (_cfgWatcher != null)
-        {
-            _cfgWatcher.Dispose();
-            _cfgWatcher = null;
-        }
-
         if (_installer != null)
         {
             _installer.Uninstall();
