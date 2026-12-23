@@ -1,6 +1,5 @@
 // VisibleBoundsRules.cs - Pure rule: does a chest's snap box include its visible meshes (not only its ...
 
-using ChestSnapping.Core;
 
 namespace ChestSnapping.Features.Snapping.Domain;
 

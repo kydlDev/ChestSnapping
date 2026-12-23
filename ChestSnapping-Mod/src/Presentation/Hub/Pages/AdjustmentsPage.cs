@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using BepInEx.Configuration;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Adjustments.Domain;
 using ChestSnapping.Features.Adjustments.Infrastructure;
 using ChestSnapping.Features.Snapping.Infrastructure;

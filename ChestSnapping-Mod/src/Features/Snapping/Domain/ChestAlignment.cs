@@ -1,7 +1,6 @@
 // ChestAlignment.cs - Pure rotation rule for chests that snap to another chest (no game types, unit-tested)
 
 using System;
-using ChestSnapping.Core;
 
 namespace ChestSnapping.Features.Snapping.Domain;
 

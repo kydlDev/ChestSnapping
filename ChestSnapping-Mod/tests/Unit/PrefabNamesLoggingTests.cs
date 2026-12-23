@@ -3,7 +3,6 @@
 
 using System.Collections.Generic;
 using System.Linq;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Snapping.Domain;
 
 namespace ChestSnapping.Tests.Unit;

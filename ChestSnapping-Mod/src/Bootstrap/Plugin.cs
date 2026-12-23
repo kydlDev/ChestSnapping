@@ -7,13 +7,12 @@ using BepInEx;
 using BepInEx.Bootstrap;
 using ChestSnapping.Bootstrap;
 using ChestSnapping.Configuration;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Snapping.Infrastructure;
 using ChestSnapping.Integrations.Api;
-using ChestSnapping.Integrations.Harmony;
 using ChestSnapping.Presentation.Console;
 using HarmonyLib;
 using KydlCore.Common;
+using KydlCore.Integrations.Harmony;
 
 // Sonar S3904: the assembly carries a version (the shared build turns the generated assembly info off); same number as
 // ModVersion
@@ -56,7 +55,8 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         ModSettings.Bind(Config);
 
         int adminShared =
-            ModSync.ShareAdminOnly(Config); // network check + server-decided settings (KydlCore KyNetwork)
+            KyNetwork.ShareAdminOnly(ModSync.Sync,
+                Config); // network check + server-decided settings (KydlCore KyNetwork)
         KyConfigText.Register(Config); // the F6 page shows every setting text in the player's language
         RuleLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (PROJECT_RULES 8, KydlCore D-103)
         RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
@@ -70,7 +70,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         ModLog.Verbose("Plugin: ModInstaller " + (installed ? "installed" : "reported a problem"));
 
         _harmony = new Harmony(ModGuid);
-        bool patched = PatchInstaller.Apply(_harmony, typeof(Plugin).Assembly);
+        bool patched = KyPatches.ApplyAll(_harmony, "chests get no snap points");
         ModLog.Info(ModName + " ready" + (patched ? "" : " (patching failed, see the log)"));
     }
 

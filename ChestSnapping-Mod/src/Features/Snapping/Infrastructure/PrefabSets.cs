@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using ChestSnapping.Configuration;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Adjustments.Infrastructure;
 using ChestSnapping.Features.Snapping.Domain;
 using KydlCore.Common;

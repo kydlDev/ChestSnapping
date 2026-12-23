@@ -1,7 +1,6 @@
 // SnapBoundsMath.cs - The box arithmetic under ChestSnapPoints (split out of it, release gate G04): ...
 
 using System;
-using ChestSnapping.Core;
 using KydlCore.Common;
 using UnityEngine;
 

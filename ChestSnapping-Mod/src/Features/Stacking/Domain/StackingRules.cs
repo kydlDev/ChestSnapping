@@ -1,6 +1,5 @@
 // StackingRules.cs - Pure stacking rule (no game types, unit-tested)
 
-using ChestSnapping.Core;
 
 namespace ChestSnapping.Features.Stacking.Domain;
 

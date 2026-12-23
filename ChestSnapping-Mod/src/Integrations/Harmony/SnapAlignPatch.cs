@@ -1,7 +1,6 @@
 // SnapAlignPatch.cs - A chest that snaps to another chest takes over the other chest's rotation (plus ...
 
 using ChestSnapping.Configuration;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Snapping.Domain;
 using ChestSnapping.Features.Snapping.Infrastructure;
 using HarmonyLib;

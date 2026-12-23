@@ -2,7 +2,6 @@
 
 using System.Collections.Generic;
 using ChestSnapping.Configuration;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Snapping.Infrastructure;
 using HarmonyLib;
 using KydlCore.Common;

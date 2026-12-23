@@ -1,6 +1,5 @@
 // SnapMarkers.cs - Optional debug view (console: chestsnap_show). Draws a small sphere on every snap ...
 
-using ChestSnapping.Core;
 using KydlCore.Common;
 using UnityEngine;
 using UnityEngine.Rendering;

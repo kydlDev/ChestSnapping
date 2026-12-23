@@ -1,6 +1,5 @@
 // ChestSnappingApi.cs - the public name other mods call by reflection; forwards to Integrations.Api.ChestRegistry.
 
-using ChestSnapping.Core;
 using ChestSnapping.Integrations.Api;
 using KydlCore.Common;
 using UnityEngine;

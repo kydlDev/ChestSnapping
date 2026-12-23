@@ -1,7 +1,6 @@
 // DomainLoggingTests.cs - Runs the pure Domain rules with the debug log switched on, so the log branches run too.
 
 using System.Collections.Generic;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Adjustments.Domain;
 using ChestSnapping.Features.Snapping.Domain;
 using ChestSnapping.Features.Stacking.Domain;

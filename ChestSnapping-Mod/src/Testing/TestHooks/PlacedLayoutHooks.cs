@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using ChestSnapping.Core;
 using KydlCore.Common;
 using UnityEngine;
 

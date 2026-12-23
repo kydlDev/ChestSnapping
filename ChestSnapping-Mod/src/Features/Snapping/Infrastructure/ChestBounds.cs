@@ -1,7 +1,6 @@
 // ChestBounds.cs - Where a chest's snap points go: its solid bounds, the visible body box, the positions.
 
 using System.Collections.Generic;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Adjustments.Infrastructure;
 using ChestSnapping.Features.Snapping.Domain;
 using HarmonyLib;

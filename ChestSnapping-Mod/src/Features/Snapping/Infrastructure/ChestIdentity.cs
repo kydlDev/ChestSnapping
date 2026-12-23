@@ -1,7 +1,6 @@
 // ChestIdentity.cs - Which GameObjects are chests the mod knows, and under which prefab name.
 
 using ChestSnapping.Configuration;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Snapping.Domain;
 using ChestSnapping.Integrations.Api;
 using KydlCore.Common;

@@ -15,20 +15,8 @@ namespace ChestSnapping.Testing;
 /// </summary>
 internal static class InGameTests
 {
-    internal static string Startup_ConfigBound()
-    {
-        if (ModSettings.EnableMod == null || ModSettings.DebugLog == null)
-        {
-            return "FAIL: ModSettings.Bind did not run (EnableMod / DebugLog null)";
-        }
-
-        string r = ModSettings.On
-            ? "PASS: EnableMod on, snapping " + ModSettings.PrefabsOn + ", adjustments " + ModSettings.OffsetsOn +
-              ", debug log " + ModSettings.DebugLog.Value
-            : "SKIP: EnableMod is off in the config";
-        ModLog.Verbose("InGameTests: Startup_ConfigBound -> " + r);
-        return r;
-    }
+    internal static string Startup_ConfigBound() => TestLabSupport.ConfigBound(ModSettings.EnableMod,
+        ModSettings.DebugLog);
 
     internal static string World_DefaultChestsExist()
     {

@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using ChestSnapping.Configuration;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Adjustments.Infrastructure;
 using ChestSnapping.Features.Snapping.Domain;
 using ChestSnapping.Features.Snapping.Infrastructure;

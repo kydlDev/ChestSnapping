@@ -1,7 +1,6 @@
 // SnappingFeature.cs - Snap points on chests. Gate: EnableMod and [Prefabs] Enable. The pieces are ...
 
 using ChestSnapping.Configuration;
-using ChestSnapping.Core;
 using KydlCore.Common;
 using KydlCore.Core;
 

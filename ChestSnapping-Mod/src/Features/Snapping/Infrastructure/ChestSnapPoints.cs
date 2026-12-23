@@ -1,7 +1,6 @@
 // ChestSnapPoints.cs - Adds or removes snap points on this piece depending on the current config. With
 
 using System;
-using ChestSnapping.Core;
 using KydlCore.Common;
 using UnityEngine;
 using Object = UnityEngine.Object;

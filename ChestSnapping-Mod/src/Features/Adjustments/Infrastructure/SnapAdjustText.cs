@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Snapping.Infrastructure;
 using KydlCore.Common;
 using UnityEngine;

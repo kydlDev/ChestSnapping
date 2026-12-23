@@ -2,7 +2,6 @@
 
 using BepInEx.Configuration;
 using ChestSnapping.Bootstrap;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Adjustments.Domain;
 using ChestSnapping.Presentation.Hub.Pages;
 using KydlCore.Common;

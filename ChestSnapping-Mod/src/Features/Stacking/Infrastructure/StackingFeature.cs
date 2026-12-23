@@ -1,7 +1,6 @@
 // StackingFeature.cs - Chests can be placed on other chests without planks or floors. Gate: EnableMod ...
 
 using ChestSnapping.Configuration;
-using ChestSnapping.Core;
 using KydlCore.Common;
 using KydlCore.Core;
 

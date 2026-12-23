@@ -1,7 +1,6 @@
 // SnapLocalization.cs - The snap point GameObjects are named with "$tokens" so the vanilla ...
 
 using System.Collections.Generic;
-using ChestSnapping.Core;
 using KydlCore.Common;
 
 namespace ChestSnapping.Features.Snapping.Infrastructure;

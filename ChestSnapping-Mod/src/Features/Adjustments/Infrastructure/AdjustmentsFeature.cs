@@ -1,7 +1,6 @@
 // AdjustmentsFeature.cs - Applies the saved per-prefab point adjustments. Gate: EnableMod and [Offsets] Enable
 
 using ChestSnapping.Configuration;
-using ChestSnapping.Core;
 using KydlCore.Common;
 using KydlCore.Core;
 

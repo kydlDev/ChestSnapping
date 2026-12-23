@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using BepInEx.Configuration;
 using ChestSnapping.Configuration;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Adjustments.Domain;
 using ChestSnapping.Features.Snapping.Infrastructure;
 using KydlCore.Common;

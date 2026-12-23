@@ -17,8 +17,6 @@ namespace ChestSnapping.Configuration;
 /// </summary>
 internal static class ModSettings
 {
-    private const int PairWidth = 2; // the orphaned entries array holds section, key, section, key ...
-
     /// <summary>
     ///     What <see cref="Old" /> returns when no moved entry holds a value: the switches default to on.
     /// </summary>
@@ -66,43 +64,6 @@ internal static class ModSettings
     /// <summary>Can a chest be placed on another chest without planks? EnableMod and [Stacking] Enable.</summary>
     internal static bool StackingOn => Functions.IsOn(On, StackingEnable == null || StackingEnable.Value);
 
-    /// The value the player had in an entry that moved (still in the file as an orphan before DropRemoved deletes it):
-    /// the first of the given (section, key, section, key, ...) pairs that holds a bool; true when there is none.
-    private static bool Old(ConfigFile c, params string[] sectionAndKey)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.Old(c={c})");
-        }
-
-        // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same
-        // way)
-        PropertyInfo orphans = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries");
-        IDictionary dict = orphans != null ? orphans.GetValue(c, null) as IDictionary : null;
-        for (int i = 0; dict != null && i + 1 < sectionAndKey.Length; i += PairWidth)
-        {
-            var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
-            bool b;
-            if (dict.Contains(def) && bool.TryParse((dict[def] as string ?? "").Trim(), out b))
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"ModSettings.Old: returns {b}");
-                }
-
-                return b;
-            }
-        }
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Every("ModSettings.Old:92", RuleLog.StatusSeconds,
-                $"ModSettings.Old: returns {OldDefault} (no old entry) - inputs (c={c})");
-        }
-
-        return OldDefault;
-    }
-
     /// <summary>Binds every entry. Called once, first thing after the log is ready.</summary>
     /// <param name="config">The plugin's config file.</param>
     internal static void Bind(ConfigFile config)
@@ -112,11 +73,12 @@ internal static class ModSettings
             ModLog.Verbose($"ModSettings.Bind(config={config})");
         }
 
-        EnableMod = config.Bind("General", "Enable Mod", Old(config, "General", "Enable mod", "General", "EnableAll"),
+        EnableMod = config.Bind("General", "Enable Mod", KyMovedSettings.Old(config, true, "General", "Enable mod",
+            "General", "EnableAll"),
             ConfigOrder.First(
                 "Switches the whole mod on or off while playing. Off removes the snap points from every chest."));
 
-        PrefabsEnable = config.Bind("General", "Enable Prefabs", Old(config, "Prefabs", "Enable"),
+        PrefabsEnable = config.Bind("General", "Enable Prefabs", KyMovedSettings.Old(config, true, "Prefabs", "Enable"),
             "Give chests snap points so they take part in Valheim's snap system (Q / E while placing). Off removes " +
             "the snap points.");
 
@@ -156,7 +118,7 @@ internal static class ModSettings
             "section uses its own 'Visible Bounds' entry (F6 > Offsets), and every other chest uses VisibleBounds. " +
             "So with this off and VisibleBounds off, only the prefabs you switched on measure their visible meshes.");
 
-        OffsetsEnable = config.Bind("General", "Enable Offsets", Old(config, "Offsets", "Enable"),
+        OffsetsEnable = config.Bind("General", "Enable Offsets", KyMovedSettings.Old(config, true, "Offsets", "Enable"),
             "Apply the per-prefab adjustments (the Offsets - <prefab> sections) to where the snap points sit. Off " +
             "uses the measured chest box as it is.");
 
@@ -178,7 +140,8 @@ internal static class ModSettings
 
         SnapAdjustments.Initialize(config);
 
-        StackingEnable = config.Bind("General", "Enable Stacking", Old(config, "Stacking", "Enable"),
+        StackingEnable = config.Bind("General", "Enable Stacking", KyMovedSettings.Old(config, true, "Stacking",
+            "Enable"),
             "Lets you place a chest on top of (or next to) another chest without a plank or floor in between. " +
             "Vanilla refuses it because chests do not count as a building support. Works for the chests of [Prefabs] " +
             "(built-in, ExtraPrefabs, auto-detected). Off: vanilla behaviour.");
