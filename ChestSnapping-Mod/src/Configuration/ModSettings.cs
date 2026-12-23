@@ -17,11 +17,6 @@ namespace ChestSnapping.Configuration;
 /// </summary>
 internal static class ModSettings
 {
-    /// <summary>
-    ///     What <see cref="Old" /> returns when no moved entry holds a value: the switches default to on.
-    /// </summary>
-    private const bool OldDefault = true;
-
     // [General]
     internal static ConfigEntry<bool> EnableMod { get; private set; }
 
