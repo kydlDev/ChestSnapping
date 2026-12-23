@@ -120,6 +120,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
 
         if (RuleLog.IsOn())
         {
+            // not every frame
             ModLog.Verbose("Plugin.Update: refreshing the loaded chests (queued " + _refreshQueued + ", api changed " +
                            apiChanged + ")");
         }
