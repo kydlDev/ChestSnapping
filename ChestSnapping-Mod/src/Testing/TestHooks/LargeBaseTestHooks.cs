@@ -40,7 +40,7 @@ internal static class LargeBaseTestHooks
         double longest = took.Max();
         ModLog.Info(string.Format(CultureInfo.InvariantCulture,
             "LargeBase: {0} refreshes with {1} built piece(s): mean {2:0.00} ms, longest {3:0.00} ms", times,
-            Crowd.Built.Count, took.Average(), longest));
+            Crowd.Built().Count, took.Average(), longest));
         return Math.Round(longest, Decimals);
     }
 
@@ -48,8 +48,8 @@ internal static class LargeBaseTestHooks
     [TestHook("chestsnapping.largeWithPoints")]
     private static int WithPoints()
     {
-        int with = Crowd.Built.Count(go => go != null && ChestSnapPoints.HasPoints(go.transform));
-        ModLog.Info($"LargeBase: {with} of {Crowd.Built.Count} built piece(s) have snap points");
+        int with = Crowd.Built().Count(go => go != null && ChestSnapPoints.HasPoints(go.transform));
+        ModLog.Info($"LargeBase: {with} of {Crowd.Built().Count} built piece(s) have snap points");
         return with;
     }
 
