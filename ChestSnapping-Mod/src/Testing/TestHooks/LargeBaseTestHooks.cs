@@ -22,7 +22,10 @@ internal static class LargeBaseTestHooks
 
     /// Puts `count` pieces of the prefab on the ground in front of the player. Expected outcome: "built N".
     [TestHook("chestsnapping.largeBuild")]
-    private static string Build(string prefab, int count) => Crowd.Build(prefab, count);
+    private static string Build(string prefab, int count)
+    {
+        return Crowd.Build(prefab, count);
+    }
 
     /// The longest of `times` refreshes in milliseconds. Expected outcome: a small number.
     [TestHook("chestsnapping.largeRefreshMs")]
@@ -55,5 +58,8 @@ internal static class LargeBaseTestHooks
 
     /// Takes every built piece away again. Expected outcome: "cleared N".
     [TestHook("chestsnapping.largeClear")]
-    private static string Clear() => Crowd.Clear();
+    private static string Clear()
+    {
+        return Crowd.Clear();
+    }
 }

@@ -1,10 +1,7 @@
 // ModSettings.cs - Player config (BepInEx entries, bound once from Plugin.Awake). Everything here is ...
 
-using System.Collections;
-using System.Reflection;
 using BepInEx.Configuration;
 using ChestSnapping.Features.Adjustments.Infrastructure;
-using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
 
@@ -69,7 +66,7 @@ internal static class ModSettings
         }
 
         EnableMod = config.Bind("General", "Enable Mod", KyMovedSettings.Old(config, true, "General", "Enable mod",
-            "General", "EnableAll"),
+                "General", "EnableAll"),
             ConfigOrder.First(
                 "Switches the whole mod on or off while playing. Off removes the snap points from every chest."));
 
@@ -136,7 +133,7 @@ internal static class ModSettings
         SnapAdjustments.Initialize(config);
 
         StackingEnable = config.Bind("General", "Enable Stacking", KyMovedSettings.Old(config, true, "Stacking",
-            "Enable"),
+                "Enable"),
             "Lets you place a chest on top of (or next to) another chest without a plank or floor in between. " +
             "Vanilla refuses it because chests do not count as a building support. Works for the chests of [Prefabs] " +
             "(built-in, ExtraPrefabs, auto-detected). Off: vanilla behaviour.");
