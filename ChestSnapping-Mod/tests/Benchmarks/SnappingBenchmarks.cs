@@ -10,6 +10,7 @@ namespace ChestSnapping.Tests.Benchmarks;
 ///     Snap rules: the yaw alignment runs every frame while a chest ghost is held near another chest; the name list
 ///     when a chest is placed.
 /// </summary>
+// Runs: every frame
 [MemoryDiagnoser]
 public class SnappingBenchmarks
 {
