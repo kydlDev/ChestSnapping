@@ -36,9 +36,8 @@ internal sealed class PrefabAdjust
 
 /// <summary>
 ///     The saved per-prefab adjustments. Storage (2.2): every adjusted prefab has its own config section "Offsets -
-///     &lt;
-///     prefab&gt;" with a number entry per value (Shift X / Y / Z, Grow X / Y / Z, Point N ... X / Y / Z), so the F6
-///     hub, the F1 manager, Gale and a text editor all show and change the same numbers. [Offsets] AdjustedPrefabs
+///     &lt; prefab&gt;" with a number entry per value (Shift X / Y / Z, Grow X / Y / Z, Point N ... X / Y / Z), so the
+///     F6 hub, the F1 manager, Gale and a text editor all show and change the same numbers. [Offsets] AdjustedPrefabs
 ///     lists which prefabs have a section; an entry is bound (and shows up) only for those. The old single-line
 ///     [Offsets] PrefabAdjustments text is read once and moved into the sections (ImportLegacy). All reads and writes
 ///     are on the main thread; a config change made elsewhere only marks the cache stale (the next read rebuilds it).
@@ -64,8 +63,8 @@ internal static class SnapAdjustments
         if (RuleLog.IsOn())
         {
             ModLog.Verbose(
-                $"SnapAdjustments.Initialize: returns {count} prefab(s) with a section, {imported} moved " +
-                $"from the old text entry (line 79)");
+                $"SnapAdjustments.Initialize: returns {count} prefab(s) with a section, {imported} moved from the " +
+                $"old text entry (line 79)");
         }
 
         return count;

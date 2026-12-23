@@ -171,8 +171,7 @@ internal static class ChestSnapPoints
             if (RuleLog.IsOn())
             {
                 ModLog.Every("ChestSnapPoints.AddPoints:344", RuleLog.StatusSeconds,
-                    $"ChestSnapPoints.AddPoints: returns - inputs (root={root}, " +
-                    $"prefabName={prefabName})");
+                    $"ChestSnapPoints.AddPoints: returns - inputs (root={root}, prefabName={prefabName})");
             }
 
             return;
@@ -207,8 +206,7 @@ internal static class ChestSnapPoints
             if (RuleLog.IsOn())
             {
                 ModLog.Every("ChestSnapPoints.Reposition:379", RuleLog.StatusSeconds,
-                    $"ChestSnapPoints.Reposition: returns - inputs (root={root}, " +
-                    $"prefabName={prefabName})");
+                    $"ChestSnapPoints.Reposition: returns - inputs (root={root}, prefabName={prefabName})");
             }
 
             return;

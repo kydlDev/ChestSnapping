@@ -13,10 +13,9 @@ namespace ChestSnapping.Integrations.Harmony;
 /// <summary>
 ///     Lets a chest be placed on another chest. Vanilla refuses it only because the chest you aim at has
 ///     WearNTear.m_supports = false (see StackingRules). Prefix: when a chest ghost is aimed at a chest, that chest's
-///     m_supports is set to true for
-///     this one call;
-///     Finalizer: it is set back (also after an exception), so no chest ever stays a structural support and building
-///     stability is untouched. Everything else vanilla checks (clipping, wards, water, ...) still runs.
+///     m_supports is set to true for this one call; Finalizer: it is set back (also after an exception), so no chest
+///     ever stays a structural support and building stability is untouched. Everything else vanilla checks (clipping,
+///     wards, water, ...) still runs.
 /// </summary>
 [HarmonyPatch(typeof(Player), "UpdatePlacementGhost")]
 internal static class StackingPatch

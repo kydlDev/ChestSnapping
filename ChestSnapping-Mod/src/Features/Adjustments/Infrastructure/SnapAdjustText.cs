@@ -97,8 +97,7 @@ internal static class SnapAdjustText
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapAdjustText.ParseToken:92", RuleLog.StatusSeconds,
-                    $"SnapAdjustText.ParseToken: returns - inputs (prefab={prefab}, token={token}, " +
-                    $"adj={adj})");
+                    $"SnapAdjustText.ParseToken: returns - inputs (prefab={prefab}, token={token}, adj={adj})");
             }
 
             return;

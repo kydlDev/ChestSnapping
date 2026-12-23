@@ -15,10 +15,8 @@ namespace ChestSnapping.Integrations.Api;
 ///     Enable) and can be stacked on other chests ([Stacking] Enable). Both the user's [Prefabs] ExcludedPrefabs and
 ///     the switches still win. Soft dependency (no reference needed): call it by reflection, e.g.
 ///     Type.GetType("ChestSnapping.ChestSnappingApi, ChestSnapping")?.GetMethod("RegisterChest").Invoke(null, new
-///     object[]
-///     { "MyMod_Crate" });
-///     Registering before ChestSnapping has loaded is fine (the names are kept). Call from the main thread (Awake /
-///     game start).
+///     object[] { "MyMod_Crate" }); Registering before ChestSnapping has loaded is fine (the names are kept). Call from
+///     the main thread (Awake / game start).
 /// </summary>
 public static class ChestRegistry
 {
@@ -40,8 +38,7 @@ public static class ChestRegistry
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"ChestRegistry.RegisterChest: returns {!blank} (blank name) - inputs " +
-                    $"(prefabName={prefabName})");
+                    $"ChestRegistry.RegisterChest: returns {!blank} (blank name) - inputs (prefabName={prefabName})");
             }
 
             return !blank;

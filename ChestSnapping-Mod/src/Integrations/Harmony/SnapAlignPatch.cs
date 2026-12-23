@@ -30,8 +30,7 @@ internal static class SnapAlignPatch
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapAlignPatch.Postfix:28", RuleLog.StatusSeconds,
-                    $"SnapAlignPatch.Postfix: returns - inputs (__result={__result}, ghost={ghost}, " +
-                    $"b={b})");
+                    $"SnapAlignPatch.Postfix: returns - inputs (__result={__result}, ghost={ghost}, b={b})");
             }
 
             return;
@@ -44,8 +43,7 @@ internal static class SnapAlignPatch
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapAlignPatch.Postfix:64", RuleLog.StatusSeconds,
-                    $"SnapAlignPatch.Postfix: returns - inputs (__result={__result}, ghost={ghost}, " +
-                    $"b={b})");
+                    $"SnapAlignPatch.Postfix: returns - inputs (__result={__result}, ghost={ghost}, b={b})");
             }
 
             return;

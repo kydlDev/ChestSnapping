@@ -49,10 +49,10 @@ internal static class AdjustmentsPage
         Fill(root, config, open, "");
 
         // live (user, 2026-11-27): a prefab added or removed anywhere else (the F1 manager, the cfg file, a console
-        // command) shows up here without reopening the tab;
-        // the list text is compared twice a second and the page is drawn again only when the prefabs changed (a block
-        // you opened stays open) Fill keeps the drawn list in root.userData, so the buttons of the page (which draw it
-        // again themselves) do not make the timer draw it twice
+        // command) shows up here without reopening the tab; the list text is compared twice a second and the page is
+        // drawn again only when the prefabs changed (a block you opened stays open) Fill keeps the drawn list in
+        // root.userData, so the buttons of the page (which draw it again themselves) do not make the timer draw it
+        // twice
         root.schedule.Execute(() =>
         {
             string now = AdjustmentKeys.JoinList(SnapAdjustments.Names());
@@ -158,8 +158,7 @@ internal static class AdjustmentsPage
         if (RuleLog.IsOn())
         {
             ModLog.Verbose(
-                $"AdjustmentsPage.AddRow: returns the add row ({known.Count} known chest(s) to pick from) (line " +
-                $"96)");
+                $"AdjustmentsPage.AddRow: returns the add row ({known.Count} known chest(s) to pick from) (line 96)");
         }
 
         return row;

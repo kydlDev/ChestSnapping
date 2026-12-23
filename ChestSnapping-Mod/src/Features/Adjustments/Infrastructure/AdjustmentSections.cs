@@ -57,8 +57,8 @@ internal static class AdjustmentSections
         if (RuleLog.IsOn())
         {
             ModLog.Verbose(
-                $"AdjustmentSections.Write: shift {SnapAdjustText.Csv(adj.Shift)}, " +
-                $"grow {SnapAdjustText.Csv(adj.Grow)}, {adj.Points.Count} point offset(s) written");
+                $"AdjustmentSections.Write: shift {SnapAdjustText.Csv(adj.Shift)}, grow " +
+                $"{SnapAdjustText.Csv(adj.Grow)}, {adj.Points.Count} point offset(s) written");
         }
     }
 
@@ -105,8 +105,7 @@ internal static class AdjustmentSections
             if (RuleLog.IsOn())
             {
                 ModLog.Every("AdjustmentSections.Ensure:447", RuleLog.StatusSeconds,
-                    $"AdjustmentSections.Ensure: returns - config bound {Config != null}, stale {Stale} (line " +
-                    $"447)");
+                    $"AdjustmentSections.Ensure: returns - config bound {Config != null}, stale {Stale} (line 447)");
             }
 
             return;
@@ -169,8 +168,8 @@ internal static class AdjustmentSections
         if (RuleLog.IsOn())
         {
             ModLog.Verbose(
-                $"AdjustmentSections.Sync: returns {boundCount} prefab(s) with a section ({cache.Count} " +
-                $"adjusted, {gone.Count} section(s) removed) (line 242)");
+                $"AdjustmentSections.Sync: returns {boundCount} prefab(s) with a section ({cache.Count} adjusted, " +
+                $"{gone.Count} section(s) removed) (line 242)");
         }
 
         return boundCount;
@@ -210,8 +209,8 @@ internal static class AdjustmentSections
             ModSettings.VisibleBounds != null && ModSettings.VisibleBounds.Value,
             new ConfigDescription("Measure the snap box of " + prefab +
                                   " from its colliders AND its closed, visible meshes (not the open lid). Used for " +
-                                  "this prefab when [Prefabs] Global Visible Bounds is off; " +
-                                  "when that is on, every chest follows [Prefabs] VisibleBounds instead.", null,
+                                  "this prefab when [Prefabs] Global Visible Bounds is off; when that is on, every " +
+                                  "chest follows [Prefabs] VisibleBounds instead.", null,
                 OrderOf(0)));
 
         for (int a = 0; a < Axes; a++)
@@ -313,8 +312,8 @@ internal static class AdjustmentSections
         if (RuleLog.IsOn())
         {
             ModLog.Verbose(
-                $"AdjustmentSections.Read: returns shift {SnapAdjustText.Csv(adj.Shift)}, " +
-                $"grow {SnapAdjustText.Csv(adj.Grow)}, {adj.Points.Count} point offset(s) (line 310)");
+                $"AdjustmentSections.Read: returns shift {SnapAdjustText.Csv(adj.Shift)}, grow " +
+                $"{SnapAdjustText.Csv(adj.Grow)}, {adj.Points.Count} point offset(s) (line 310)");
         }
 
         return adj;
@@ -371,8 +370,8 @@ internal static class AdjustmentSections
         if (RuleLog.IsOn())
         {
             ModLog.Verbose(
-                $"AdjustmentSections.ImportLegacy: returns {imported} prefab(s) moved into their own sections " +
-                $"(line 348)");
+                $"AdjustmentSections.ImportLegacy: returns {imported} prefab(s) moved into their own sections (line " +
+                $"348)");
         }
 
         return imported;

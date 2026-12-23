@@ -146,8 +146,8 @@ internal static class AdjustmentKeys
         if (RuleLog.IsOn())
         {
             RuleLog.Every("AdjustmentKeys.IsValidName:79", RuleLog.StatusSeconds,
-                $"AdjustmentKeys.IsValidName: returns {valid} for '{n}' (length {n.Length}, " +
-                $"max {MaxNameLength}) (line 79)");
+                $"AdjustmentKeys.IsValidName: returns {valid} for '{n}' (length {n.Length}, max {MaxNameLength}) " +
+                $"(line 79)");
         }
 
         return valid;

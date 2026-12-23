@@ -113,11 +113,10 @@ internal static class PlacedLayoutHooks
 
     /// <summary>
     ///     Checks that the chests placed by the hooks form the neat layout the player expects (#0 base, #1 #2 stacked
-    ///     on it,
-    ///     #3 #4 side by side, #5 front to front, #6 #7 a row behind):
-    ///     stacked ones above each other, side by side ones at the same height and depth, row ones at the same height
-    ///     and across, and every piece resting on something (a ray down from its underside meets a collider within 0.25
-    ///     m). Returns "layout ok" or the list of faults.
+    ///     on it, #3 #4 side by side, #5 front to front, #6 #7 a row behind): stacked ones above each other, side by
+    ///     side ones at the same height and depth, row ones at the same height and across, and every piece resting on
+    ///     something (a ray down from its underside meets a collider within 0.25 m). Returns "layout ok" or the list of
+    ///     faults.
     /// </summary>
     [TestHook("chestsnapping.placedLayout")]
     internal static string PlacedLayout()

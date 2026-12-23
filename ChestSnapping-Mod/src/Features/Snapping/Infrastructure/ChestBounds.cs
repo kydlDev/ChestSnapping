@@ -56,8 +56,7 @@ internal static class ChestBounds
         if (RuleLog.IsOn())
         {
             ModLog.Every("ChestBounds.SyncVisibleBox:done", RuleLog.StatusSeconds,
-                $"ChestBounds.SyncVisibleBox: {prefabName} wants the visible box {wanted}, box " +
-                $"present {box != null}");
+                $"ChestBounds.SyncVisibleBox: {prefabName} wants the visible box {wanted}, box present {box != null}");
         }
     }
 
@@ -80,8 +79,7 @@ internal static class ChestBounds
             if (RuleLog.IsOn())
             {
                 ModLog.Every("ChestBounds.TryComputePositions:475", RuleLog.StatusSeconds,
-                    $"ChestBounds.TryComputePositions: returns false - inputs (root={root}, " +
-                    $"prefabName={prefabName})");
+                    $"ChestBounds.TryComputePositions: returns false - inputs (root={root}, prefabName={prefabName})");
             }
 
             return positions != null;
@@ -154,8 +152,7 @@ internal static class ChestBounds
         if (RuleLog.IsOn())
         {
             ModLog.Every("ChestBounds.TryGetLocalBounds.settings", RuleLog.StatusSeconds,
-                $"ChestBounds.TryGetLocalBounds(root={root}): measuring with the visible-mesh setting of the " +
-                $"prefab");
+                $"ChestBounds.TryGetLocalBounds(root={root}): measuring with the visible-mesh setting of the prefab");
         }
 
         bool found = TryGetLocalBounds(root, out bounds, null);
@@ -199,8 +196,7 @@ internal static class ChestBounds
         if (RuleLog.IsOn())
         {
             ModLog.Every("ChestBounds.TryGetLocalBounds:290", RuleLog.StatusSeconds,
-                $"ChestBounds.TryGetLocalBounds: returns {found} - inputs (root={root}, " +
-                $"forceVisible={forceVisible})");
+                $"ChestBounds.TryGetLocalBounds: returns {found} - inputs (root={root}, forceVisible={forceVisible})");
         }
 
         return found;

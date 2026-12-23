@@ -25,8 +25,7 @@ internal static class SnapRangePatch
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapRangePatch.Prefix:28", RuleLog.StatusSeconds,
-                    $"SnapRangePatch.Prefix: returns - inputs (ghost={ghost}, " +
-                    $"maxSnapDistance={maxSnapDistance})");
+                    $"SnapRangePatch.Prefix: returns - inputs (ghost={ghost}, maxSnapDistance={maxSnapDistance})");
             }
 
             return;
@@ -42,8 +41,7 @@ internal static class SnapRangePatch
             if (RuleLog.IsOn())
             {
                 ModLog.Every("SnapRangePatch.Prefix:45", RuleLog.StatusSeconds,
-                    $"SnapRangePatch.Prefix: returns - inputs (ghost={ghost}, " +
-                    $"maxSnapDistance={maxSnapDistance})");
+                    $"SnapRangePatch.Prefix: returns - inputs (ghost={ghost}, maxSnapDistance={maxSnapDistance})");
             }
 
             return;

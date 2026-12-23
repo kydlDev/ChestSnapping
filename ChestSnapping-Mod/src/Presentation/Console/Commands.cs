@@ -130,8 +130,8 @@ internal static class CommandUtil
 
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"CommandUtil.LoadedPrefabName: returns {found ?? "null"} for '{typed}' " +
-                           $"({prefabs.Length} prefabs searched)");
+            ModLog.Verbose($"CommandUtil.LoadedPrefabName: returns {found ?? "null"} for '{typed}' ({prefabs.Length} " +
+                           $"prefabs searched)");
         }
 
         return found;
@@ -563,8 +563,8 @@ internal class PointCommand : KyCommand
     public override string Name => "chestsnap_point";
 
     public override string Help =>
-        "Offsets one snap point of a chest. <point> is 1-14 (the Q/E order) or a name like top_front_left. " +
-        "Usage: chestsnap_point <prefab_name> <point> <x> <y> <z>   (meters; 0 0 0 clears it)";
+        "Offsets one snap point of a chest. <point> is 1-14 (the Q/E order) or a name like top_front_left. Usage: " +
+        "chestsnap_point <prefab_name> <point> <x> <y> <z>   (meters; 0 0 0 clears it)";
 
     public override void Run(string[] args)
     {

@@ -33,8 +33,8 @@ internal static class VisibleBoundsRules
         if (RuleLog.IsOn())
         {
             RuleLog.Every("VisibleBoundsRules.Effective:24", RuleLog.StatusSeconds,
-                $"VisibleBoundsRules.Effective: returns {on} (global switch {global}, global " +
-                $"value {globalValue}, prefab value {prefabValue}) (line 24)");
+                $"VisibleBoundsRules.Effective: returns {on} (global switch {global}, global value {globalValue}, " +
+                $"prefab value {prefabValue}) (line 24)");
         }
 
         return on;

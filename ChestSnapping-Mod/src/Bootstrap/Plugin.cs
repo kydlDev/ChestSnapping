@@ -112,8 +112,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
             if (RuleLog.IsOn())
             {
                 ModLog.Every("Plugin.Update:108", RuleLog.StatusSeconds,
-                    $"Plugin.Update: returns nothing to refresh (queued {_refreshQueued}, api " +
-                    $"changed {apiChanged})");
+                    $"Plugin.Update: returns nothing to refresh (queued {_refreshQueued}, api changed {apiChanged})");
             }
 
             return;

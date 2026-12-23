@@ -140,14 +140,14 @@ public class ReturnRulesTests
     }
 
     [TestCase(
-        "int A()\n{\n    int x = 1;\n    {\n        if (RuleLog.IsOn())\n        {\n            Log(x);\n        }\n\n"
-        + "        return x;\n    }\n}", 1)]
+        "int A()\n{\n    int x = 1;\n    {\n        if (RuleLog.IsOn())\n        {\n            Log(x);\n        " +
+        "}\n\n        return x;\n    }\n}", 1)]
     [TestCase(
-        "int A()\n{\n    if (ok)\n    {\n        if (RuleLog.IsOn())\n        {\n            Log(1);\n        }\n\n"
-        + "        return 1;\n    }\n}", 0)]
+        "int A()\n{\n    if (ok)\n    {\n        if (RuleLog.IsOn())\n        {\n            Log(1);\n        " +
+        "}\n\n        return 1;\n    }\n}", 0)]
     [TestCase(
-        "int A()\n{\n    if (ok)\n    {\n        if (RuleLog.IsOn())\n        {\n            Log(1);\n        }\n\n"
-        + "        return 1;\n    }\n\n    {\n        DoSomething();\n        return 2;\n    }\n}", 0)]
+        "int A()\n{\n    if (ok)\n    {\n        if (RuleLog.IsOn())\n        {\n            Log(1);\n        " +
+        "}\n\n        return 1;\n    }\n\n    {\n        DoSomething();\n        return 2;\n    }\n}", 0)]
     public void BareLogBlockDetector_FindsWhatItShould(string code, int expected)
     {
         Assert.That(BareLogBlockLines(code), Has.Count.EqualTo(expected));

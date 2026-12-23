@@ -282,9 +282,8 @@ internal static class ModTestHooks
     ///     The REAL placement test: puts a ghost of the prefab into the local player's hands, runs the game's own
     ///     Player.UpdatePlacementGhost at wherever the camera looks (so StackingPatch runs for real) and returns the
     ///     resulting Player.PlacementStatus ("Valid", "Invalid", ...). The camera is pointed at the top of the nearest
-    ///     placed piece of prefab <paramref name="aim" /> for this one call
-    ///     (the game puts it back next frame);
-    ///     the player's own ghost and the placement marker are put back; nothing is placed.
+    ///     placed piece of prefab <paramref name="aim" /> for this one call (the game puts it back next frame); the
+    ///     player's own ghost and the placement marker are put back; nothing is placed.
     /// </summary>
     [TestHook("chestsnapping.placementStatus")]
     internal static string PlacementStatus(string prefab, string aim)
