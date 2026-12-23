@@ -15,8 +15,6 @@ namespace ChestSnapping.Presentation.Hub.Registration;
 /// </summary>
 internal static class HubTabs
 {
-    internal const string SettingsId = "settings";
-
     /// <summary>
     ///     The hub tab that holds the prefab blocks: the config category "Offsets" (its [Offsets] AdjustedPrefabs list
     ///     entry), with the per-prefab sections drawn as blocks.
@@ -27,37 +25,27 @@ internal static class HubTabs
     ///     The sections of the settings tab. The per-prefab sections ("Offsets - ...") are drawn by the Offsets tab,
     ///     not here.
     /// </summary>
-    private static readonly string[] SettingsSections = { "General", "Prefabs", "Offsets", "Stacking", "DebugLog" };
-
-    internal static bool RegisterModPage(ConfigFile config)
+    internal static string[] SettingsSections()
     {
-        KyHub.SetModTitle(Plugin.ModGuid, "Chest Snapping");
-        KyConfigText.RegisterTabs("Settings"); // the tab title is translatable through English.json (1.3.0)
-        KyTab tab = KyHub.AddTab(Plugin.ModGuid, SettingsId, "Settings",
-            () => KyHub.ConfigEntries(config, SettingsSections));
-        bool adjust = KyHub.SetGroupPanel(Plugin.ModGuid, OffsetsGroup, () => AdjustmentsPage.Build(config),
-            s => AdjustmentKeys.PrefabOf(s) != null);
-        ModLog.Verbose("HubTabs: settings tab " + (tab != null ? "registered" : "FAILED") +
-                       ", prefab blocks panel on the Offsets tab " + (adjust ? "registered" : "FAILED"));
-        bool registered = tab != null && adjust;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"HubTabs.RegisterModPage: returns {registered}");
-        }
-
-        return registered;
+        string[] sections = { "General", "Prefabs", OffsetsGroup, "Stacking", "DebugLog" };
+        ModLog.Verbose($"HubTabs.SettingsSections: returns {sections.Length} sections");
+        return sections;
     }
 
-    internal static bool UnregisterModPage()
+    /// <summary>The prefab blocks on the Offsets tab. Expected outcome: true when they are there.</summary>
+    internal static bool AddAdjustments(ConfigFile config)
     {
-        KyHub.RemoveTab(Plugin.ModGuid, SettingsId);
-        KyHub.RemoveGroupPanel(Plugin.ModGuid, OffsetsGroup);
-        bool removed = !KyHub.HasTab(Plugin.ModGuid, SettingsId);
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"HubTabs.UnregisterModPage: returns {removed}");
-        }
+        bool added = KyHub.SetGroupPanel(Plugin.ModGuid, OffsetsGroup, () => AdjustmentsPage.Build(config),
+            s => AdjustmentKeys.PrefabOf(s) != null);
+        ModLog.Verbose($"HubTabs.AddAdjustments: returns {added}");
+        return added;
+    }
 
+    /// <summary>Removes the prefab blocks. Expected outcome: true when they were there.</summary>
+    internal static bool RemoveAdjustments()
+    {
+        bool removed = KyHub.RemoveGroupPanel(Plugin.ModGuid, OffsetsGroup);
+        ModLog.Verbose($"HubTabs.RemoveAdjustments: was there={removed}");
         return removed;
     }
 }

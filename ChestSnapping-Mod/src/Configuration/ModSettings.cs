@@ -3,10 +3,10 @@
 using System.Collections;
 using System.Reflection;
 using BepInEx.Configuration;
-using ChestSnapping.Core;
 using ChestSnapping.Features.Adjustments.Infrastructure;
 using HarmonyLib;
 using KydlCore.Common;
+using KydlCore.Core;
 
 namespace ChestSnapping.Configuration;
 
@@ -51,13 +51,13 @@ internal static class ModSettings
     internal static bool On => EnableMod == null || EnableMod.Value;
 
     /// <summary>Do chests get snap points? EnableMod and [Prefabs] Enable.</summary>
-    internal static bool PrefabsOn => Functions.IsOn(On, PrefabsEnable == null || PrefabsEnable.Value);
+    internal static bool PrefabsOn => FeatureRules.IsOn(On, PrefabsEnable == null || PrefabsEnable.Value);
 
     /// <summary>Are the saved point adjustments applied? EnableMod and [Offsets] Enable.</summary>
-    internal static bool OffsetsOn => Functions.IsOn(On, OffsetsEnable == null || OffsetsEnable.Value);
+    internal static bool OffsetsOn => FeatureRules.IsOn(On, OffsetsEnable == null || OffsetsEnable.Value);
 
     /// <summary>Can a chest be placed on another chest without planks? EnableMod and [Stacking] Enable.</summary>
-    internal static bool StackingOn => Functions.IsOn(On, StackingEnable == null || StackingEnable.Value);
+    internal static bool StackingOn => FeatureRules.IsOn(On, StackingEnable == null || StackingEnable.Value);
 
     /// <summary>Binds every entry. Called once, first thing after the log is ready.</summary>
     /// <param name="config">The plugin's config file.</param>

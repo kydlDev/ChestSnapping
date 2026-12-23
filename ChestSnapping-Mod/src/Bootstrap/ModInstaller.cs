@@ -40,7 +40,8 @@ internal sealed class ModInstaller : KyModInstaller
     /// <inheritdoc />
     protected override bool RegisterPage()
     {
-        bool added = HubTabs.RegisterModPage(Config);
+        KyHub.SetModTitle(ModGuid, Title);
+        bool added = AddSettingsTab(HubTabs.SettingsSections()) & HubTabs.AddAdjustments(Config);
         ModLog.Verbose($"ModInstaller.RegisterPage: returns {added}");
         return added;
     }
@@ -48,7 +49,7 @@ internal sealed class ModInstaller : KyModInstaller
     /// <inheritdoc />
     protected override bool UnregisterPage()
     {
-        bool gone = HubTabs.UnregisterModPage();
+        bool gone = base.UnregisterPage() & HubTabs.RemoveAdjustments();
         ModLog.Verbose($"ModInstaller.UnregisterPage: returns {gone}");
         return gone;
     }
