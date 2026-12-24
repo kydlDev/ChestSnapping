@@ -6,6 +6,7 @@
 - **Play it in your language:** every text, the settings page included, can be translated. Copy `config/ChestSnapping/translation/English.json` to `German.json`, `French.json` and so on and translate the right-hand side of each line. That includes the texts of the Adjustments tab.
 
 ### Changed
+- Changing a setting no longer makes the game stutter in a big base: each kind of chest is measured once, not every chest.
 - Needs KydlCore 1.3.0 or newer. It now does the start-up, the F6 page and the settings for every KydlDev mod; nothing changes while you play.
 - README: shorter.
 
@@ -14,7 +15,7 @@
 - Integration tests: 105
 - Coverage of the testable code: 100%. Mutation testing (Stryker): 92.8% of the changes to the code are noticed by the tests, in every file at least 85%
 - Benchmarks: 7, all inside their time limits
-- TestLab tests: 29 in the suite; the runs in the game on this build are still to come
+- TestLab tests: 29 in the suite, run 3 times in a row in the game on this build, all passed
 - Visual tests: 4 (the F6 pages)
 
 ## 2.1.3
