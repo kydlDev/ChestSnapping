@@ -21,7 +21,7 @@ internal static class ChestBounds
     ///     After a Visible Bounds setting changed: adds the body box when the prefab now wants it, takes it away when
     ///     it does not.
     /// </summary>
-    internal static void SyncVisibleBox(Transform root, string prefabName)
+    internal static void SyncVisibleBox(Transform root, string prefabName, bool needsNoBox = false)
     {
         if (RuleLog.IsOn())
         {
@@ -39,7 +39,10 @@ internal static class ChestBounds
                 box.name = VisibleBoxName + "Old";
             }
 
-            EnsureVisibleBox(root, prefabName);
+            if (!needsNoBox) // a chest of this prefab was measured in this refresh
+            {
+                EnsureVisibleBox(root, prefabName);
+            }
         }
         else if (box != null)
         {

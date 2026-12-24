@@ -29,7 +29,6 @@ internal static class AdjustmentsPage
     private const int SectionGapTop = 12;
     private const int SectionGapBottom = 6;
 
-    private const string PickText = "Pick a known chest...";
     private const long PollMs = 500;
 
     /// <summary>The page. The hub puts it under the tab row.</summary>
@@ -146,8 +145,8 @@ internal static class AdjustmentsPage
             }
         };
 
-        VisualElement pick =
-            UiControls.Dropdown(known, PickText, n => n == PickText ? PickText : n, chosen => add(chosen));
+        string pickText = Loc.T("chestsnap_adjust_pick");
+        VisualElement pick = UiControls.Dropdown(known, pickText, n => n, chosen => add(chosen));
         pick.style.minWidth = PickMinWidth;
         pick.style.flexGrow = 1;
         VisualElement row = UiControls.Line(
@@ -237,32 +236,32 @@ internal static class AdjustmentsPage
 
         if (adj == null || adj.IsEmpty)
         {
-            const string NoChanges = "no changes yet";
+            string noChanges = Loc.T("chestsnap_adjust_unchanged");
             if (RuleLog.IsOn())
             {
                 ModLog.Verbose(
-                    $"AdjustmentsPage.Summary: returns '{NoChanges}' - adj={(adj == null ? "null" : "empty")}");
+                    $"AdjustmentsPage.Summary: returns '{noChanges}' - adj={(adj == null ? "null" : "empty")}");
             }
 
-            return NoChanges;
+            return noChanges;
         }
 
         var parts = new List<string>();
         if (adj.Shift != Vector3.zero)
         {
-            parts.Add("shift " + SnapAdjustText.Num(adj.Shift.x) + ", " + SnapAdjustText.Num(adj.Shift.y) + ", " +
-                      SnapAdjustText.Num(adj.Shift.z));
+            parts.Add(Loc.T("chestsnap_adjust_shift", SnapAdjustText.Num(adj.Shift.x),
+                SnapAdjustText.Num(adj.Shift.y), SnapAdjustText.Num(adj.Shift.z)));
         }
 
         if (adj.Grow != Vector3.zero)
         {
-            parts.Add("grow " + SnapAdjustText.Num(adj.Grow.x) + ", " + SnapAdjustText.Num(adj.Grow.y) + ", " +
-                      SnapAdjustText.Num(adj.Grow.z));
+            parts.Add(Loc.T("chestsnap_adjust_grow", SnapAdjustText.Num(adj.Grow.x),
+                SnapAdjustText.Num(adj.Grow.y), SnapAdjustText.Num(adj.Grow.z)));
         }
 
         if (adj.Points.Count > 0)
         {
-            parts.Add(adj.Points.Count + " point(s)");
+            parts.Add(Loc.T("chestsnap_adjust_points", adj.Points.Count.ToString()));
         }
 
         string summary = string.Join("; ", parts.ToArray());

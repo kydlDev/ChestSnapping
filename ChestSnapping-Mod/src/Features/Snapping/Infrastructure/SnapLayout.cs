@@ -60,7 +60,7 @@ internal struct SnapDef : IEquatable<SnapDef>
     internal Vector3 Factor;
 
     /// <summary>GameObject name. The leading '$' makes the vanilla message translate it.</summary>
-    internal string ObjectName => "$" + TokenKey;
+    internal string ObjectName;
 }
 
 /// <summary>
@@ -117,10 +117,12 @@ internal static class SnapLayout
             ModLog.Verbose($"SnapLayout.Make(english={english}, factor={factor})");
         }
 
+        string token = "chestsnap_" + english.ToLowerInvariant().Replace(' ', '_');
         return new SnapDef
         {
             EnglishName = english,
-            TokenKey = "chestsnap_" + english.ToLowerInvariant().Replace(' ', '_'),
+            TokenKey = token,
+            ObjectName = "$" + token,
             Factor = factor
         };
     }

@@ -28,6 +28,11 @@ internal static class SnapLocalization
         english["chestsnap_adjust_none"] = "No prefab is adjusted yet.";
         english["chestsnap_adjust_add"] = "Add prefab";
         english["chestsnap_adjust_remove"] = "Remove";
+        english["chestsnap_adjust_pick"] = "Pick a known chest...";
+        english["chestsnap_adjust_unchanged"] = "no changes yet";
+        english["chestsnap_adjust_shift"] = "shift {0}, {1}, {2}";
+        english["chestsnap_adjust_grow"] = "grow {0}, {1}, {2}";
+        english["chestsnap_adjust_points"] = "{0} point(s)";
         Loc.Register(english);
         if (RuleLog.IsOn())
         {
