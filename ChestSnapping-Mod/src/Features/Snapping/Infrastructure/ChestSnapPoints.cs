@@ -1,6 +1,7 @@
 // ChestSnapPoints.cs - Adds or removes snap points on this piece depending on the current config. With
 
 using System;
+using System.Collections.Generic;
 using KydlCore.Common;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -17,8 +18,9 @@ internal static class ChestSnapPoints
     /// <summary>
     ///     Adds or removes snap points on this piece depending on the current config. With <paramref name="refresh" />
     ///     set, points that already exist are also moved to match the current adjustments (used after config changes).
+    ///     <paramref name="measured" /> keeps the positions of every prefab measured so far in one refresh.
     /// </summary>
-    internal static void Apply(Piece piece, bool refresh = false)
+    internal static void Apply(Piece piece, bool refresh = false, Dictionary<string, Vector3[]> measured = null)
     {
         if (piece == null)
         {
@@ -37,7 +39,15 @@ internal static class ChestSnapPoints
             bool want = ChestIdentity.Wants(piece.gameObject);
             bool has = HasPoints(piece.transform);
 
-            ApplyState(piece.transform, prefabName, want, has, refresh);
+            if (want && has && refresh)
+            {
+                Reposition(piece.transform, prefabName, measured);
+            }
+            else
+            {
+                ApplyState(piece.transform, prefabName, want, has);
+            }
+
             if (want && SnapMarkers.Enabled)
             {
                 SnapMarkers.Sync(piece.transform);
@@ -50,18 +60,14 @@ internal static class ChestSnapPoints
     }
 
     /// <summary>
-    ///     Adds, moves or removes the points so they match <paramref name="want" />; every other state is a no-op.
+    ///     Adds or removes the points so they match <paramref name="want" />; every other state is a no-op.
     /// </summary>
-    private static void ApplyState(Transform root, string prefabName, bool want, bool has, bool refresh)
+    private static void ApplyState(Transform root, string prefabName, bool want, bool has)
     {
         if (want && !has)
         {
             AddPoints(root, prefabName);
             ModLog.Verbose("ChestSnapPoints: added snap points to " + prefabName);
-        }
-        else if (want && refresh)
-        {
-            Reposition(root, prefabName);
         }
         else if (!want && has)
         {
@@ -87,9 +93,11 @@ internal static class ChestSnapPoints
                 $"ChestSnapPoints.RefreshAll: {pieces.Length} loaded piece(s) checked");
         }
 
+        // chests of one prefab have the same points: measured once per refresh, not once per chest
+        var measured = new Dictionary<string, Vector3[]>();
         foreach (Piece piece in pieces)
         {
-            Apply(piece, true);
+            Apply(piece, true, measured);
         }
     }
 
@@ -102,7 +110,12 @@ internal static class ChestSnapPoints
             ModLog.Every("ChestSnapPoints.HasPoints", RuleLog.StatusSeconds, $"ChestSnapPoints.HasPoints(root={root})");
         }
 
-        bool hasPoints = CountPoints(root) > 0;
+        bool hasPoints = false;
+        for (int i = root.childCount - 1; i >= 0 && !hasPoints; i--) // our points are the last children
+        {
+            hasPoints = root.GetChild(i).name.StartsWith(NamePrefix, StringComparison.Ordinal);
+        }
+
         if (RuleLog.IsOn())
         {
             ModLog.Every("ChestSnapPoints.HasPoints:122", RuleLog.StatusSeconds,
@@ -144,14 +157,15 @@ internal static class ChestSnapPoints
     /// </summary>
     internal static int PointIndex(Transform t)
     {
+        string name = t.name; // every read of a name makes a new text
+        int index = name.StartsWith(NamePrefix, StringComparison.Ordinal) ? SnapLayout.IndexOfObjectName(name) : -1;
         if (RuleLog.IsOn())
         {
-            ModLog.Every("ChestSnapPoints.PointIndex", RuleLog.StatusSeconds, $"ChestSnapPoints.PointIndex(t={t})");
+            ModLog.Every("ChestSnapPoints.PointIndex", RuleLog.StatusSeconds,
+                $"ChestSnapPoints.PointIndex: returns {index} for {name}");
         }
 
-        return t.name.StartsWith(NamePrefix, StringComparison.Ordinal)
-            ? SnapLayout.IndexOfObjectName(t.name)
-            : -1;
+        return index;
     }
 
     private static void AddPoints(Transform root, string prefabName)
@@ -190,7 +204,7 @@ internal static class ChestSnapPoints
     }
 
     /// <summary>Moves the existing snap points of a chest to where the current adjustments say they belong.</summary>
-    private static void Reposition(Transform root, string prefabName)
+    private static void Reposition(Transform root, string prefabName, Dictionary<string, Vector3[]> measured)
     {
         if (RuleLog.IsOn())
         {
@@ -199,8 +213,9 @@ internal static class ChestSnapPoints
         }
 
         ChestBounds.SyncVisibleBox(root, prefabName);
-        Vector3[] positions;
-        if (!ChestBounds.TryComputePositions(root, prefabName, out positions))
+        Vector3[] positions = null;
+        bool known = measured != null && measured.TryGetValue(prefabName, out positions);
+        if (!known && !ChestBounds.TryComputePositions(root, prefabName, out positions))
         {
             if (RuleLog.IsOn())
             {
@@ -209,6 +224,11 @@ internal static class ChestSnapPoints
             }
 
             return;
+        }
+
+        if (measured != null)
+        {
+            measured[prefabName] = positions;
         }
 
         for (int i = 0; i < root.childCount; i++)
