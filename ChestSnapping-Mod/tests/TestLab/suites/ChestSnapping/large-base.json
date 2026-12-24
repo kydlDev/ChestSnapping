@@ -233,6 +233,10 @@
     {
       "do": "wait",
       "seconds": 2
+    },
+    {
+      "do": "console",
+      "command": "killall"
     }
   ],
   "asserts": [
