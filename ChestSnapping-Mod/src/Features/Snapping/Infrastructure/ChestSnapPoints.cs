@@ -43,28 +43,67 @@ internal static class ChestSnapPoints
 
         try
         {
-            PrefabFacts facts = memory?.Of(piece);
-            string prefabName = facts != null ? facts.Name : ChestIdentity.GetPrefabName(piece.gameObject);
-            bool want = facts != null ? facts.Wanted : ChestIdentity.Wants(piece.gameObject);
-            bool has = Has(piece, want || facts == null);
-
-            if (want && has && facts != null)
+            if (memory == null)
             {
-                Reposition(piece, facts);
+                Place(piece);
             }
             else
             {
-                ApplyState(piece, prefabName, want, has);
-            }
-
-            if (want && SnapMarkers.Enabled)
-            {
-                SnapMarkers.Sync(piece.transform);
+                Update(piece, memory.Of(piece));
             }
         }
         catch (Exception e)
         {
             ModLog.Warn("ChestSnapPoints: could not update snap points on " + piece.name + ": " + e);
+        }
+    }
+
+    /// A piece that just appeared: its points are added when its prefab wants them.
+    private static void Place(Piece piece)
+    {
+        string prefabName = ChestIdentity.GetPrefabName(piece.gameObject);
+        bool want = ChestIdentity.Wants(piece.gameObject);
+        ApplyState(piece, prefabName, want, Has(piece, true));
+        ShowMarkers(piece, want);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("ChestSnapPoints.Place", RuleLog.StatusSeconds,
+                $"ChestSnapPoints.Place: {prefabName}, wanted {want}");
+        }
+    }
+
+    /// A piece in a refresh: its points are moved, added or removed to match the settings of now.
+    private static void Update(Piece piece, PrefabFacts facts)
+    {
+        bool has = Has(piece, facts.Wanted);
+        if (facts.Wanted && has)
+        {
+            Reposition(piece, facts);
+        }
+        else
+        {
+            ApplyState(piece, facts.Name, facts.Wanted, has);
+        }
+
+        ShowMarkers(piece, facts.Wanted);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("ChestSnapPoints.Update", RuleLog.StatusSeconds,
+                $"ChestSnapPoints.Update: {facts.Name}, wanted {facts.Wanted}, had points {has}");
+        }
+    }
+
+    private static void ShowMarkers(Piece piece, bool want)
+    {
+        if (want && SnapMarkers.Enabled)
+        {
+            SnapMarkers.Sync(piece.transform);
+        }
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("ChestSnapPoints.ShowMarkers", RuleLog.StatusSeconds,
+                $"ChestSnapPoints.ShowMarkers: wanted {want}, markers on {SnapMarkers.Enabled}");
         }
     }
 
