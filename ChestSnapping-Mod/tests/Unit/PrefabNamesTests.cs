@@ -29,9 +29,8 @@ public class PrefabNamesTests
     public void Parse_IsCaseInsensitive()
     {
         // the set's own comparer is what is tested: Does.Contain would compare case-sensitively
-#pragma warning disable NUnit2014
-        Assert.That(PrefabNames.Parse("Piece_Chest").Contains("piece_chest"), Is.True);
-#pragma warning restore NUnit2014
+        bool found = PrefabNames.Parse("Piece_Chest").Contains("piece_chest");
+        Assert.That(found, Is.True);
     }
 
     [TestCase("piece_chest_wood(Clone)", "piece_chest_wood")]

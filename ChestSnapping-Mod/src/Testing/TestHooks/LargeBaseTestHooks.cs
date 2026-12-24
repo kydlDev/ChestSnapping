@@ -41,6 +41,8 @@ internal static class LargeBaseTestHooks
         }
 
         double longest = took.Max();
+        ModLog.Info("LargeBase, ms of every refresh: " +
+                    string.Join(" ", took.Select(ms => ms.ToString("0.0", CultureInfo.InvariantCulture))));
         ModLog.Info(string.Format(CultureInfo.InvariantCulture,
             "LargeBase: {0} refreshes with {1} built piece(s): mean {2:0.00} ms, longest {3:0.00} ms", times,
             Crowd.Built().Count, took.Average(), longest));

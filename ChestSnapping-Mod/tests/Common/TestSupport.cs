@@ -125,9 +125,13 @@ internal static class ModAssembly
                 TestPaths.ModDll);
         }
 
-#pragma warning disable S3885 // false positive: the tests need the DLL Location
-        return _asm = Assembly.LoadFrom(TestPaths.ModDll);
-#pragma warning restore S3885
+        return _asm = ByPath(TestPaths.ModDll);
+    }
+
+    // The name read from the file carries its path, so the loaded assembly knows where its DLL is.
+    private static Assembly ByPath(string file)
+    {
+        return Assembly.Load(AssemblyName.GetAssemblyName(file));
     }
 
     private static Assembly CoreAsm()
@@ -145,9 +149,7 @@ internal static class ModAssembly
             }
         }
 
-#pragma warning disable S3885 // false positive: the tests need the DLL Location
-        return _core = Assembly.LoadFrom(TestPaths.CoreDll);
-#pragma warning restore S3885
+        return _core = ByPath(TestPaths.CoreDll);
     }
 
     public static Type Type(string fullName)

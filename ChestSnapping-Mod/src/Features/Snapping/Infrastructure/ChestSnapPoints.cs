@@ -1,7 +1,9 @@
 // ChestSnapPoints.cs - Adds or removes snap points on this piece depending on the current config. With
 
 using System;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -12,6 +14,10 @@ internal static class ChestSnapPoints
 {
     private const string SnapTag = "snappoint"; // tag vanilla's Piece.GetSnapPoints looks for (direct children only)
     private const string NamePrefix = "$chestsnap_";
+
+    /// The list the game keeps of every loaded piece (searching the scene for them takes much longer).
+    private static readonly List<Piece> Loaded =
+        AccessTools.StaticFieldRefAccess<List<Piece>>(typeof(Piece), "s_allPieces");
 
     /// The points of every piece that has them, in the order of SnapLayout.Points; gone with the piece.
     private static readonly ConditionalWeakTable<Piece, Transform[]> Held = new();
@@ -37,15 +43,14 @@ internal static class ChestSnapPoints
 
         try
         {
-            string prefabName = ChestIdentity.GetPrefabName(piece.gameObject);
-            bool want = memory != null
-                ? memory.Wants(prefabName, piece.gameObject)
-                : ChestIdentity.Wants(piece.gameObject);
-            bool has = Has(piece, want || memory == null);
+            PrefabFacts facts = memory?.Of(piece);
+            string prefabName = facts != null ? facts.Name : ChestIdentity.GetPrefabName(piece.gameObject);
+            bool want = facts != null ? facts.Wanted : ChestIdentity.Wants(piece.gameObject);
+            bool has = Has(piece, want || facts == null);
 
-            if (want && has && memory != null)
+            if (want && has && facts != null)
             {
-                Reposition(piece, prefabName, memory);
+                Reposition(piece, facts);
             }
             else
             {
@@ -91,17 +96,16 @@ internal static class ChestSnapPoints
     /// <summary>Re-evaluates every loaded piece (used after config changes).</summary>
     internal static void RefreshAll()
     {
-        Piece[] pieces = Object.FindObjectsByType<Piece>(FindObjectsSortMode.None);
         if (RuleLog.IsOn())
         {
             ModLog.Every("ChestSnapPoints.RefreshAll", RuleLog.StatusSeconds,
-                $"ChestSnapPoints.RefreshAll: {pieces.Length} loaded piece(s) checked");
+                $"ChestSnapPoints.RefreshAll: {Loaded.Count} loaded piece(s) checked");
         }
 
         var memory = new RefreshMemory(); // every prefab is worked out once per refresh, not once per piece
-        foreach (Piece piece in pieces)
+        for (int i = Loaded.Count - 1; i >= 0; i--)
         {
-            Apply(piece, memory);
+            Apply(Loaded[i], memory);
         }
     }
 
@@ -253,32 +257,31 @@ internal static class ChestSnapPoints
     }
 
     /// <summary>Moves the existing snap points of a chest to where the current adjustments say they belong.</summary>
-    private static void Reposition(Piece piece, string prefabName, RefreshMemory memory)
+    private static void Reposition(Piece piece, PrefabFacts facts)
     {
         Transform root = piece.transform;
         if (RuleLog.IsOn())
         {
             ModLog.Every("ChestSnapPoints.Reposition", RuleLog.StatusSeconds,
-                $"ChestSnapPoints.Reposition(root={root}, prefabName={prefabName})");
+                $"ChestSnapPoints.Reposition(root={root}, prefabName={facts.Name})");
         }
 
-        ChestBounds.SyncVisibleBox(root, prefabName, memory.NeedsNoBox(prefabName));
-        Vector3[] positions;
-        bool known = memory.TryPositions(prefabName, out positions);
-        if (!known && !ChestBounds.TryComputePositions(root, prefabName, out positions))
+        ChestBounds.SyncVisibleBox(root, facts.Name, facts.NoBox);
+        Vector3[] positions = facts.Positions;
+        if (positions == null && !ChestBounds.TryComputePositions(root, facts.Name, out positions))
         {
             if (RuleLog.IsOn())
             {
                 ModLog.Every("ChestSnapPoints.Reposition:379", RuleLog.StatusSeconds,
-                    $"ChestSnapPoints.Reposition: returns - inputs (root={root}, prefabName={prefabName})");
+                    $"ChestSnapPoints.Reposition: returns - inputs (root={root}, prefabName={facts.Name})");
             }
 
             return;
         }
 
-        if (!known)
+        if (facts.Positions == null)
         {
-            memory.Keep(prefabName, positions, root.Find(ChestBounds.VisibleBoxName) != null);
+            facts.Keep(positions, root.Find(ChestBounds.VisibleBoxName) != null);
         }
 
         Transform[] points;
