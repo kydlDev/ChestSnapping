@@ -2,19 +2,20 @@
 
 ## 2.1.4
 
+### New
+- **Play it in your language:** every text, the settings page included, can be translated. Copy `config/ChestSnapping/translation/English.json` to `German.json`, `French.json` and so on and translate the right-hand side of each line. That includes the texts of the Adjustments tab.
+
 ### Changed
-- The code that starts the mod, adds its F6 page and reads the settings of older versions comes from KydlCore 1.3.0 instead of an own copy. Nothing changes while you play.
-- Needs KydlCore 1.3.0 or newer. KydlCore writes `config/ChestSnapping/translation/English.json` when the game starts; to translate the mod, copy it to `German.json`, `French.json` and so on and translate the right-hand side of each line (see KydlCore's FAQ).
-- The settings page (F6) shows every section name, setting name, description and the tab title in your language too: they are in `English.json` next to the other texts, and the `.cfg` file itself stays English.
-- The texts of the Adjustments tab (explanation, "Add prefab", "Remove", "No prefab is adjusted yet.") are in the translation table now instead of the code.
-- No key was added or changed, so nothing needed a new controller path.
+- Needs KydlCore 1.3.0 or newer. It now does the start-up, the F6 page and the settings for every KydlDev mod; nothing changes while you play.
+- README: shorter.
+
 ### Testing
-- Unit tests: 113 passed.
-- Integration tests: 105 passed.
-- Mutation testing (Stryker): 92.8% of the mutants are caught by the tests.
-- Static analysis (SonarQube): no Medium or High issues.
-- TestLab tests (in game with DrakesTestLab): the full suite of 28 tests per run, run 3 times in a row on the release build, all green (the release requirement).
-- Visual tests: 4 (every tab of the F6 page photographed and looked at).
+- Unit tests: 109 (7 of them check a rule with random values, FsCheck)
+- Integration tests: 105
+- Coverage of the testable code: 100%. Mutation testing (Stryker): 92.8% of the changes to the code are noticed by the tests, in every file at least 85%
+- Benchmarks: 7, all inside their time limits
+- TestLab tests: 29 in the suite; the runs in the game on this build are still to come
+- Visual tests: 4 (the F6 pages)
 
 ## 2.1.3
 
