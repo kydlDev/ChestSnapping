@@ -27,6 +27,8 @@ Press **F6** and pick Chest Snapping, or edit `BepInEx/config/com.kydldev.ChestS
 | VisibleBounds, Global Visible Bounds | true | Measure the visible model too, for all chests or per chest |
 | DebugLog / Enable | false | Detailed log lines for bug reports |
 
+The FAQ on the mod page explains every setting and answers the how-to and troubleshooting questions.
+
 ## Multiplayer
 Only you need it, together with KydlCore, on any server. A placed chest is a normal chest. If the server has the mod too, both need the same version.
 
