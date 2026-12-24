@@ -4,7 +4,7 @@
   "timeout": 180,
   "steps": [
     {"do": "hook", "name": "chestsnapping.arena", "contains": "arena at"},
-    {"do": "use", "block": "clearSite"},
+    {"do": "hook", "name": "chestsnapping.clearArea", "args": {"radius": 12}},
     {"do": "spawn", "prefab": "wood_floor", "dx": 0, "dz": 5, "owner": "me"},
     {"do": "hook", "name": "chestsnapping.stackNew", "args": {"prefab": "piece_chest_wood", "onPrefab": "wood_floor", "index": 0}, "expect": "placed"},
     {"do": "hook", "name": "chestsnapping.snapPlacement", "args": {"prefab": "piece_chest_wood", "onPrefab": "piece_chest_wood", "ghostPoint": 3, "targetPoint": 2, "rotation": 0, "place": true}, "contains": "status=Valid", "label": "side by side"},
